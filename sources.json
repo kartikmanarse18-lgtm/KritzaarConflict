@@ -1,0 +1,15 @@
+[
+  {"id":"bbc","name":"BBC News","feed":"https://feeds.bbci.co.uk/news/world/rss.xml","group":"UK & US","ownership":"UK public broadcaster"},
+  {"id":"guardian","name":"The Guardian","feed":"https://www.theguardian.com/world/rss","group":"UK & US","ownership":"UK, Scott Trust owned"},
+  {"id":"npr","name":"NPR","feed":"https://feeds.npr.org/1004/rss.xml","group":"UK & US","ownership":"US public media"},
+  {"id":"dw","name":"DW","feed":"https://rss.dw.com/rdf/rss-en-world","group":"Europe","ownership":"German state-funded"},
+  {"id":"france24","name":"France 24","feed":"https://www.france24.com/en/rss","group":"Europe","ownership":"French state-funded"},
+  {"id":"aljazeera","name":"Al Jazeera","feed":"https://www.aljazeera.com/xml/rss/all.xml","group":"Middle East","ownership":"Qatar state-funded"},
+  {"id":"mee","name":"Middle East Eye","feed":"https://www.middleeasteye.net/rss","group":"Middle East","ownership":"UK-based, independent"},
+  {"id":"toi","name":"The Times of Israel","feed":"https://www.timesofisrael.com/feed/","group":"Israel","ownership":"Israel, independent"},
+  {"id":"anadolu","name":"Anadolu Agency","feed":"https://www.aa.com.tr/en/rss/default?cat=world","group":"Turkey","ownership":"Turkish state news agency"},
+  {"id":"tass","name":"TASS","feed":"https://tass.com/rss/v2.xml","group":"Russia","ownership":"Russian state news agency"},
+  {"id":"kyivindependent","name":"Kyiv Independent","feed":"https://kyivindependent.com/news-archive/rss/","group":"Ukraine","ownership":"Ukraine, independent"},
+  {"id":"xinhua","name":"Xinhua","feed":"https://www.xinhuanet.com/english/rss/worldrss.xml","group":"China","ownership":"Chinese state news agency"},
+  {"id":"thehindu","name":"The Hindu","feed":"https://www.thehindu.com/news/international/feeder/default.rss","group":"South Asia","ownership":"India, private"}
+]

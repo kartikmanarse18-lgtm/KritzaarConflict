@@ -1,0 +1,235 @@
+<title>Kritzaar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column of "Kritzaar cards". Each card = the point, the media, the lens bar (one segment per viewpoint), the proof links. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d5dbe7;
+  --accent:#0b6bcb; --accent-ink:#ffffff; --proof:#0d7a55; --state:#a8560a; --soft:#e4e9f2;
+  --lens1:#0b6bcb; --lens2:#0d7a55; --lens3:#a8560a; --lens4:#8a3fb0; --lens5:#b3304a; --lens6:#3b7f8c;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1220; --surface:#151d31; --ink:#e8edf8; --muted:#95a0ba; --line:#27324c;
+  --accent:#5aa2f5; --accent-ink:#0c1220; --proof:#3fcf9b; --state:#f0a355; --soft:#1d2740;
+  --lens1:#5aa2f5; --lens2:#3fcf9b; --lens3:#f0a355; --lens4:#c28ae6; --lens5:#f27a93; --lens6:#6cc4d3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1220; --surface:#151d31; --ink:#e8edf8; --muted:#95a0ba; --line:#27324c;
+  --accent:#5aa2f5; --accent-ink:#0c1220; --proof:#3fcf9b; --state:#f0a355; --soft:#1d2740;
+  --lens1:#5aa2f5; --lens2:#3fcf9b; --lens3:#f0a355; --lens4:#c28ae6; --lens5:#f27a93; --lens6:#6cc4d3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);margin:0;padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding-block:1.6rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:baseline;justify-content:space-between}
+.brand{font:700 2rem/1 var(--display);letter-spacing:-.03em;margin:0}
+.brand i{font-style:normal;color:var(--accent)}
+.tag{font:400 .8rem var(--mono);color:var(--muted);margin:0}
+.status{font:400 .78rem var(--mono);color:var(--muted);margin:0 0 1rem}
+.banner{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.7rem .9rem;font-size:.88rem;margin-bottom:1rem}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:1rem}
+.chip{flex:none;font:500 .82rem var(--body);padding:.4rem .8rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.2rem 1rem;margin-bottom:1.1rem;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.meta .reg{color:var(--accent)}
+.card h2{font:700 1.45rem/1.2 var(--display);letter-spacing:-.015em;margin:.55rem 0 .5rem;text-wrap:balance}
+.point{margin:0 0 .9rem;max-width:65ch}
+.point b{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--proof);margin-right:.5rem}
+.media{display:grid;gap:.6rem;margin-bottom:.9rem}
+.media figure{margin:0}
+.media img,.media video{width:100%;max-height:360px;object-fit:cover;border-radius:6px;display:block;background:var(--soft)}
+.media audio{width:100%}
+.media figcaption{font:400 .74rem var(--mono);color:var(--muted);margin-top:.3rem}
+.lenshead{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .4rem}
+.lensbar{display:flex;gap:3px;margin-bottom:.7rem}
+.lensbar button{flex:1;min-width:0;height:34px;border:0;border-radius:3px;cursor:pointer;color:#fff;font:600 .68rem var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 .3rem;opacity:.5}
+.lensbar button[aria-selected="true"]{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px currentColor}
+.lensbar button{color:var(--bg)}
+.lensbody{border-left:3px solid var(--line);padding-left:.9rem;display:grid;gap:.8rem}
+.out .nm{font:600 .8rem var(--mono)}
+.out .own{font:400 .72rem var(--mono);color:var(--muted)}
+.out .own.state{color:var(--state)}
+.out .hl{margin:.15rem 0 .1rem;font-weight:600;overflow-wrap:anywhere}
+.out .sm{margin:0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.out a{font:500 .78rem var(--mono);color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.proof{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;font:500 .74rem var(--mono)}
+.proof span{color:var(--proof);text-transform:uppercase;letter-spacing:.06em}
+.proof a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:.15rem .5rem}
+.bdg{padding:0 .4rem;border-radius:3px;color:var(--accent-ink)}.bdg.new{background:var(--proof)}.bdg.upd{background:var(--state)}
+.empty{color:var(--muted);padding:2rem 0;text-align:center}
+footer{font:400 .76rem/1.6 var(--mono);color:var(--muted);margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+footer b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.lensbar button{transition:opacity .15s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">Krit<i>z</i>aar</h1>
+    <p class="tag">Every side. Every source. Receipts attached.</p>
+  </header>
+  <p class="status" id="status">Loading…</p>
+  <div id="banner"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by region"></div>
+  <main id="feed"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var LENS=['--lens1','--lens2','--lens3','--lens4','--lens5','--lens6'];
+var REG='All';
+var DATA=null;
+
+/* Sample data, shown only when no live server is reachable. Fictional places and outlets. */
+var NOW=Date.now();
+var SVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><rect width="800" height="300" fill="#1d2740"/><path d="M0 220 L140 160 L260 200 L380 120 L520 190 L650 100 L800 170 L800 300 L0 300Z" fill="#2c3a5c"/><circle cx="650" cy="70" r="26" fill="#f0a355"/><text x="24" y="44" font-family="monospace" font-size="18" fill="#95a0ba">SAMPLE IMAGE</text></svg>');
+var SAMPLE={updated:NOW,status:[],sample:true,stories:[
+ {id:'s1',region:'Sample region A',headline:'Border town shelled for a third night as truce talks stall',brief:'Residents of the fictional town of Karsk report overnight shelling. Both governments blame each other; mediators say talks resume Friday.',time:NOW-2*3600e3,outletCount:4,groupCount:3,
+  media:{image:{url:SVG,from:'Northline Wire',page:'#'},audio:null,video:null},
+  perspectives:[
+   {group:'Wire services',outlets:[{id:'a',name:'Northline Wire',ownership:'Independent, subscription funded',headline:'Border town shelled for a third night as truce talks stall',summary:'Residents report overnight shelling; mediators say talks resume Friday.',url:'#',time:NOW}]},
+   {group:'Government A media',outlets:[{id:'b',name:'Veldara State News',ownership:'State news agency',headline:'Army repels provocation near Karsk, blames Ostmark',summary:'Officials say forces responded to attacks launched from across the border.',url:'#',time:NOW}]},
+   {group:'Government B media',outlets:[{id:'c',name:'Ostmark Broadcasting',ownership:'State broadcaster',headline:'Ostmark denies shelling, accuses Veldara of staging incident',summary:'The defence ministry says no artillery was fired and calls for inspectors.',url:'#',time:NOW}]}]},
+ {id:'s2',region:'Sample region B',headline:'Aid convoy reaches besieged district after nine-day delay',brief:'Forty trucks entered the district of Hollin. Aid agencies say supplies cover about a week.',time:NOW-5*3600e3,outletCount:3,groupCount:2,
+  media:{image:null,audio:null,video:null},
+  perspectives:[
+   {group:'International',outlets:[{id:'d',name:'Harbor Post',ownership:'Independent, family owned',headline:'Aid convoy reaches Hollin after nine-day delay',summary:'Agencies say the supplies cover roughly a week.',url:'#',time:NOW},{id:'e',name:'Continental Radio',ownership:'Public broadcaster',headline:'Forty trucks enter besieged Hollin district',summary:'Drivers described multiple checkpoints.',url:'#',time:NOW}]},
+   {group:'Regional',outlets:[{id:'f',name:'Hollin Daily',ownership:'Local, independent',headline:'Hollin receives first aid in nine days; shortages remain',summary:'Clinics still lack insulin and surgical supplies.',url:'#',time:NOW}]}]}
+]};
+
+function el(tag,props,kids){
+  var n=document.createElement(tag);
+  if(props){for(var k in props){
+    if(k==='text')n.textContent=props[k];
+    else if(k==='cls')n.className=props[k];
+    else n.setAttribute(k,props[k]);}}
+  (kids||[]).forEach(function(c){if(c)n.appendChild(c)});
+  return n;
+}
+function ago(t){
+  var m=Math.max(1,Math.round((Date.now()-t)/60000));
+  if(m<60)return m+' min ago';
+  var h=Math.round(m/60); if(h<24)return h+' h ago';
+  return Math.round(h/24)+' d ago';
+}
+function isState(o){return /state|govern/i.test(o||'')}
+function safe(u){return /^(https?:|data:image\/)/.test(u||'')?u:'#'}
+
+function badge(s){
+  if(!SEEN||DATA.sample)return null;
+  if(s.firstSeen>SEEN)return el('span',{cls:'bdg new',text:'New'});
+  if(s.lastUpdate>SEEN)return el('span',{cls:'bdg upd',text:'Updated'});
+  return null;
+}
+function card(s){
+  var lenses=s.perspectives, active=0;
+  var bar=el('div',{cls:'lensbar',role:'tablist','aria-label':'Viewpoints on this story'});
+  var body=el('div',{cls:'lensbody',role:'tabpanel'});
+  function show(i){
+    active=i;
+    Array.prototype.forEach.call(bar.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+    body.textContent='';
+    lenses[i].outlets.forEach(function(o){
+      body.appendChild(el('div',{cls:'out'},[
+        el('div',{cls:'nm',text:o.name}),
+        el('div',{cls:'own'+(isState(o.ownership)?' state':''),text:o.ownership}),
+        el('p',{cls:'hl',text:o.headline}),
+        o.summary&&o.summary!==o.headline?el('p',{cls:'sm',text:o.summary}):null,
+        el('a',{href:safe(o.url),target:'_blank',rel:'noopener noreferrer',text:'Read original report'})
+      ]));
+    });
+  }
+  lenses.forEach(function(l,i){
+    var b=el('button',{type:'button',role:'tab',title:l.group,style:'background:var('+LENS[i%LENS.length]+')',text:l.group});
+    b.addEventListener('click',function(){show(i)});
+    bar.appendChild(b);
+  });
+  show(0);
+
+  var media=el('div',{cls:'media'});
+  var m=s.media||{};
+  if(m.image)media.appendChild(el('figure',null,[el('img',{src:safe(m.image.url),alt:'Image from '+m.image.from,loading:'lazy',referrerpolicy:'no-referrer'}),el('figcaption',{text:'Image: '+m.image.from})]));
+  if(m.video)media.appendChild(el('figure',null,[el('video',{src:safe(m.video.url),controls:'',preload:'none'}),el('figcaption',{text:'Clip: '+m.video.from})]));
+  if(m.audio)media.appendChild(el('figure',null,[el('audio',{src:safe(m.audio.url),controls:'',preload:'none'}),el('figcaption',{text:'Audio: '+m.audio.from})]));
+
+  var proof=el('div',{cls:'proof'},[el('span',{text:'Proof'})]);
+  s.perspectives.forEach(function(l){l.outlets.forEach(function(o){
+    proof.appendChild(el('a',{href:safe(o.url),target:'_blank',rel:'noopener noreferrer',text:o.name}));
+  })});
+
+  return el('article',{cls:'card'},[
+    el('div',{cls:'meta'},[el('span',{cls:'reg',text:s.region}),el('span',{text:ago(s.time)}),badge(s),el('span',{text:s.outletCount+' outlets · '+s.groupCount+' viewpoints'})]),
+    el('h2',{text:s.headline}),
+    el('p',{cls:'point'},[el('b',{text:'The point'}),document.createTextNode(s.brief||s.headline)]),
+    media.children.length?media:null,
+    el('p',{cls:'lenshead',text:'Same story, different lenses. Tap one.'}),
+    bar,body,proof
+  ]);
+}
+
+function render(){
+  var feed=document.getElementById('feed'); feed.textContent='';
+  var list=DATA.stories.filter(function(s){return REG==='All'||s.region===REG});
+  if(!list.length)feed.appendChild(el('p',{cls:'empty',text:'No conflict stories found for this region right now.'}));
+  list.forEach(function(s){feed.appendChild(card(s))});
+}
+function chips(){
+  var box=document.getElementById('chips'); box.textContent='';
+  var regs=['All'];
+  DATA.stories.forEach(function(s){if(regs.indexOf(s.region)<0)regs.push(s.region)});
+  regs.forEach(function(r){
+    var b=el('button',{type:'button',cls:'chip','aria-pressed':r===REG?'true':'false',text:r});
+    b.addEventListener('click',function(){REG=r;chips();render()});
+    box.appendChild(b);
+  });
+}
+function paint(){
+  stat();
+  document.getElementById('banner').textContent='';
+  if(DATA.sample)document.getElementById('banner').appendChild(el('div',{cls:'banner',text:'This is a layout preview with made-up places and outlets. Run the Kritzaar server to see real stories from live feeds.'}));
+  var foot=document.getElementById('foot'); foot.textContent='';
+  foot.appendChild(el('p',null,[el('b',{text:'How Kritzaar works. '}),document.createTextNode('Stories from different outlets are grouped when they cover the same event. Each outlet keeps its own headline and wording. Outlets funded by a government are marked in amber. Kritzaar does not rewrite or judge; every card links to the originals so you can check.')]));
+  if(DATA.status.length)foot.appendChild(el('p',{text:'Sources: '+DATA.status.map(function(s){return s.name+(s.ok?'':' (down)')}).join(', ')}));
+  chips();render();
+}
+var SEEN=0, pending=null, es=null;
+try{SEEN=+localStorage.getItem('kritzaar-seen')||0}catch(e){}
+function mark(){try{localStorage.setItem('kritzaar-seen',String(Date.now()))}catch(e){}}
+function getJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function fetchData(){
+  return getJSON('/api/stories').catch(function(){return getJSON('stories.json')});
+}
+function toast(n){
+  var box=document.getElementById('banner'); box.textContent='';
+  if(!n)return;
+  var b=el('button',{type:'button',cls:'chip',style:'background:var(--accent);color:var(--accent-ink);border-color:var(--accent);margin-bottom:1rem',text:'New updates available. Tap to load.'});
+  b.addEventListener('click',function(){DATA=pending;pending=null;paint();window.scrollTo(0,0)});
+  box.appendChild(b);
+}
+function check(first){
+  fetchData().then(function(d){
+    if(first||!DATA||DATA.sample){DATA=d;paint();return}
+    if(d.signature!==DATA.signature){pending=d;toast(true)}
+    else{DATA.status=d.status;DATA.updated=d.updated;stat()}
+  }).catch(function(){if(first){DATA=SAMPLE;paint()}});
+}
+function stat(){
+  var st=document.getElementById('status');
+  if(DATA.sample){st.textContent='Sample data';return}
+  var ok=DATA.status.filter(function(s){return s.ok}).length;
+  st.textContent='Live · checked '+ago(DATA.updated)+' · '+ok+' of '+DATA.status.length+' sources reachable';
+}
+function live(){
+  try{
+    es=new EventSource('/api/stream');
+    es.addEventListener('update',function(){check(false)});
+  }catch(e){}
+}
+check(true); live();
+setInterval(function(){if(!DATA||!DATA.sample)check(false)},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&DATA&&!DATA.sample)check(false)});
+window.addEventListener('pagehide',mark);
+})();
+</script>
