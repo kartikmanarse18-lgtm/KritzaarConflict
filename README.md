@@ -10,27 +10,28 @@ Free to run. No API keys. No LLM. Node 18+, zero dependencies.
 - Follow a country or keyword. Your "Following" tab shows what is new since your last visit.
 - Optional alerts while the tab is open, and a Telegram digest every morning.
 
-## Set up a new repo (about 10 minutes, no cost)
-1. Create the repo: github.com > New repository > name it `kritzaar`, set it to Public (free Pages needs Public on free plans), and leave it empty.
-2. In a terminal, inside this folder:
-       git init
-       git add .
-       git commit -m "Kritzaar"
-       git branch -M main
-       git remote add origin https://github.com/YOUR-NAME/kritzaar.git
-       git push -u origin main
-   No terminal? Use the repo's "uploading an existing file" link and drag in everything from this folder, including the hidden `.github` folder.
-3. Turn on the website: repo Settings > Pages > Build and deployment > Source: GitHub Actions.
-4. Settings > Actions > General > Workflow permissions: choose "Read and write permissions", then Save.
-5. Actions tab > "Update Kritzaar" > Run workflow. After about a minute your site is live at
-   https://YOUR-NAME.github.io/kritzaar/ and refreshes by itself every 45 minutes.
+## Set up with Cloudflare (free)
+How it works: GitHub builds the news every 45 minutes and saves it on a branch called `data`. Your Cloudflare site shows the page and reads that data. Cloudflare never rebuilds, so you stay inside its free limits.
+
+1. **GitHub repo:** keep it **Public**. Upload everything from this folder, including the hidden `.github` folder.
+2. **Settings > Actions > General > Workflow permissions:** choose "Read and write permissions" and Save.
+3. **Settings > Pages:** make sure GitHub Pages is switched off (Source: None). You do not need it.
+4. **Actions tab > "Update Kritzaar" > Run workflow.** After 1 to 2 minutes a branch named `data` appears in your repo.
+5. **Point the page at your data.** Run `node scripts/wrap.js https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPO/data/stories.json` and commit the new `site/index.html`. (The copy in this zip is already set for kartikmanarse18-lgtm/KritzaarConflict. If your repo name differs, edit the web address near the top of `site/index.html` where it says KRITZAAR_DATA_URL.)
+6. **Cloudflare:** Workers & Pages > Create > Pages > Connect to Git > pick the repo.
+   - Production branch: `main`
+   - Build command: leave empty
+   - Build output directory: `site`
+7. **Important:** in the Cloudflare project, Settings > Builds > Branch control, set Preview branches to **None**. Otherwise every data update would start a Cloudflare build and use up its free monthly build limit.
+
+If your Cloudflare site is a Worker and not Pages, tell me and I will adjust the steps.
 
 ## Morning digest on Telegram (optional, free)
 1. In Telegram, message @BotFather, send /newbot, follow the prompts, and copy the bot token.
 2. Open a chat with your new bot and send it any message. Then open
    https://api.telegram.org/botYOUR_TOKEN/getUpdates and copy the number after "chat":{"id":.
 3. Repo Settings > Secrets and variables > Actions > New repository secret. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
-4. On the Variables tab of the same page, add SITE_URL with your site address from step 5 above.
+4. On the Variables tab of the same page, add SITE_URL with your Cloudflare site address.
 5. Test it: Actions > "Morning digest" > Run workflow. It then sends at 07:00 India time daily.
 
 ## Run it on your own computer instead (every 45 minutes)
@@ -67,3 +68,8 @@ Outlets funded or aligned with a government are labelled on every story. Reuters
 | Monitors & NGOs | Human Rights Watch, Amnesty International, International Crisis Group, Bellingcat |
 
 Run `node scripts/check-sources.js` to test every feed from your own machine. Wrong or blocked feeds are skipped automatically and shown as down on the site.
+
+## If a GitHub run is slow or stuck
+- Only "Update Kritzaar" should run. If you see "pages build and deployment", GitHub Pages is on: turn it off in Settings > Pages.
+- Failed on "Publish data branch": Settings > Actions > General > Workflow permissions must be "Read and write".
+- A run is stopped automatically after 10 minutes. A normal run takes about 1 to 2 minutes.

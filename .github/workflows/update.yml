@@ -1,5 +1,5 @@
-# Free, always-on updates: GitHub runs this every 45 minutes, rebuilds the news,
-# and publishes it on GitHub Pages. No server, no cost, no LLM.
+# Free, always-on news updates every 45 minutes. GitHub builds the data and saves it on a branch
+# called "data". Your Cloudflare site reads it from there, so Cloudflare never has to rebuild.
 name: Update Kritzaar
 on:
   schedule:
@@ -12,28 +12,30 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: kritzaar
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+      - name: Load previous story history
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: data
+          path: out
+      - run: mkdir -p out
       - run: node scripts/build.js
-      - name: Save story history
+      - name: Publish data branch
         run: |
+          cd out
+          rm -rf .git
+          git init -q -b data
           git config user.name "kritzaar-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/items.json
-          git diff --cached --quiet || (git commit -m "Update story history" && git push)
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
-      - uses: actions/deploy-pages@v4
+          git add -A
+          git commit -q -m "Update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data

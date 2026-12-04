@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
 if (!token || !chat) { console.log('Telegram secrets not set; skipping digest.'); process.exit(0); }
-const state = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'stories.json'), 'utf8'));
+const state = JSON.parse(fs.readFileSync(path.join(process.env.KRITZAAR_OUT || path.join(__dirname, '..', 'out'), 'stories.json'), 'utf8'));
 const top = state.stories.slice(0, 7);
 if (!top.length) { console.log('No stories; nothing to send.'); process.exit(0); }
 const site = process.env.SITE_URL || '';

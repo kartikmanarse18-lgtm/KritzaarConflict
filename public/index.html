@@ -547,7 +547,11 @@ function renderAll(){chips();followBar();liveBar();renderHome();sourcesList();fo
 
 /* live data */
 function getJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-function fetchData(){return getJSON('/api/stories').catch(function(){return getJSON('stories.json')})}
+var DATA_URL=window.KRITZAAR_DATA_URL||'';
+function fetchData(){
+  if(DATA_URL)return getJSON(DATA_URL+(DATA_URL.indexOf('?')<0?'?t=':'&t=')+Math.floor(Date.now()/300000));
+  return getJSON('/api/stories').catch(function(){return getJSON('stories.json')});
+}
 function toast(on){
   var t=$('toast');t.textContent='';if(!on)return;
   var b=el('button',{type:'button',cls:'btn',text:'New updates available. Tap to load.'});
@@ -576,8 +580,8 @@ $('q').addEventListener('input',function(e){Q=e.target.value.trim().toLowerCase(
 window.addEventListener('hashchange',function(){if(DATA)route()});
 window.addEventListener('pagehide',mark);
 check(true);
-try{var es=new EventSource('/api/stream');es.addEventListener('update',function(){check(false)})}catch(e){}
-setInterval(function(){if(!DATA||!DATA.sample)check(false)},60000);
+if(!DATA_URL){try{var es=new EventSource('/api/stream');es.addEventListener('update',function(){check(false)})}catch(e){}}
+setInterval(function(){if(!DATA||!DATA.sample)check(false)},DATA_URL?300000:60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&DATA&&!DATA.sample)check(false)});
 })();
 </script>

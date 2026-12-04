@@ -167,7 +167,7 @@ async function fetchFeed(src, now = Date.now()) {
   const c = feedCache.get(src.id) || { items: [], fails: 0, nextTry: 0 };
   if (now < c.nextTry) return { ok: c.fails === 0, items: c.items, error: c.error || null, skipped: true };
   const ac = new AbortController();
-  const t = setTimeout(() => ac.abort(), 9000);
+  const t = setTimeout(() => ac.abort(), 6000);
   const headers = { 'user-agent': 'KritzaarBot/1.0 (news aggregator; links to originals)', accept: 'application/rss+xml, application/xml, text/xml, */*' };
   if (c.etag) headers['if-none-match'] = c.etag;
   if (c.lastModified) headers['if-modified-since'] = c.lastModified;
@@ -215,7 +215,7 @@ const metaOf = (html, names) => {
 async function enrichItem(it) {
   it.ogTried = true;
   const ac = new AbortController();
-  const t = setTimeout(() => ac.abort(), 6000);
+  const t = setTimeout(() => ac.abort(), 4000);
   try {
     const r = await fetch(it.url, { signal: ac.signal, redirect: 'follow', headers: { 'user-agent': 'KritzaarBot/1.0 (link preview; links to originals)', accept: 'text/html' } });
     if (!r.ok || !/html/i.test(r.headers.get('content-type') || 'html')) return;
@@ -232,7 +232,7 @@ async function enrichItem(it) {
     if (!it.summary || it.summary.length < 40) { const d = toText(metaOf(html, ['og:description', 'description', 'twitter:description'])); if (d) it.summary = brief(d); }
   } catch { /* leave as is; the card still links to the original */ } finally { clearTimeout(t); }
 }
-async function enrichStore(store, now = Date.now(), cap = 30, workers = 6) {
+async function enrichStore(store, now = Date.now(), cap = 20, workers = 10) {
   const todo = Object.values(store)
     .filter(i => !i.ogTried && !i.video && (!i.image || !i.summary || i.summary.length < 40))
     .filter(i => CONFLICT.test(i.title + ' ' + (i.summary || '')) && now - (i.time || now) <= MAX_AGE_MS)
