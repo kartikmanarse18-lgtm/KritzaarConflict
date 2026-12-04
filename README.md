@@ -10,6 +10,7 @@ Free to run. No API keys. No LLM. Node 18+, zero dependencies.
 - Follow a country or keyword. Your "Following" tab shows what is new since your last visit.
 - Optional alerts while the tab is open, and a Telegram digest every morning.
 
+
 ## Set up with Cloudflare (free)
 How it works: GitHub builds the news every 2 hours and saves it on a branch called `data`. Your Cloudflare site shows the page and reads that data. Cloudflare never rebuilds, so you stay inside its free limits.
 
