@@ -37,6 +37,7 @@ const safeUrl = u => {
     return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : '';
   } catch { return ''; }
 };
+const httpsify = u => u.replace(/^http:\/\/(?!localhost|127\.)/i, 'https://');
 const attrs = s => {
   const o = {};
   for (const m of s.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)) o[m[1].toLowerCase()] = m[2];
@@ -61,12 +62,12 @@ function parseFeed(xml, src) {
     link = safeUrl(link);
     const dateStr = toText(rawTag(b, 'pubDate') || rawTag(b, 'published') || rawTag(b, 'updated') || rawTag(b, 'dc:date'));
     const time = Date.parse(dateStr) || 0;
-    const descRaw = rawTag(b, 'description') || rawTag(b, 'summary') || rawTag(b, 'content:encoded');
+    const descRaw = rawTag(b, 'description') || rawTag(b, 'summary') || rawTag(b, 'media:description') || rawTag(b, 'content:encoded');
     const summary = brief(toText(descRaw));
     let image = '', audio = '', video = '';
     for (const m of b.matchAll(/<(enclosure|media:content|media:thumbnail)\b([^>]*)>/gi)) {
       const a = attrs(m[2]);
-      const url = safeUrl(a.url);
+      const url = httpsify(safeUrl(a.url));
       if (!url) continue;
       const type = (a.type || '').toLowerCase();
       const medium = (a.medium || '').toLowerCase();
@@ -74,9 +75,11 @@ function parseFeed(xml, src) {
       else if (/^video\//.test(type) || medium === 'video') video = video || url;
       else if (m[1].toLowerCase() === 'media:thumbnail' || /^image\//.test(type) || medium === 'image' || /\.(jpe?g|png|webp|gif)(\?|$)/i.test(url)) image = image || url;
     }
+    const yt = toText(rawTag(b, 'yt:videoId'));
+    if (/^[\w-]{6,}$/.test(yt)) video = video || 'https://www.youtube-nocookie.com/embed/' + yt;
     if (!image) {
       const m = decode(unCdata(descRaw)).match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
-      if (m) image = safeUrl(m[1]);
+      if (m) image = httpsify(safeUrl(m[1]));
     }
     return { src: src.id, name: src.name, group: src.group, ownership: src.ownership, title, url: link, time, summary, image, audio, video };
   }).filter(i => i.title && i.url);
@@ -104,24 +107,36 @@ function buildStories(items, now = Date.now()) {
     let best = null, bestScore = 0;
     for (const c of clusters) {
       if (c.region !== it.region) continue;
-      let shared = 0;
-      tk.forEach(w => { if (c.tokens.has(w)) shared++; });
-      const jac = shared / (tk.size + c.tokens.size - shared || 1);
-      if ((shared >= 3 || jac >= 0.3) && jac >= bestScore) { best = c; bestScore = jac; }
+      if (Math.abs(c.items[0].time - it.time) > 36 * 3600e3) continue;
+      // compare against each report already in the story, so differently-worded accounts still join
+      for (const m of c.sets) {
+        let shared = 0;
+        tk.forEach(w => { if (m.has(w)) shared++; });
+        const jac = shared / (tk.size + m.size - shared || 1);
+        const ok = shared >= 3 || jac >= 0.3 || (shared >= 2 && jac >= 0.15);
+        if (ok && jac >= bestScore) { best = c; bestScore = jac; }
+      }
     }
-    if (best) { best.items.push(it); tk.forEach(w => best.tokens.add(w)); }
-    else clusters.push({ region: it.region, tokens: new Set(tk), items: [it] });
+    if (best) { best.items.push(it); best.sets.push(tk); }
+    else clusters.push({ region: it.region, sets: [tk], items: [it] });
   }
 
   const stories = clusters.map(c => {
-    const seen = new Set();
-    const items = c.items.filter(i => (seen.has(i.src) ? false : seen.add(i.src)));
+    // one entry per outlet; a video feed from the same outlet adds its video to that outlet instead of counting twice
+    const byOutlet = new Map();
+    for (const i of c.items) {
+      const k = i.name.replace(/ \(video\)$/, '');
+      const prev = byOutlet.get(k);
+      if (!prev) byOutlet.set(k, { ...i, name: k });
+      else for (const f of ['video', 'image', 'audio']) if (!prev[f] && i[f]) prev[f] = i[f];
+    }
+    const items = [...byOutlet.values()];
     const lead = items.find(i => i.image) || items[0];
     const briefItem = items.slice().sort((a, b) => b.summary.length - a.summary.length)[0];
     const groups = new Map();
     items.forEach(i => {
       if (!groups.has(i.group)) groups.set(i.group, []);
-      groups.get(i.group).push({ id: i.src, name: i.name, ownership: i.ownership, headline: i.title, summary: i.summary, url: i.url, time: i.time, firstSeen: i.firstSeen });
+      groups.get(i.group).push({ id: i.src, name: i.name, ownership: i.ownership, headline: i.title, summary: i.summary, url: i.url, time: i.time, firstSeen: i.firstSeen, image: i.image || '', audio: i.audio || '', video: i.video || '' });
     });
     const pick = k => { const m = items.find(i => i[k]); return m ? { url: m[k], from: m.name, page: m.url } : null; };
     const outletCount = items.length;
@@ -178,10 +193,53 @@ async function fetchFeed(src, now = Date.now()) {
 function mergeStore(store, items, now = Date.now()) {
   for (const it of items) {
     const old = store[it.url];
-    store[it.url] = old ? { ...it, firstSeen: old.firstSeen } : { ...it, firstSeen: now };
+    store[it.url] = old
+      ? { ...it, firstSeen: old.firstSeen, ogTried: old.ogTried, image: it.image || old.image, audio: it.audio || old.audio, video: it.video || old.video, summary: it.summary || old.summary }
+      : { ...it, firstSeen: now };
   }
   for (const k of Object.keys(store)) if (now - (store[k].time || store[k].firstSeen) > MAX_AGE_MS) delete store[k];
   return store;
+}
+
+
+// ---- Embedded proof: read each article's own preview (og:image / og:video / og:audio) once ----
+const metaOf = (html, names) => {
+  for (const n of names) {
+    const a = html.match(new RegExp('<meta[^>]+(?:property|name)=["\']' + n + '["\'][^>]*content=["\']([^"\']+)["\']', 'i'));
+    const b = html.match(new RegExp('<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' + n + '["\']', 'i'));
+    const m = a || b;
+    if (m) return decode(m[1]).trim();
+  }
+  return '';
+};
+async function enrichItem(it) {
+  it.ogTried = true;
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), 6000);
+  try {
+    const r = await fetch(it.url, { signal: ac.signal, redirect: 'follow', headers: { 'user-agent': 'KritzaarBot/1.0 (link preview; links to originals)', accept: 'text/html' } });
+    if (!r.ok || !/html/i.test(r.headers.get('content-type') || 'html')) return;
+    const html = (await r.text()).slice(0, 400000);
+    const abs = u => { try { return httpsify(new URL(u, r.url || it.url).href); } catch { return ''; } };
+    if (!it.image) { const u = metaOf(html, ['og:image:secure_url', 'og:image', 'twitter:image', 'twitter:image:src']); if (u) it.image = abs(u); }
+    if (!it.video) {
+      const v = abs(metaOf(html, ['og:video:secure_url', 'og:video', 'twitter:player:stream']));
+      const yt = /youtube(?:-nocookie)?\.com\/embed\/([\w-]{6,})/.exec(v);
+      if (yt) it.video = 'https://www.youtube-nocookie.com/embed/' + yt[1];
+      else if (/\.(mp4|webm)(\?|$)/i.test(v)) it.video = v;
+    }
+    if (!it.audio) { const a = abs(metaOf(html, ['og:audio:secure_url', 'og:audio'])); if (/\.(mp3|m4a|ogg|aac)(\?|$)/i.test(a)) it.audio = a; }
+    if (!it.summary || it.summary.length < 40) { const d = toText(metaOf(html, ['og:description', 'description', 'twitter:description'])); if (d) it.summary = brief(d); }
+  } catch { /* leave as is; the card still links to the original */ } finally { clearTimeout(t); }
+}
+async function enrichStore(store, now = Date.now(), cap = 30, workers = 6) {
+  const todo = Object.values(store)
+    .filter(i => !i.ogTried && !i.video && (!i.image || !i.summary || i.summary.length < 40))
+    .filter(i => CONFLICT.test(i.title + ' ' + (i.summary || '')) && now - (i.time || now) <= MAX_AGE_MS)
+    .sort((a, b) => b.time - a.time).slice(0, cap);
+  let k = 0;
+  await Promise.all(Array.from({ length: workers }, async () => { while (k < todo.length) await enrichItem(todo[k++]); }));
+  return todo.length;
 }
 
 async function pollAll(store, now = Date.now()) {
@@ -189,12 +247,13 @@ async function pollAll(store, now = Date.now()) {
   const fresh = [];
   const status = results.map((r, i) => {
     fresh.push(...r.items);
-    return { id: SOURCES[i].id, name: SOURCES[i].name, ok: r.ok, count: r.items.length, error: r.error || null };
+    return { id: SOURCES[i].id, name: SOURCES[i].name, group: SOURCES[i].group, ownership: SOURCES[i].ownership, ok: r.ok, count: r.items.length, error: r.error || null };
   });
   mergeStore(store, fresh, now);
+  await enrichStore(store, now);
   const stories = buildStories(Object.values(store), now);
   const signature = stories.map(s => s.id + ':' + s.outletCount).join('|');
   return { stories, status, updated: now, signature };
 }
 
-module.exports = { SOURCES, parseFeed, buildStories, pollAll, mergeStore };
+module.exports = { SOURCES, parseFeed, buildStories, pollAll, mergeStore, enrichStore };

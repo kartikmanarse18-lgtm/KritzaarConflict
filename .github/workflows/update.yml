@@ -1,9 +1,14 @@
-# Free, always-on updates: GitHub runs this every 10 minutes, rebuilds the news,
+# Free, always-on updates: GitHub runs this every 45 minutes, rebuilds the news,
 # and publishes it on GitHub Pages. No server, no cost, no LLM.
 name: Update Kritzaar
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # Cron cannot say "every 45 minutes", so four lines give an exact 45-minute rhythm over each 3 hours:
+    # :00 and :45 on hours 0,3,6..., :30 on hours 1,4,7..., :15 on hours 2,5,8...
+    - cron: '0 0,3,6,9,12,15,18,21 * * *'
+    - cron: '45 0,3,6,9,12,15,18,21 * * *'
+    - cron: '30 1,4,7,10,13,16,19,22 * * *'
+    - cron: '15 2,5,8,11,14,17,20,23 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write

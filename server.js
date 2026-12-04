@@ -1,12 +1,12 @@
 'use strict';
-// Kritzaar live server: polls feeds every POLL_SECONDS (default 120), pushes changes to open pages (SSE).
+// Kritzaar live server: polls feeds every POLL_SECONDS (default 2700 = 45 minutes), pushes changes to open pages (SSE).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { pollAll } = require('./core');
 
 const PORT = process.env.PORT || 3000;
-const POLL_MS = Math.max(30, +process.env.POLL_SECONDS || 120) * 1000;
+const POLL_MS = Math.max(30, +process.env.POLL_SECONDS || 2700) * 1000;
 const STORE_FILE = path.join(__dirname, 'data', 'items.json');
 
 let store = {};
