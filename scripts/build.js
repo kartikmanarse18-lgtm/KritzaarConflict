@@ -2,7 +2,7 @@
 // One poll, then write items.json (story history) and stories.json (what the site reads) into the out folder.
 const fs = require('fs');
 const path = require('path');
-const { pollAll } = require('../core');
+const { pollAll, toFeed } = require('../core');
 const out = path.resolve(process.env.KRITZAAR_OUT || path.join(__dirname, '..', 'out'));
 
 (async () => {
@@ -12,5 +12,6 @@ const out = path.resolve(process.env.KRITZAAR_OUT || path.join(__dirname, '..', 
   const state = await pollAll(store);
   fs.writeFileSync(path.join(out, 'items.json'), JSON.stringify(store));
   fs.writeFileSync(path.join(out, 'stories.json'), JSON.stringify(state));
+  fs.writeFileSync(path.join(out, 'conflicts.json'), JSON.stringify(toFeed(state), null, 1));
   console.log(state.stories.length + ' stories, ' + state.status.filter(s => s.ok).length + '/' + state.status.length + ' sources ok');
 })();

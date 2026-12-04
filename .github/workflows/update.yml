@@ -1,14 +1,10 @@
-# Free, always-on news updates every 45 minutes. GitHub builds the data and saves it on a branch
+# Free, always-on news updates every 2 hours. GitHub builds the data and saves it on a branch
 # called "data". Your Cloudflare site reads it from there, so Cloudflare never has to rebuild.
 name: Update Kritzaar
 on:
   schedule:
-    # Cron cannot say "every 45 minutes", so four lines give an exact 45-minute rhythm over each 3 hours:
-    # :00 and :45 on hours 0,3,6..., :30 on hours 1,4,7..., :15 on hours 2,5,8...
-    - cron: '0 0,3,6,9,12,15,18,21 * * *'
-    - cron: '45 0,3,6,9,12,15,18,21 * * *'
-    - cron: '30 1,4,7,10,13,16,19,22 * * *'
-    - cron: '15 2,5,8,11,14,17,20,23 * * *'
+    # Every 2 hours, at minute 17 (GitHub drops the busy top-of-the-hour slots more often).
+    - cron: '17 */2 * * *'
   workflow_dispatch: {}
 permissions:
   contents: write

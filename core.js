@@ -146,6 +146,7 @@ function buildStories(items, now = Date.now()) {
       region: c.region,
       headline: lead.title,
       brief: briefItem.summary,
+      briefFrom: briefItem.name,
       time,
       outletCount,
       firstSeen: Math.min(...items.map(i => i.firstSeen)),
@@ -256,4 +257,31 @@ async function pollAll(store, now = Date.now()) {
   return { stories, status, updated: now, signature };
 }
 
-module.exports = { SOURCES, parseFeed, buildStories, pollAll, mergeStore, enrichStore };
+
+// ---- Structured feed (one entry per conflict story, outlets listed with verbatim headlines) ----
+function toFeed(state, now = Date.now()) {
+  const iso = t => new Date(t).toISOString();
+  return state.stories.map(s => {
+    const outs = [];
+    s.perspectives.forEach(g => g.outlets.forEach(o => outs.push({ o, group: g.group })));
+    outs.sort((a, b) => a.o.time - b.o.time);
+    const first = outs.length ? outs[0].o.time : s.time;
+    const status = now - first < 3 * 3600e3 ? 'Breaking' : now - s.time < 12 * 3600e3 ? 'Developing' : 'Earlier';
+    return {
+      id: s.id,
+      title: s.headline,
+      region: s.region,
+      status,
+      lastUpdated: iso(s.lastUpdate || s.time),
+      contextSummary: s.brief ? s.brief + (s.briefFrom ? ' (summary from ' + s.briefFrom + ')' : '') : '',
+      perspectives: s.groupCount,
+      outlets: outs.map((x, i) => {
+        let domain = '';
+        try { domain = new URL(x.o.url).hostname.replace(/^www\./, ''); } catch {}
+        return { name: x.o.name, domain, group: x.group, ownership: x.o.ownership, headline: x.o.headline, publishedAt: iso(x.o.time), isFirstReport: i === 0, proofUrl: x.o.url };
+      })
+    };
+  });
+}
+
+module.exports = { toFeed, SOURCES, parseFeed, buildStories, pollAll, mergeStore, enrichStore };

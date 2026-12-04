@@ -11,13 +11,13 @@ Free to run. No API keys. No LLM. Node 18+, zero dependencies.
 - Optional alerts while the tab is open, and a Telegram digest every morning.
 
 ## Set up with Cloudflare (free)
-How it works: GitHub builds the news every 45 minutes and saves it on a branch called `data`. Your Cloudflare site shows the page and reads that data. Cloudflare never rebuilds, so you stay inside its free limits.
+How it works: GitHub builds the news every 2 hours and saves it on a branch called `data`. Your Cloudflare site shows the page and reads that data. Cloudflare never rebuilds, so you stay inside its free limits.
 
 1. **GitHub repo:** keep it **Public**. Upload everything from this folder, including the hidden `.github` folder.
 2. **Settings > Actions > General > Workflow permissions:** choose "Read and write permissions" and Save.
 3. **Settings > Pages:** make sure GitHub Pages is switched off (Source: None). You do not need it.
 4. **Actions tab > "Update Kritzaar" > Run workflow.** After 1 to 2 minutes a branch named `data` appears in your repo.
-5. **Point the page at your data.** Run `node scripts/wrap.js https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPO/data/stories.json` and commit the new `site/index.html`. (The copy in this zip is already set for kartikmanarse18-lgtm/KritzaarConflict. If your repo name differs, edit the web address near the top of `site/index.html` where it says KRITZAAR_DATA_URL.)
+5. **Point the page at your data.** Edit `src/page.src.html` if you want to change the design, then run `node scripts/make-site.js https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPO/data/stories.json` and commit the new `public/index.html`, `site/index.html` and `site/og-image.png`. To switch on the Discover / Games / AI Arena links, fill in the `HUB` line near the top of the script in `src/page.src.html` and rebuild. (The copy in this zip is already set for kartikmanarse18-lgtm/KritzaarConflict. If your repo name differs, edit the web address near the top of `site/index.html` where it says KRITZAAR_DATA_URL.)
 6. **Cloudflare:** Workers & Pages > Create > Pages > Connect to Git > pick the repo.
    - Production branch: `main`
    - Build command: leave empty
@@ -38,8 +38,11 @@ If your Cloudflare site is a Worker and not Pages, tell me and I will adjust the
     node server.js
 Open http://localhost:3000. Speed is set by POLL_SECONDS (minimum 30).
 
+## Structured feed
+Each run also writes `conflicts.json` to the `data` branch (id, title, region, status, contextSummary, perspectives, outlets with ownership, first-report flag and proof link), so your other Kritzaar pages can reuse the same data.
+
 ## Notes
-- GitHub runs the schedule every 45 minutes, and runs can start a few minutes late. To change it, edit the cron lines in .github/workflows/update.yml.
+- GitHub runs the schedule every 2 hours, and runs can start a few minutes late. To change it, edit the cron lines in .github/workflows/update.yml.
 - Add or remove outlets in sources.json (any RSS or Atom feed). A failing feed backs off and shows as "down".
 - Followed topics are saved in each reader's own browser. Alerts only fire while the tab is open.
 
