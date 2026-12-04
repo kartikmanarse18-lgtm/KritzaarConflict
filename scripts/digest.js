@@ -8,7 +8,7 @@ const state = JSON.parse(fs.readFileSync(path.join(process.env.KRITZAAR_OUT || p
 const top = state.stories.slice(0, 7);
 if (!top.length) { console.log('No stories; nothing to send.'); process.exit(0); }
 const site = process.env.SITE_URL || '';
-const lines = top.map((s, i) => `${i + 1}. ${s.headline}\n   ${s.outletCount} outlets · ${s.groupCount} viewpoints · ${s.region}`);
+const lines = top.map((s, i) => `${i + 1}. ${s.headline}\n   ${s.outletCount} outlets \u00b7 ${s.groupCount} viewpoints \u00b7 ${s.region}`);
 const text = 'Kritzaar morning digest\nMost widely reported conflict stories:\n\n' + lines.join('\n\n') + (site ? '\n\nAll sides and proof: ' + site : '');
 fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
   method: 'POST', headers: { 'content-type': 'application/json' },
