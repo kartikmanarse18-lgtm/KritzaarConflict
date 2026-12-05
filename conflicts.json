@@ -1,0 +1,2572 @@
+[
+ {
+  "id": "b250cm92ZXJzeQ",
+  "title": "Europe pushes for Ukraine peace talks as Russia fuels new controversy",
+  "region": "Ukraine & Russia",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T13:24:56.884Z",
+  "contextSummary": "Facility in Nizhny Novgorod region says emergency incident poses no danger to the environment or public Five ⁠people have died ⁠in a fire at a nuclear research centre in Russia’s central Nizhny ⁠Novgorod region, emergency services have said. (summary from The Guardian)",
+  "perspectives": 11,
+  "outlets": [
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "5 killed as Russian fresh strikes on Ukraine hit a mall and other sites in Kyiv as war intensifies",
+    "publishedAt": "2026-12-04T03:18:35.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.hindustantimes.com/world-news/5-killed-as-russian-fresh-strikes-on-ukraine-hit-a-mall-and-other-sites-in-kyiv-as-war-intensifies-101796354059768.html"
+   },
+   {
+    "name": "Sky News",
+    "domain": "news.sky.com",
+    "group": "UK",
+    "ownership": "UK, private (Comcast)",
+    "headline": "Five die at Russian nuclear arms centre",
+    "publishedAt": "2026-12-04T06:23:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://news.sky.com/story/five-die-in-fire-at-russias-main-nuclear-research-centre-13618708"
+   },
+   {
+    "name": "The Japan Times",
+    "domain": "japantimes.co.jp",
+    "group": "Asia-Pacific",
+    "ownership": "Japan, private",
+    "headline": "Ukrainian ballerina vows to dance on after Russian attack on venue",
+    "publishedAt": "2026-12-04T07:50:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.japantimes.co.jp/news/2026/12/04/world/politics/ukrainian-ballerina/"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "Munitions blast kills five at Russian nuclear research centre",
+    "publishedAt": "2026-12-04T09:16:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/2026/12/04/five-dead-in-russian-nuclear-centre-incident-with-casualties-among-staff"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "Poland says it does not want Russia-Ukraine war to spread",
+    "publishedAt": "2026-12-04T10:54:28.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/europe/poland-says-it-does-not-want-russia-ukraine-war-to-spread/4147769"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Attacks on Black Sea Shipping Choke Ukraine and Russia Food Exports",
+    "publishedAt": "2026-12-04T11:19:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/04/world/europe/russia-ukraine-grain-black-sea.html"
+   },
+   {
+    "name": "ReliefWeb (UN OCHA)",
+    "domain": "reliefweb.int",
+    "group": "UN & aid agencies",
+    "ownership": "United Nations (OCHA)",
+    "headline": "Nowhere safe in Ukraine as horrific attacks make life unlivable, people short of heat and fuel | International Rescue Committee",
+    "publishedAt": "2026-12-04T12:33:07.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://reliefweb.int/report/ukraine/nowhere-safe-ukraine-horrific-attacks-make-life-unlivable-people-short-heat-and-fuel-international-rescue-committee"
+   },
+   {
+    "name": "The Washington Post",
+    "domain": "washingtonpost.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Drones bring menorahs to Jewish soldiers in Ukraine ahead of Hanukkah",
+    "publishedAt": "2026-12-04T16:00:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.washingtonpost.com/world/2026/12/04/drones-bring-menorahs-jewish-soldiers-ukraine-ahead-hanukkah/"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "Five killed in fire at Russian nuclear research centre",
+    "publishedAt": "2026-12-04T16:07:39.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident"
+   },
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Russia slams Ukraine with fiery drone attacks",
+    "publishedAt": "2026-12-04T16:08:55.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.cbsnews.com/video/russia-slams-ukraine-with-fiery-drone-attacks/"
+   },
+   {
+    "name": "DW",
+    "domain": "youtube.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "Several killed at Russia’s secret weapons site | DW News",
+    "publishedAt": "2026-12-04T16:34:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/watch?v=e6BPRnQc3TI"
+   },
+   {
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Five people killed during fire at Russia's main nuclear weapons research center",
+    "publishedAt": "2026-12-04T17:53:29.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.foxnews.com/world/five-people-killed-fire-russias-main-nuclear-weapons-research-center"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "\"New Low\": France And Britain Slam Russia For Fake Ukraine War Transcript",
+    "publishedAt": "2026-12-04T18:54:02.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/new-low-france-and-britain-slam-russia-for-fake-ukraine-war-transcript-12419571#publisher=newsstand"
+   },
+   {
+    "name": "BBC News",
+    "domain": "youtube.com",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "Russia mocked over “fake” claims that UK and France plotting to prolong Ukraine war | BBC News",
+    "publishedAt": "2026-12-04T23:55:48.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/watch?v=snJ_owZV8MA"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Russia steps up pressure on Europe as Ukraine strikes, missile incursion raise alarm",
+    "publishedAt": "2026-12-05T00:00:59.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/russia-steps-up-pressure-on-europe-as-ukraine-strikes-missile-incursion-raise-alarm-3015289"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "At least four people killed in Russian missile attacks on Ukraine",
+    "publishedAt": "2026-12-05T05:28:55.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/5/two-killed-and-at-least-11-wounded-in-russian-missile-attack-on-kyiv?traffic_source=rss"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Russia pummels Kyiv with ballistic missiles, killing 2 and wounding 17",
+    "publishedAt": "2026-12-05T09:01:01.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/russia-pummels-kyiv-ballistic-missiles-killing-2-wounding-138686127"
+   },
+   {
+    "name": "Ukrinform",
+    "domain": "ukrinform.net",
+    "group": "Ukraine",
+    "ownership": "Ukrainian state news agency",
+    "headline": "Russian strikes cause power outages in six regions of Ukraine",
+    "publishedAt": "2026-12-05T11:24:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ukrinform.net/rubric-economy/4191987-russian-strikes-cause-power-outages-in-six-regions-of-ukraine.html"
+   },
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "Five years into the Ukraine war, Putin’s meat grinder is losing more Russian troops than ever",
+    "publishedAt": "2026-12-05T11:54:55.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.independent.co.uk/news/world/europe/russia-ukraine-war-record-troop-losses-b3095583.html"
+   },
+   {
+    "name": "Kyiv Independent",
+    "domain": "kyivindependent.com",
+    "group": "Ukraine",
+    "ownership": "Ukraine, independent",
+    "headline": "Russian attacks kill 8, injure 59 across Ukraine over the past day as ballistic missiles target several oblasts",
+    "publishedAt": "2026-12-05T12:04:25.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "Over 600,000 Russian troops killed in Ukraine: UK spy agency boss",
+    "publishedAt": "2026-12-05T12:11:43.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/world/russia-central-asia/article/3376982/over-600000-russian-troops-killed-ukraine-uk-spy-agency-boss"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Over 6,00,000 Russian troops killed in Ukraine since Moscow invaded, U.K. MI6 spy agency chief says",
+    "publishedAt": "2026-12-05T12:20:46.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/over-600000-russian-troops-killed-in-ukraine-since-moscow-invaded-uk-mi6-spy-agency-chief-says/article71780720.ece"
+   },
+   {
+    "name": "The Moscow Times",
+    "domain": "themoscowtimes.com",
+    "group": "Russian exile media",
+    "ownership": "Netherlands-based, independent",
+    "headline": "4 Killed by Russian Attacks on Ukraine, Key Dam Targeted",
+    "publishedAt": "2026-12-05T12:37:51.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.themoscowtimes.com/2026/12/05/4-killed-by-russian-attacks-on-ukraine-key-dam-targeted-a812459"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Lavrov says Russia never to allow Ukraine to join NATO",
+    "publishedAt": "2026-12-05T12:45:35.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/politics/2230099"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "Europe pushes for Ukraine peace talks as Russia fuels new controversy",
+    "publishedAt": "2026-12-05T12:58:22.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/europe-pushes-for-ukraine-peace-talks-as-russia-fuels-new-controversy"
+   }
+  ]
+ },
+ {
+  "id": "25lLWF0dGFjay8",
+  "title": "Explosions reported at Temryuk port amid Ukrainian drone attack",
+  "region": "Ukraine & Russia",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "Ukraine says it sank Russian warship, hit cargo ship in naval drone attack off Libya [Screengrab/AA] \" data-large-file=\"https://i0.wp.com/www.middleeastmonitor.com/wp-content/uploads/2026/11/photo_2026-11-26_09-35-14-1.jpg?fit=920%2C613&ssl=1\" /> Preliminary… (summary from Middle East Monitor)",
+  "perspectives": 9,
+  "outlets": [
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Libya’s eastern-based govt claims sea drones that struck Russian ships were launched from Albanian coast, involved Ukrainian personnel",
+    "publishedAt": "2026-12-02T18:07:01.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.middleeastmonitor.com/20261202-libyas-eastern-based-govt-claims-sea-drones-that-struck-russian-ships-were-launched-from-albanian-coast-involved-ukrainian-personnel/"
+   },
+   {
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "'Center of Kyiv burning': Russian jet-powered drone swarms kill 10, damage German Embassy",
+    "publishedAt": "2026-12-02T22:14:10.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.foxnews.com/world/center-kyiv-burning-russian-jet-powered-drones-kill-least-10-damage-german-embassy"
+   },
+   {
+    "name": "The Washington Post",
+    "domain": "washingtonpost.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Strike in Kyiv kills 10, damages another European diplomatic building",
+    "publishedAt": "2026-12-02T23:54:35.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.washingtonpost.com/world/2026/12/02/russian-strike-central-kyiv-kills-8-damages-german-embassy/"
+   },
+   {
+    "name": "The Moscow Times",
+    "domain": "themoscowtimes.com",
+    "group": "Russian exile media",
+    "ownership": "Netherlands-based, independent",
+    "headline": "Germany Summons Russian Ambassador After ‘Provocative’ Attack Near Embassy in Kyiv",
+    "publishedAt": "2026-12-03T13:45:22.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.themoscowtimes.com/2026/12/03/germany-summons-russian-ambassador-after-provocative-attack-near-embassy-in-kyiv-a812442"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "Ukraine: CCTV captures moment Russian strike hits Kyiv shopping mall",
+    "publishedAt": "2026-12-03T15:03:50.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/video/2026/12/03/ukraine-cctv-captures-moment-russian-strike-hits-kyiv-shopping-mall"
+   },
+   {
+    "name": "Africanews",
+    "domain": "africanews.com",
+    "group": "Africa",
+    "ownership": "Pan-African, private",
+    "headline": "Ukraine: CCTV captures moment Russian strike hits Kyiv shopping mall",
+    "publishedAt": "2026-12-03T15:03:56.000Z",
+    "isFirstReport": false,
+    "proofUrl": "http://www.africanews.com/2026/12/03/ukraine-cctv-captures-moment-russian-strike-hits-kyiv-shopping-mall/"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Kyiv opera house staff clear debris after Russian strike that killed longtime musician",
+    "publishedAt": "2026-12-03T15:17:34.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/kyiv-opera-house-staff-clear-debris-after-russian-138633437"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "4 killed as Kyiv mall takes direct Russian hit in third straight day of strikes",
+    "publishedAt": "2026-12-03T16:17:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/video/20261203-4-killed-as-kyiv-mall-takes-direct-russian-hit-in-third-straight-day-of-strikes"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "4 killed as Kyiv mall takes a direct Russian hit in third straight day of daytime strikes",
+    "publishedAt": "2026-12-03T16:20:28.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/4-killed-as-kyiv-mall-takes-a-direct-russian-hit-in-third-straight-day-of-daytime-strikes/article71774170.ece"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Russian Strikes, Including on Opera House, Kill Civilians in Kyiv",
+    "publishedAt": "2026-12-03T17:34:19.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/02/world/europe/kyiv-russian-strikes-civilians.html"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "Russia strikes shopping centre as it bombs Kyiv for third consecutive day",
+    "publishedAt": "2026-12-03T19:15:52.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/world/2026/dec/03/russia-strikes-shopping-centre-attacks-kyiv-ukraine"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Ukrainian energy minister: Russia launched 40 attacks on energy targets in three days",
+    "publishedAt": "2026-12-03T20:03:09.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/ukrainian-energy-minister-russia-launched-40-attacks-on-energy-targets-in-three-days-3015129"
+   },
+   {
+    "name": "Ukrinform",
+    "domain": "ukrinform.net",
+    "group": "Ukraine",
+    "ownership": "Ukrainian state news agency",
+    "headline": "National Medical Library in Kyiv damaged in Russian attack",
+    "publishedAt": "2026-12-03T21:28:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ukrinform.net/rubric-ato/4191242-national-medical-library-in-kyiv-damaged-in-russian-attack.html"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Russian forces repel massive Ukrainian drone attack on Kherson region",
+    "publishedAt": "2026-12-03T22:08:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/politics/2229321"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+    "publishedAt": "2026-12-03T22:21:29.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Zelenskyy pushes for interceptors as Russian attacks intensify",
+    "publishedAt": "2026-12-03T23:53:49.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/3/zelenskyy-pushes-for-interceptors-as-russian-attacks-intensify?traffic_source=rss"
+   },
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Russia kills Ukrainian civilians in shopping mall and opera attacks",
+    "publishedAt": "2026-12-04T00:26:32.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.cbsnews.com/video/russia-kills-ukrainian-civilians-shopping-mall-opera-attacks/"
+   },
+   {
+    "name": "Kyiv Independent",
+    "domain": "kyivindependent.com",
+    "group": "Ukraine",
+    "ownership": "Ukraine, independent",
+    "headline": "Explosions reported at Temryuk port amid Ukrainian drone attack",
+    "publishedAt": "2026-12-04T00:54:52.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://kyivindependent.com/explosions-reported-at-temryuk-port-amid-ukrainian-drone-attack/"
+   }
+  ]
+ },
+ {
+  "id": "y1ob3N0YWdlcy8",
+  "title": "At least 5 reportedly killed, dozens held hostage in Pakistan mining camp",
+  "region": "South Asia",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T13:24:56.884Z",
+  "contextSummary": "Militants attack a camp at Barrick Mining’s Reko Diq copper-gold project and take a group of people hostage, including foreign nationals Get our breaking news email , free app or daily news podcast At least two Australians are among up to 30 hostages… (summary from The Guardian)",
+  "perspectives": 7,
+  "outlets": [
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "8 dead in Pakistan, 14 injured as militants seize hostages at mining camp",
+    "publishedAt": "2026-12-05T01:07:57.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.scmp.com/news/asia/south-asia/article/3376945/militants-take-hostages-pakistan-mining-camp-raid-including-foreigners"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Baloch Rebels Attack Pakistan Mining Camp, Take Foreigners Hostage",
+    "publishedAt": "2026-12-05T02:23:10.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/militants-attack-pakistans-reko-diq-mining-camp-take-foreigners-hostage-12419976#publisher=newsstand"
+   },
+   {
+    "name": "DW",
+    "domain": "dw.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "Pakistan: Separatists seize hostages at Canadian-run mine",
+    "publishedAt": "2026-12-05T04:04:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dw.com/en/pakistan-separatists-seize-hostages-at-canadian-run-mine/a-80147501?maca=en-rss-en-world-4025-rdf"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "At least two Australians among miners taken hostage in Pakistan",
+    "publishedAt": "2026-12-05T04:46:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/australia-news/2026/dec/05/at-least-two-australians-among-miners-taken-hostage-in-pakistan-reports-ntwnfb"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "5 killed in attack on mining project in SW Pakistan; 2 dozen still hostage",
+    "publishedAt": "2026-12-05T06:52:55.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/world/5-killed-in-attack-on-mining-project-in-sw-pakistan-2-dozen-still-hostage/4148592"
+   },
+   {
+    "name": "CNA",
+    "domain": "channelnewsasia.com",
+    "group": "Asia-Pacific",
+    "ownership": "Singapore, state-owned broadcaster",
+    "headline": "Five people killed, 14 wounded in attack at Pakistan mine",
+    "publishedAt": "2026-12-05T08:18:08.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.channelnewsasia.com/asia/pakistan-mine-attack-hostages-australia-6606631"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "Attack on Canadian-operated mining project in Pakistan kills five",
+    "publishedAt": "2026-12-05T08:35:30.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/2026/12/05/attack-on-canadian-operated-mining-project-in-pakistan-kills-five"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Reko Diq mine attack LIVE updates: Australians, South Africans among 24 hostages; BLF warns against military action",
+    "publishedAt": "2026-12-05T09:20:10.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/reko-diq-pakistan-mine-attack-live-updates-dead-injured-balochistan-hostages-rescued-police-australians-video-101796460800210.html"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Insurgents in Pakistan Attack Vast Mining Project, Taking Hostages, Authorities Say",
+    "publishedAt": "2026-12-05T10:16:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/04/world/asia/insurgents-pakistan-balochistan-attack-mine.html"
+   },
+   {
+    "name": "NPR",
+    "domain": "npr.org",
+    "group": "US",
+    "ownership": "US public media",
+    "headline": "Pakistani official says 5 killed in Balochistan mine camp attack and many held hostage",
+    "publishedAt": "2026-12-05T10:43:08.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.npr.org/2026/12/05/g-s1-157664/pakistani-official-says-5-killed-in-balochistan-mine-camp-attack-and-many-held-hostage"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Pakistani official says 5 killed in mine camp attack, hostages held",
+    "publishedAt": "2026-12-05T10:49:14.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/gunmen-attack-copper-gold-mine-pakistan-foreign-hostages-138685455"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Pakistan mine attack: 5 people killed, 950 rescued",
+    "publishedAt": "2026-12-05T11:29:43.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/barrick-barrick-mining-project-mining-project-militants-pakistan-hostages-updates/article71778955.ece"
+   },
+   {
+    "name": "Sky News",
+    "domain": "news.sky.com",
+    "group": "UK",
+    "ownership": "UK, private (Comcast)",
+    "headline": "Five killed and foreign nationals held hostage in Pakistan mine attack",
+    "publishedAt": "2026-12-05T11:32:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://news.sky.com/story/five-killed-and-foreign-nationals-held-hostage-in-pakistan-mine-attack-13620214"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+    "publishedAt": "2026-12-05T11:46:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "Dozens taken hostage in Pakistan after gunmen attack Canadian gold mine",
+    "publishedAt": "2026-12-05T11:53:24.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/dozens-taken-hostage-in-pakistan-after-gunmen-attack-canadian-gold-mine"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Pakistan says 5 killed as militants attack gold mine in southwest, seize foreign hostages",
+    "publishedAt": "2026-12-05T11:55:01.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/pakistan-says-5-killed-as-militants-attack-gold-mine-in-southwest-seize-foreign-hostages-3015292"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Reko Diq attack: Can Pakistan protect its biggest mining bet?",
+    "publishedAt": "2026-12-05T11:55:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet?traffic_source=rss"
+   },
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "At least 5 reportedly killed, dozens held hostage in Pakistan mining camp",
+    "publishedAt": "2026-12-05T13:11:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.cbsnews.com/news/pakistan-balochistan-mine-attack-hostages/"
+   }
+  ]
+ },
+ {
+  "id": "xpdGFyeS1zYXlz",
+  "title": "Pilot in 'good condition' after F-16 goes down near Strait of Hormuz, US military says",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T11:38:02.820Z",
+  "contextSummary": "Cause of crash unknown, with pilot rescued by US drone boat after flying near the waterway and ejecting near the coast of Oman A US F-16 fighter jet pilot has been rescued after ejecting from the craft near the strait of Hormuz on Friday. (summary from The Guardian)",
+  "perspectives": 7,
+  "outlets": [
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Attack on vessel near Hormuz Strait: Deceased sailor hailed from Gujarat, kin plan burial in Oman",
+    "publishedAt": "2026-12-04T01:35:22.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.thehindu.com/news/international/attack-on-vessel-near-hormuz-strait-deceased-sailor-hailed-from-gujarat-kin-plan-burial-in-oman/article71665279.ece"
+   },
+   {
+    "name": "CGTN",
+    "domain": "news.cgtn.com",
+    "group": "China",
+    "ownership": "Chinese state broadcaster",
+    "headline": "US F-16 crashes near Strait of Hormuz, pilot rescued by drone boat",
+    "publishedAt": "2026-12-04T22:59:08.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://news.cgtn.com/news/2026-12-05/news-1SCjk8rVs1G/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "F-16 fighter jet goes down over the Strait of Hormuz and a drone boat helps rescue the pilot",
+    "publishedAt": "2026-12-04T23:20:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/f-16-fighter-jet-goes-down-over-the-strait-of-hormuz-and-a-drone-boat-helps-rescue-the-pilot-3015288"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "US F-16 Goes Down Near Strait Of Hormuz, Trump Says Pilot \"In Great Shape\"",
+    "publishedAt": "2026-12-05T00:20:12.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/us-f-16-goes-down-near-strait-of-hormuz-pilot-rescued-report-12419938#publisher=newsstand"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "US fighter jet crashes over Strait of Hormuz, drone boat helps pilot",
+    "publishedAt": "2026-12-05T00:46:02.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/world/united-states-canada/article/3376944/us-f-16-goes-down-over-strait-hormuz-drone-boat-helps-rescue-pilot"
+   },
+   {
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "US F-16 fighter jet goes down near the Strait of Hormuz; pilot rescued by drone boat",
+    "publishedAt": "2026-12-05T01:18:40.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.foxnews.com/world/us-f16-fighter-jet-goes-strait-hormuz-pilot-rescued-drone-boat"
+   },
+   {
+    "name": "The Times of India",
+    "domain": "timesofindia.indiatimes.com",
+    "group": "India",
+    "ownership": "India, private (Bennett Coleman)",
+    "headline": "Watch: Fireball in sky as US F-16 jet crashes over Hormuz; Trump confirms",
+    "publishedAt": "2026-12-05T01:50:09.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://timesofindia.indiatimes.com/world/middle-east/watch-fireball-in-sky-as-us-f-16-jet-crashes-over-hormuz-trump-confirms/articleshow/136468679.cms"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "youtube.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Unconfirmed reports say missile downed US F-16 near Hormuz as Trump says pilot was rescued",
+    "publishedAt": "2026-12-05T03:09:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/shorts/lNskOwGkVwc"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Saronic Corsair: Drone boat US used to rescue F-16 pilot after jet crashes near Strait of Hormuz",
+    "publishedAt": "2026-12-05T04:53:30.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/saronic-corsair-drone-boat-us-used-to-rescue-f-16-pilot-after-jet-crashes-near-strait-of-hormuz-101796441677831.html"
+   },
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "Pilot rescued using sea drones after US F-16 fighter jet ‘shot down’ in Strait of Hormuz",
+    "publishedAt": "2026-12-05T07:10:54.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.independent.co.uk/news/world/middle-east/f16-pilot-rescue-strait-of-hormuz-b3097228.html"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "US F-16 fighter jet pilot rescued after crashing near strait of Hormuz",
+    "publishedAt": "2026-12-05T07:24:13.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/us-news/2026/dec/04/us-f-16-fighter-jet-crash-strait-of-hormuz"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Pilot in 'good condition' after F-16 goes down near Strait of Hormuz, US military says",
+    "publishedAt": "2026-12-05T09:08:41.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2049187/pilot-in-good-condition-after-f-16-goes-down-near-strait-of-hormuz-us-military-says"
+   }
+  ]
+ },
+ {
+  "id": "1TYXVkaS1iYXNl",
+  "title": "Syrian navy chief killed in reported Ansarallah strike at Saudi base",
+  "region": "Iran & Gulf",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "Syria’s naval commander, Brigadier General Mohammed al-Saud, was killed alongside three other Syrian officers at a Saudi naval base on Thursday, in an incident that Syrian officials told Reuters news agency was an attack by the Yemeni armed forces, affiliated… (summary from Tehran Times)",
+  "perspectives": 7,
+  "outlets": [
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Pentagon defends handling of strike that killed 6 soldiers",
+    "publishedAt": "2026-12-03T13:43:49.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.cbsnews.com/news/pentagon-report-kuwait-iran-drone-strike-that-killed-6-soldiers/"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Houthis say they targeted Saudi military camps, airport, oil pipeline; claim heavy casualties",
+    "publishedAt": "2026-12-03T16:44:29.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/houthis-say-they-targeted-saudi-military-camps-airport-oil-pipeline-claim-heavy-casualties-101796315534748.html"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Houthis claim strikes on Riyadh airport, military sites in Saudi Arabia",
+    "publishedAt": "2026-12-03T16:57:02.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/world/2229215"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "At least 4 Syrian military personnel killed in Houthi attack in Saudi Arabia, officials say",
+    "publishedAt": "2026-12-03T17:00:01.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/at-least-4-syrian-military-personnel-killed-in-houthi-attack-in-saudi-arabia-officials-say/article71774371.ece"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Pakistan condemns Houthi missile attack on Riyadh, expresses solidarity with Saudi Arabia",
+    "publishedAt": "2026-12-03T17:05:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2048798/pakistan-condemns-houthi-missile-attack-on-riyadh-expresses-solidarity-with-saudi-arabia"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Navy commander among 4 Syrian officers killed in Houthi attack in Saudi Arabia, officials say",
+    "publishedAt": "2026-12-03T17:30:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/4-syrian-military-personnel-killed-houthi-attack-saudi-138627769"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack",
+    "publishedAt": "2026-12-03T19:10:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Why was Syria's navy chief in Saudi Arabia and what does his death mean for the Yemen war?",
+    "publishedAt": "2026-12-03T21:07:23.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/news/why-was-syrias-navy-chief-saudi-arabia-and-what-does-death-mean-yemen-war"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Syrian Military Officers Killed in Incident in Saudi Arabia",
+    "publishedAt": "2026-12-04T06:28:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/03/world/middleeast/syria-officers-killed-saudi-arabia.html"
+   },
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Syria denies reports of officers killed in Houthi attack, reaffirms military cooperation with Saudi Arabia",
+    "publishedAt": "2026-12-04T12:00:30.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeastmonitor.com/20261204-syria-denies-reports-of-officers-killed-in-houthi-attack-reaffirms-military-cooperation-with-saudi-arabia/"
+   },
+   {
+    "name": "Tehran Times",
+    "domain": "tehrantimes.com",
+    "group": "Iran",
+    "ownership": "Iran, state-aligned",
+    "headline": "Syrian navy chief killed in reported Ansarallah strike at Saudi base",
+    "publishedAt": "2026-12-04T13:15:15.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.tehrantimes.com/news/532804/Syrian-navy-chief-killed-in-Ansarallah-strike-at-Saudi-base"
+   }
+  ]
+ },
+ {
+  "id": "TI2LWtpbGxlZC8",
+  "title": "26 people killed in tunnel road fire in China, state media reports",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T12:11:33.144Z",
+  "contextSummary": "Victims trapped in tunnel in Fujian province after truck tyre catches fire and ignites cargo, state media reports Twenty-six people have died after being trapped in a burning tunnel on an expressway in China after a truck caught fire, state media has… (summary from The Guardian)",
+  "perspectives": 7,
+  "outlets": [
+   {
+    "name": "Tehran Times",
+    "domain": "tehrantimes.com",
+    "group": "Iran",
+    "ownership": "Iran, state-aligned",
+    "headline": "Two US soldiers killed in vehicle accident in Jordan",
+    "publishedAt": "2026-12-04T12:34:20.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.tehrantimes.com/news/532802/Two-US-soldiers-killed-in-vehicle-accident-in-Jordan"
+   },
+   {
+    "name": "The Japan Times",
+    "domain": "japantimes.co.jp",
+    "group": "Asia-Pacific",
+    "ownership": "Japan, private",
+    "headline": "China fired satellite weapon at missile in unprecedented space test",
+    "publishedAt": "2026-12-04T23:18:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.japantimes.co.jp/news/2026/12/05/asia-pacific/china-satellite-weapon-missile/"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "26 killed in smoke-filled tunnel after truck catches fire in China’s Fujian province",
+    "publishedAt": "2026-12-05T01:44:43.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/china/politics/article/3376946/22-dead-4-injured-after-truck-catches-fire-inside-tunnel-chinas-fujian-province"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Fire breaks out in Chinese traffic tunnel, killing 22",
+    "publishedAt": "2026-12-05T02:41:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/fire-breaks-chinese-traffic-tunnel-killing-22-138682700"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "China outspent US on military equipment for third straight year: Report",
+    "publishedAt": "2026-12-05T06:00:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/china-outspent-us-on-military-equipment-for-third-straight-year-report-101796440682832.html"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "26 killed as fire breaks out in highway tunnel in eastern China",
+    "publishedAt": "2026-12-05T06:34:19.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/world/26-killed-as-fire-breaks-out-in-highway-tunnel-in-eastern-china/4148577"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "China Fires Weapon From Space To Shoot Down Earth-Launched Missile: Report",
+    "publishedAt": "2026-12-05T10:24:48.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/china-fires-weapon-from-space-to-shoot-down-earth-launched-missile-report-12421553#publisher=newsstand"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Blaze in China expressway tunnel kills 26 trapped motorists",
+    "publishedAt": "2026-12-05T11:45:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2049183/blaze-in-china-expressway-tunnel-kills-26-trapped-motorists"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "Twenty-six killed in China after truck catches fire in expressway tunnel",
+    "publishedAt": "2026-12-05T13:01:34.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/world/2026/dec/05/twenty-six-killed-in-china-after-truck-catches-fire-in-expressway-tunnel"
+   },
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "26 people killed in tunnel road fire in China, state media reports",
+    "publishedAt": "2026-12-05T13:22:35.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.cbsnews.com/news/china-road-tunnel-fire-26-killed/"
+   }
+  ]
+ },
+ {
+  "id": "9zb3VyY2U9cnNz",
+  "title": "Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
+  "region": "Iran & Gulf",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T13:24:56.884Z",
+  "contextSummary": "Yemen's Houthi group said on Thursday that it carried out four military operations against Saudi Arabia's airport, oil pipeline and military camps, claiming damage and casualties, while the Cairo-based Arab League (AL) condemned the group's missile attack on… (summary from CGTN)",
+  "perspectives": 7,
+  "outlets": [
+   {
+    "name": "CGTN",
+    "domain": "news.cgtn.com",
+    "group": "China",
+    "ownership": "Chinese state broadcaster",
+    "headline": "Houthis claim attacks on Saudi targets, draw Arab League condemnation",
+    "publishedAt": "2026-12-04T00:53:21.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://news.cgtn.com/news/2026-12-04/Houthis-claim-attacks-on-Saudi-targets-draw-Arab-League-condemnation-1SAICXNcGs0/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Syria Says Officers' Death In Saudi An \"Accident\", But Houthis Claim \"Missile Strike\"",
+    "publishedAt": "2026-12-04T04:18:17.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/syria-says-officers-death-in-saudi-an-accident-but-houthis-claim-missiles-strike-12414422#publisher=newsstand"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "Saudi-led coalition reports Houthi missile, drone attacks in Farasan, southern region",
+    "publishedAt": "2026-12-05T09:02:31.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/world/saudi-led-coalition-reports-houthi-missile-drone-attacks-in-farasan-southern-region/4148723"
+   },
+   {
+    "name": "DW",
+    "domain": "youtube.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "Can Saudi Arabia's sports empire survive a war? | DW News",
+    "publishedAt": "2026-12-05T09:17:38.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/watch?v=PN3UUo26BrU"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Houthis launch missile strike on Saudi port of Farasan",
+    "publishedAt": "2026-12-05T09:42:06.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/world/2230077"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Coalition: Houthis attack Farasan port with ballistic missile",
+    "publishedAt": "2026-12-05T12:09:40.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/saudi-arabia/coalition-houthis-attack-farasan-port-with-ballistic-missile-3015302"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Houthis strike Saudi Red Sea port as attacks on kingdom’s infrastructure escalate",
+    "publishedAt": "2026-12-05T12:22:20.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/news/Houthis-strike-Saudi-Red-Sea-port-attacks-kingdom-infrastructure-escalate"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Saudi Arabia accuses Houthis of port attack, and other Mideast news",
+    "publishedAt": "2026-12-05T12:25:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/saudi-arabia-accuses-houthis-port-attack-mideast-news-138686983"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
+    "publishedAt": "2026-12-05T12:31:31.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss"
+   }
+  ]
+ },
+ {
+  "id": "i1pbmRvbmVzaWE",
+  "title": "At least 62 killed in riots over Papua independence movement in Indonesia",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T11:38:02.820Z",
+  "contextSummary": "Police say 69 people injured during violence that erupted after anniversary of Papua’s independence declaration Two days of riots linked to the independence ambitions of Indonesia’s easternmost Papua region killed 64 people and displaced thousands across… (summary from The Guardian)",
+  "perspectives": 6,
+  "outlets": [
+   {
+    "name": "CNA",
+    "domain": "channelnewsasia.com",
+    "group": "Asia-Pacific",
+    "ownership": "Singapore, state-owned broadcaster",
+    "headline": "Heightened security in Indonesia’s Papua region as death toll from riots rises to 62",
+    "publishedAt": "2026-12-04T04:30:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.channelnewsasia.com/asia/indonesia-papua-violence-deaths-6604151"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Riots over Papua independence kill 62 in Indonesia: police",
+    "publishedAt": "2026-12-04T06:40:41.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/riots-over-papua-independence-kill-62-in-indonesia-police-3015166"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "62 killed, several injured as Papua independence riots take violent turn in Indonesia",
+    "publishedAt": "2026-12-04T06:47:48.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/people-die-injured-in-as-papua-independence-riots-take-violent-turn-in-indonesia-jayapura-kendari-sulawesi-island-101796366384935.html"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Indonesian police report at least 62 people killed in Papua unrest",
+    "publishedAt": "2026-12-04T07:57:49.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest?traffic_source=rss"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Indonesian riots linked to Papua independence kill 64, displace thousands",
+    "publishedAt": "2026-12-04T11:34:49.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2049001/indonesian-riots-linked-to-papua-independence-kill-64-displace-thousands"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Indonesian riots linked to Papua independence kill 64, displace thousands",
+    "publishedAt": "2026-12-04T11:47:46.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/indonesian-riots-linked-to-papua-independence-kill-64-displace-thousands/article71776827.ece"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "Riots linked to Papua independence movement in Indonesia kill at least 64",
+    "publishedAt": "2026-12-04T14:46:45.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/world/2026/dec/04/riots-papua-independence-movement-indonesia"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "How deadly riots in Indonesia's Papua region unfolded",
+    "publishedAt": "2026-12-04T16:00:32.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/videos/c6930vzq79l3o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "At least 62 killed in riots over Papua independence movement in Indonesia",
+    "publishedAt": "2026-12-05T10:07:17.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/at-least-62-killed-in-riots-over-papua-independence-movement-in-indonesia"
+   }
+  ]
+ },
+ {
+  "id": "ZWQtaXNyYWVsaQ",
+  "title": "Operation in southern Syria ends after six 'suspects' are 'eliminated': Israeli military",
+  "region": "Gaza & Israel",
+  "status": "Developing",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "This week on Hold Your Fire!, Richard speaks with Crisis Group’s Syria expert Noah Bonsey about whether a new Israeli government might make a deal with Syria and pull back troops from areas occupied since December 2024 and about Syria’s transition two years in (summary from International Crisis Group)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "Germany to approve €1 billion in arms for Israel this year",
+    "publishedAt": "2026-12-04T15:33:31.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.independent.co.uk/news/world/europe/germany-arms-israel-gaza-war-b3096859.html"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Four killed as Israel strikes infiltrators in south Syria",
+    "publishedAt": "2026-12-04T16:54:12.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/four-killed-as-israel-strikes-infiltrators-in-south-syria-101796399849992.html"
+   },
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "German arms exports to Israel set to top $1B despite growing criticism",
+    "publishedAt": "2026-12-04T17:37:54.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeastmonitor.com/20261204-german-arms-exports-to-israel-set-to-top-1b-despite-growing-criticism/"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Israeli army kills six people near southern Syria buffer zone",
+    "publishedAt": "2026-12-04T17:37:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone?traffic_source=rss"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Syria says will not tolerate any violation of Israel truce: state media",
+    "publishedAt": "2026-12-04T18:03:09.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/syria-says-will-not-tolerate-any-violation-of-israel-truce-state-media/article71778595.ece"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Operation in southern Syria ends after six 'suspects' are 'eliminated': Israeli military",
+    "publishedAt": "2026-12-04T18:57:58.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/operation-southern-syria-ends-after-six-suspects-eliminated-israeli"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Israel Says It Killed 6 Armed Militants in Southern Syria",
+    "publishedAt": "2026-12-05T09:51:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/04/world/middleeast/israel-deadly-strike-syria.html"
+   },
+   {
+    "name": "International Crisis Group",
+    "domain": "crisisgroup.org",
+    "group": "Monitors & NGOs",
+    "ownership": "Non-profit think tank",
+    "headline": "Can Syria and Israel Reach a Deal?",
+    "publishedAt": "2026-12-05T13:24:56.884Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.crisisgroup.org/pod/middle-east-north-africa/syria/can-syria-and-israel-reach-deal"
+   }
+  ]
+ },
+ {
+  "id": "bXBhaWduPXJzcw",
+  "title": "Fort Hood attacker's execution set to go ahead after Supreme Court refused to grant delay",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T12:11:33.144Z",
+  "contextSummary": "Nidal Hasan's lawyers made a last-ditch legal attempt to block his execution by filing a new emergency request in district court less than 24 hours before he was set to die Saturday in the US military's first execution since 1961. (summary from NDTV)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Supreme Court won’t halt firing squad execution of Nidal Hasan, who killed 13 people at Fort Hood",
+    "publishedAt": "2026-12-04T19:25:59.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/supreme-court-won-t-halt-firing-squad-execution-of-nidal-hasan-who-killed-13-people-at-fort-hood-101796412359499.html"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "US Supreme Court refuses to halt execution of Fort Hood shooter Nidal Hasan",
+    "publishedAt": "2026-12-04T19:37:46.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/world/united-states-canada/article/3376938/us-supreme-court-refuses-halt-execution-ford-hood-shooter-nidal-hasan"
+   },
+   {
+    "name": "DW",
+    "domain": "youtube.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "Fort Hood killer faces first US military execution since 1961 | DW News",
+    "publishedAt": "2026-12-04T19:45:14.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/watch?v=TVrJEo25F-0"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "U.S. Supreme Court refuses to halt firing squad execution of Fort Hood shooter",
+    "publishedAt": "2026-12-04T20:07:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/us-supreme-court-refuses-to-halt-firing-squad-execution-of-fort-hood-shooter/article71778811.ece"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "US Supreme Court won’t halt firing squad execution of Nidal Hasan, who killed 13 people at Fort Hood",
+    "publishedAt": "2026-12-05T01:49:53.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/us-supreme-court-wont-halt-firing-squad-execution-of-nidal-hasan-who-killed-13-people-at-fort-hood-3015295"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "US Supreme Court Clears Fort Hood Gunman Nidal Hasan's Execution",
+    "publishedAt": "2026-12-05T03:28:47.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/us-supreme-court-clears-fort-hood-gunman-nidal-hasans-execution-who-killed-13-12420256#publisher=newsstand"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "US army set for first execution since 1961 over 2009 Fort Hood killings",
+    "publishedAt": "2026-12-05T11:57:45.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/us-army-set-for-first-execution-since-1961-over-2009-fort-hood-killings"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "Fort Hood attacker's execution set to go ahead after Supreme Court refused to grant delay",
+    "publishedAt": "2026-12-05T12:07:15.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/articles/ckr5g7840j06o?at_medium=RSS&at_campaign=rss"
+   }
+  ]
+ },
+ {
+  "id": "Nrcy0zMDE1MjY5",
+  "title": "West Bank Christian town celebrates Christmas despite settler attacks",
+  "region": "Gaza & Israel",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "Israeli settlers burn vehicles, spray-paint 'revenge' during Nablus attack Israeli settlers have burned several vehicles and spray-painted the words “Happy Hanukkah” and “revenge” on a wall during an attack on Bir Qouza area in the Palestinian town of Beita,… (summary from Middle East Eye)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Churches in West Bank reject Israeli $307,000 offer to fund repairs after occupiers’ attacks",
+    "publishedAt": "2026-12-03T19:35:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.middleeastmonitor.com/20261203-churches-in-west-bank-reject-israeli-307000-offer-to-fund-repairs-after-occupiers-attacks/"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "youtube.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Taybeh lights Christmas tree days after Israeli settlers torch church | AJ Shorts",
+    "publishedAt": "2026-12-04T04:32:01.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/shorts/qSffhdm6xgY"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Israeli settlers burn vehicles, spray-paint 'revenge' during Nablus attack",
+    "publishedAt": "2026-12-04T07:02:57.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-settlers-burn-vehicles-spray-paint-revenge-during-nablus-attack"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "West Bank: Christian village lights Christmas tree in Taybeh days after church arson attack",
+    "publishedAt": "2026-12-04T10:31:15.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/video/2026/12/04/west-bank-christian-village-lights-christmas-tree-in-taybeh-days-after-church-arson-attack"
+   },
+   {
+    "name": "Africanews",
+    "domain": "africanews.com",
+    "group": "Africa",
+    "ownership": "Pan-African, private",
+    "headline": "West Bank: Christian village lights Christmas tree in Taybeh days after church arson attack",
+    "publishedAt": "2026-12-04T10:31:21.000Z",
+    "isFirstReport": false,
+    "proofUrl": "http://www.africanews.com/2026/12/04/west-bank-christian-village-lights-christmas-tree-in-taybeh-days-after-church-arson-attack/"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "Christian town in West Bank celebrates Christmas despite Israeli settler attacks",
+    "publishedAt": "2026-12-04T15:41:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/world/middle-east/article/3376929/christian-town-west-bank-celebrates-christmas-despite-settler-attacks"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "West Bank Christian town celebrates Christmas despite settler attacks",
+    "publishedAt": "2026-12-04T16:28:52.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2049020/west-bank-christian-town-celebrates-christmas-despite-settler-attacks"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "West Bank Christian town celebrates Christmas despite settler attacks",
+    "publishedAt": "2026-12-04T20:20:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/west-bank-christian-town-celebrates-christmas-despite-settler-attacks-3015269"
+   }
+  ]
+ },
+ {
+  "id": "Nzc5ODQ5LmVjZQ",
+  "title": "F-16 goes down over Strait of Hormuz; pilot in ‘great shape’, says Trump",
+  "region": "Iran & Gulf",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T11:38:02.820Z",
+  "contextSummary": "According to Lieutenant Colonel Ebrahim Zolfaghari, a spokesman for the Iranian Armed Forces’ Khatam al-Anbiya Central Headquarters, the results of technical analysis and intelligence data indicate that the incident occurred due to a \"gross operational error\"… (summary from TASS)",
+  "perspectives": 4,
+  "outlets": [
+   {
+    "name": "Al Jazeera",
+    "domain": "youtube.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "BREAKING: US jet goes down near Hormuz as Trump says pilot safe, cause unknown",
+    "publishedAt": "2026-12-05T00:19:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.youtube.com/watch?v=pKmf6ONRpgU"
+   },
+   {
+    "name": "DW",
+    "domain": "dw.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "US F-16 fighter jet goes down near Strait of Hormuz",
+    "publishedAt": "2026-12-05T00:33:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dw.com/en/us-f-16-fighter-jet-goes-down-near-strait-of-hormuz/a-80147208?maca=en-rss-en-world-4025-rdf"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Trump says F-16 pilot in 'great shape' as Pentagon 'believes' Iranian missile downed plane",
+    "publishedAt": "2026-12-05T01:01:22.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-says-f-16-pilot-great-shape-pentagon-believes-iranian-missile"
+   },
+   {
+    "name": "NDTV",
+    "domain": "ndtv.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "What Is Saronic Corsair, US Drone Boat That Rescued F-16 Pilot Near Iran?",
+    "publishedAt": "2026-12-05T04:09:13.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ndtv.com/world-news/what-is-saronic-corsair-us-drone-boat-that-rescued-f-16-pilot-near-iran-12420069#publisher=newsstand"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "F-16 pilot in good condition after fighter downed near Iran, US military says",
+    "publishedAt": "2026-12-05T05:05:21.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/f-16-pilot-in-good-condition-after-fighter-downed-near-iran-us-military-says-3015288"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "Drone boat rescues pilot after F-16 goes down near Iran",
+    "publishedAt": "2026-12-05T06:35:29.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/2026/12/05/drone-boat-rescues-pilot-after-f-16-goes-down-near-iran"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "F-16 that crashed near Strait of Hormuz downed by another US fighter jet — Iranian army",
+    "publishedAt": "2026-12-05T07:45:14.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/world/2230065"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "F-16 goes down over Strait of Hormuz; pilot in ‘great shape’, says Trump",
+    "publishedAt": "2026-12-05T09:19:46.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/f-16-goes-down-over-strait-of-hormuz-safe-us-iran-trump-updates/article71779849.ece"
+   }
+  ]
+ },
+ {
+  "id": "ItZXhlY3V0aW9u",
+  "title": "US to execute Fort Hood shooter by military firing squad",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T11:38:02.820Z",
+  "contextSummary": "Nidal Hasan, convicted of killing 13 people in 2009 shooting spree, to be put to death after bid for stay rejected by courts Army marksmen are making final preparations for the first US military firing squad in 81 years as the execution approaches of Nidal… (summary from The Guardian)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "US Supreme Court refuses to halt execution of military base shooter",
+    "publishedAt": "2026-12-04T21:30:28.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.euronews.com/2026/12/04/us-supreme-court-refuses-to-halt-execution-of-military-base-shooter"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+    "publishedAt": "2026-12-05T06:31:17.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/us-army-prepares-to-execute-fort-hood-shooter-nidal-hasan-3015295"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Top US court declines to halt firing squad execution of military base shooter",
+    "publishedAt": "2026-12-05T06:55:54.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2049191/top-us-court-declines-to-halt-firing-squad-execution-of-military-base-shooter"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+    "publishedAt": "2026-12-05T07:15:26.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/us-army-prepares-to-execute-fort-hood-shooter-nidal-hasan-101796454563761.html"
+   },
+   {
+    "name": "BBC News",
+    "domain": "bbc.co.uk",
+    "group": "UK",
+    "ownership": "UK public broadcaster",
+    "headline": "'There's no way to prepare': The Americans who have witnessed firing squad executions",
+    "publishedAt": "2026-12-05T08:54:40.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.bbc.co.uk/news/articles/crp3eze24w1po?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "US to execute Fort Hood shooter by military firing squad",
+    "publishedAt": "2026-12-05T11:00:25.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/us-news/2026/dec/05/us-fort-hood-shooter-execution"
+   }
+  ]
+ },
+ {
+  "id": "dGgtMzAxNTI3NQ",
+  "title": "Board of Peace head: International force could enter Gaza in a month",
+  "region": "Gaza & Israel",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T05:24:31.927Z",
+  "contextSummary": "• US-led International Stabilisation Force to set up a base in Israeli-occupied Rafah; American soldiers will not enter the territory • Gen Jeffers says troops will first secure roads and bases; offers no details on demilitarisation • Morocco, Kosovo, Albania… (summary from Dawn)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "International force for Gaza says aims to deploy up to 500 troops in 'next 60 days'",
+    "publishedAt": "2026-12-03T16:46:44.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.thehindu.com/news/international/international-force-for-gaza-says-aims-to-deploy-up-to-500-troops-in-next-60-days/article71774230.ece"
+   },
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Gaza stabilization force aims to deploy up to 500 troops within 60 days: Commander",
+    "publishedAt": "2026-12-03T18:46:48.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeastmonitor.com/20261203-gaza-stabilization-force-aims-to-deploy-up-to-500-troops-within-60-days-commander/"
+   },
+   {
+    "name": "DW",
+    "domain": "youtube.com",
+    "group": "Europe",
+    "ownership": "German state-funded",
+    "headline": "Why winter could make Gaza's humanitarian crisis even worse | DW News",
+    "publishedAt": "2026-12-03T19:50:47.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/watch?v=HKNoBUdBf3g"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "500 foreign troops in Gaza within 60 days: ISF chief",
+    "publishedAt": "2026-12-04T02:45:56.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2048905/500-foreign-troops-in-gaza-within-60-days-isf-chief"
+   },
+   {
+    "name": "CGTN",
+    "domain": "newsus.cgtn.com",
+    "group": "China",
+    "ownership": "Chinese state broadcaster",
+    "headline": "Up to 500 US troops could deploy to Gaza within 60 days",
+    "publishedAt": "2026-12-04T19:44:38.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://newsus.cgtn.com/news/2026-12-05/Up-to-500-US-troops-could-deploy-to-Gaza-within-60-days-1SAm0shSblu/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Board of Peace head: International force could enter Gaza in a month",
+    "publishedAt": "2026-12-05T04:11:35.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/board-of-peace-head-international-force-could-enter-gaza-in-a-month-3015275"
+   }
+  ]
+ },
+ {
+  "id": "OTU3ODUuaHRtbA",
+  "title": "Defense Secretary Hegseth delaying delivery of critical missile interceptors to Ukraine despite NATO payment: Report",
+  "region": "Ukraine & Russia",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "\"We will increase our support once again in the coming months and quickly supply IRIS-T guided missiles from our stocks,\" Germany's Defense Minister Boris Pistorius said in a statement. (summary from Kyiv Independent)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "Ukraine still fighting for vital Patriot interceptor missiles months after Trump promised to deliver",
+    "publishedAt": "2026-12-03T09:52:41.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.independent.co.uk/news/world/europe/donald-trump-ukraine-patriot-interceptor-missiles-b3095211.html"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Calls from Germany to prepare for war with Russia extremely dangerous, says embassy",
+    "publishedAt": "2026-12-03T16:16:10.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/politics/2229207"
+   },
+   {
+    "name": "The Moscow Times",
+    "domain": "themoscowtimes.com",
+    "group": "Russian exile media",
+    "ownership": "Netherlands-based, independent",
+    "headline": "Zhanna Agalakova Quit Russian State TV Over the Invasion of Ukraine. Now She’s Telling Her Story.",
+    "publishedAt": "2026-12-03T17:32:14.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.themoscowtimes.com/2026/12/03/zhanna-agalakova-quit-russian-state-tv-over-the-invasion-of-ukraine-now-she-s-a812448"
+   },
+   {
+    "name": "Kyiv Independent",
+    "domain": "kyivindependent.com",
+    "group": "Ukraine",
+    "ownership": "Ukraine, independent",
+    "headline": "Germany to expedite missile deliveries to Ukraine after Russian drones damage embassy",
+    "publishedAt": "2026-12-03T22:19:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://kyivindependent.com/germany-to-expedite-missile-deliveries-to-ukraine-after-russian-drones-damage-embassy/"
+   },
+   {
+    "name": "Ukrinform",
+    "domain": "ukrinform.net",
+    "group": "Ukraine",
+    "ownership": "Ukrainian state news agency",
+    "headline": "NATO says US not blocking Patriot missile deliveries to Ukraine",
+    "publishedAt": "2026-12-04T05:45:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ukrinform.net/rubric-polytics/4191566-nato-says-us-not-blocking-patriot-missile-deliveries-to-ukraine.html"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Defense Secretary Hegseth delaying delivery of critical missile interceptors to Ukraine despite NATO payment: Report",
+    "publishedAt": "2026-12-04T21:48:37.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/defense-secretary-pete-hegseth-delaying-delivery-of-60-patriot-missile-interceptors-to-ukraine-despite-nato-payment-report-101796418095785.html"
+   }
+  ]
+ },
+ {
+  "id": "jg5MDI0Lmh0bWw",
+  "title": "US troops in Japan face tighter curbs on off-base drinking after Okinawa murder case",
+  "region": "Other conflicts",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "The US military has implemented stricter off-base conduct rules for its troops in Japan following an alleged murder case involving an American Marine in Okinawa. (summary from Arab News)",
+  "perspectives": 5,
+  "outlets": [
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "US military brings in new off-base rules after Okinawa murder case",
+    "publishedAt": "2026-12-04T04:25:19.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.arabnews.com/world/us-military-brings-in-new-off-base-rules-after-okinawa-murder-case-3015159"
+   },
+   {
+    "name": "CNA",
+    "domain": "channelnewsasia.com",
+    "group": "Asia-Pacific",
+    "ownership": "Singapore, state-owned broadcaster",
+    "headline": "US military brings in new off-base rules after Okinawa murder case",
+    "publishedAt": "2026-12-04T05:02:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.channelnewsasia.com/east-asia/us-military-new-rules-japan-okinawa-murder-6604201"
+   },
+   {
+    "name": "The Japan Times",
+    "domain": "japantimes.co.jp",
+    "group": "Asia-Pacific",
+    "ownership": "Japan, private",
+    "headline": "U.S. forces in Japan to impose stricter rules to tackle growing ‘misbehavior’",
+    "publishedAt": "2026-12-04T07:13:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.japantimes.co.jp/news/2026/12/04/japan/us-forces-japan-tighter-rules/"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "US military imposes off-base overnight drinking restrictions on all troops in Japan",
+    "publishedAt": "2026-12-04T11:52:44.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/asia-pacific/us-military-imposes-off-base-overnight-drinking-restrictions-on-all-troops-in-japan/4147852"
+   },
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "U.S. military sets new off-base rules in Japan after woman's murder",
+    "publishedAt": "2026-12-04T12:40:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.cbsnews.com/news/us-military-new-off-base-rules-japan-marine-accused-murder/"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "US troops in Japan face tighter curbs on off-base drinking after Okinawa murder case",
+    "publishedAt": "2026-12-04T15:28:47.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/us-troops-in-japan-face-tighter-curbs-on-off-base-drinking-after-okinawa-murder-case-101796396689024.html"
+   }
+  ]
+ },
+ {
+  "id": "Nlcy0zMDE1Mjg0",
+  "title": "Syria buries four army officers killed in Saudi training accident as allies offer condolences",
+  "region": "Other conflicts",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "Graduates participate in a ceremony for 732 non-commissioned officers who completed their training, marking the second anniversary of the launch of the “Deterrence of Aggression” operation that led to the fall of the Bashar al-Assad regime on December 8, in… (summary from Middle East Monitor)",
+  "perspectives": 4,
+  "outlets": [
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "Several Syrian military officers killed, others injured in 'accidental error’ during training in Saudi Arabia",
+    "publishedAt": "2026-12-03T11:22:59.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.aa.com.tr/en/world/several-syrian-military-officers-killed-others-injured-in-accidental-error-during-training-in-saudi-arabia/4146616"
+   },
+   {
+    "name": "Dawn",
+    "domain": "dawn.com",
+    "group": "Pakistan",
+    "ownership": "Pakistan, private",
+    "headline": "Saudi Arabia's highest military award conferred on naval chief: ISPR",
+    "publishedAt": "2026-12-03T13:46:45.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.dawn.com/news/2048782/saudi-arabias-highest-military-award-conferred-on-naval-chief-ispr"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "Syria’s Navy commander killed in accident during naval exercise in Saudi Arabia — TV",
+    "publishedAt": "2026-12-03T15:04:37.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/world/2229173"
+   },
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "4 senior Syrian military officials killed in accident during joint exercise with Saudi Arabia",
+    "publishedAt": "2026-12-03T19:31:22.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeastmonitor.com/20261203-4-senior-syrian-military-officials-killed-in-accident-during-joint-exercise-with-saudi-arabia/"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Syria buries four army officers killed in Saudi training accident as allies offer condolences",
+    "publishedAt": "2026-12-04T21:57:48.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/syria-buries-four-army-officers-killed-in-saudi-training-accident-as-allies-offer-condolences-3015284"
+   }
+  ]
+ },
+ {
+  "id": "gtZGF5LXRlbnNl",
+  "title": "Lebanese army chief meets Hezbollah lawmaker amid fourth day of tense protests",
+  "region": "Gaza & Israel",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "Lebanese army chief meets Hezbollah lawmaker amid fourth day of tense protests Hundreds of Hezbollah supporters clashed with security forces in Beirut on Friday, the fourth straight day of protests against a government decision to refer a case involving the… (summary from Middle East Eye)",
+  "perspectives": 4,
+  "outlets": [
+   {
+    "name": "The Washington Post",
+    "domain": "washingtonpost.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Beirut braces for more violence after Hezbollah supporters clash with Lebanese army",
+    "publishedAt": "2026-12-03T17:00:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.washingtonpost.com/world/2026/12/03/beirut-braces-more-violence-after-hezbollah-supporters-clash-with-lebanese-army/"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "A checkpoint stop, explosives and street protests: are Hezbollah and Lebanese state on a collision course?",
+    "publishedAt": "2026-12-03T19:22:03.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/world/2026/dec/03/lebanon-government-hezbollah-clashes-arms-shipment-israel"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Media watchdog condemns attacks on four Lebanese journalists at pro-Hezbollah protests",
+    "publishedAt": "2026-12-03T20:00:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/media/media-watchdog-condemns-attacks-on-four-lebanese-journalists-at-pro-hezbollah-protests-3015115"
+   },
+   {
+    "name": "Anadolu Agency",
+    "domain": "aa.com.tr",
+    "group": "Turkey",
+    "ownership": "Turkish state news agency",
+    "headline": "3 Lebanese soldiers injured in attack near Beirut airport amid Hezbollah protests",
+    "publishedAt": "2026-12-04T08:14:56.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aa.com.tr/en/world/3-lebanese-soldiers-injured-in-attack-near-beirut-airport-amid-hezbollah-protests/4147510"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Lebanese army chief meets Hezbollah lawmaker amid fourth day of tense protests",
+    "publishedAt": "2026-12-04T21:26:26.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/lebanese-army-chief-meets-hezbollah-lawmaker-amid-fourth-day-tense"
+   }
+  ]
+ },
+ {
+  "id": "bmQtY2xhaW1zLw",
+  "title": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims",
+  "region": "Iran & Gulf",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T13:24:56.884Z",
+  "contextSummary": "F-16 fighter jet on August 27, 2021. [Cüneyt Karadağ – Anadolu Agency] \" data-large-file=\"https://i0.wp.com/www.middleeastmonitor.com/wp-content/uploads/2021/08/20210827_2_49793728_68262594-1.jpg?fit=920%2C613&ssl=1\" /> A US F-16 fighter jet that crashed near… (summary from Middle East Monitor)",
+  "perspectives": 2,
+  "outlets": [
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "Iran war live: US Air Force F-16 crashes near Strait of Hormuz",
+    "publishedAt": "2026-12-05T00:00:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Iran military says US F-16 that crashed near Hormuz downed by friendly fire",
+    "publishedAt": "2026-12-05T07:42:54.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-military-says-us-f-16-crashed-near-hormuz-downed-friendly-fire"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Iran’s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+    "publishedAt": "2026-12-05T09:23:40.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/irans-military-blames-friendly-fire-for-us-f-16-crash-mehr-retracts-claim-iran-downed-jet-3015288"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Iran denies shooting down US F-16, claims another American fighter jet fired missile",
+    "publishedAt": "2026-12-05T10:12:09.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/trump-says-pilot-rescued-after-f-16-crashes-near-strait-of-hormuz-101796465389563.html"
+   },
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "US F-16 jet ‘struck by a missile fired by another US jet,’ Iran’s top military command claims",
+    "publishedAt": "2026-12-05T12:16:03.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeastmonitor.com/20261205-us-f-16-jet-struck-by-a-missile-fired-by-another-us-jet-irans-top-military-command-claims/"
+   }
+  ]
+ },
+ {
+  "id": "9jaWFsLW1lZGlh",
+  "title": "Chef’s New York subway murder sparks widespread grief and anger on Chinese social media",
+  "region": "Other conflicts",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T13:24:56.884Z",
+  "contextSummary": "The death of a 42-year-old Chinese-born chef following a subway attack in New York has sparked widespread grief and outrage online, heightening concerns about issues such as the vulnerability of ethnic Chinese people overseas, juvenile crime and the safety of… (summary from South China Morning Post)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Brooklyn chef Jacky Jie Cai Liang dies after brutal attack on way home from work, NYC Mayor Mamdani says",
+    "publishedAt": "2026-12-05T06:53:59.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.hindustantimes.com/world-news/us-news/brooklyn-chef-jacky-jie-cai-liang-dies-after-brutal-attack-on-way-home-from-work-nyc-mayor-mamdani-says-101796453112546.html"
+   },
+   {
+    "name": "The Times of India",
+    "domain": "timesofindia.indiatimes.com",
+    "group": "India",
+    "ownership": "India, private (Bennett Coleman)",
+    "headline": "'Stomped on his neck': Chinese chef dies after attack by 2 teens in US",
+    "publishedAt": "2026-12-05T07:08:35.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://timesofindia.indiatimes.com/world/us/stomped-on-his-neck-chinese-chef-dies-after-attack-by-2-teens-in-us/articleshow/136473419.cms"
+   },
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "New York chef who moved from China to support family dies after being beaten by teens on subway",
+    "publishedAt": "2026-12-05T11:37:36.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.independent.co.uk/news/world/americas/liang-jie-cai-death-new-york-chef-china-subway-b3097268.html"
+   },
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "Chef’s New York subway murder sparks widespread grief and anger on Chinese social media",
+    "publishedAt": "2026-12-05T13:00:10.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.scmp.com/news/china/diplomacy/article/3376979/chefs-new-york-subway-murder-sparks-widespread-grief-and-anger-chinese-social-media"
+   }
+  ]
+ },
+ {
+  "id": "A5NjA3MS5odG1s",
+  "title": "Rubio warns of the Ukraine war ‘metastasizing’ into a wider conflict with ‘unimaginable dangers’",
+  "region": "Ukraine & Russia",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-05T03:03:14.857Z",
+  "contextSummary": "The lack of consensus means the organisation will take no collective action, although NATO commanders are weighing what more might be sent to help Poland beyond a surveillance plane already deployed in the wake of the missile incident. (summary from The Hindu)",
+  "perspectives": 4,
+  "outlets": [
+   {
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Rubio warns Russia's war in Ukraine could \"metastasize\"",
+    "publishedAt": "2026-12-02T16:45:04.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.cbsnews.com/news/russia-ukraine-war-poland-missiles-nato-marco-rubio/"
+   },
+   {
+    "name": "The Hindu",
+    "domain": "thehindu.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Rubio warns against widening Ukraine war as Poland seeks missile shootdowns at NATO",
+    "publishedAt": "2026-12-02T23:03:34.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.thehindu.com/news/international/rubio-warns-of-growing-threat-of-ukraine-war-spilling-over/article71768534.ece"
+   },
+   {
+    "name": "CGTN",
+    "domain": "news.cgtn.com",
+    "group": "China",
+    "ownership": "Chinese state broadcaster",
+    "headline": "Rubio warns of Ukraine conflict spillover with 'unimaginable' dangers",
+    "publishedAt": "2026-12-03T01:38:05.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://news.cgtn.com/news/2026-12-03/Rubio-warns-of-Ukraine-conflict-spillover-with-unimaginable-dangers-1Sz6tlJi6oU/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=World"
+   },
+   {
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "group": "UK",
+    "ownership": "UK, private",
+    "headline": "Rubio warns of the Ukraine war ‘metastasizing’ into a wider conflict with ‘unimaginable dangers’",
+    "publishedAt": "2026-12-03T10:45:37.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.independent.co.uk/news/world/europe/poland-nato-russian-missiles-rubio-b3096071.html"
+   }
+  ]
+ },
+ {
+  "id": "WlzZXMtbnlhbGE",
+  "title": "Sudan INGO Forum Statement: “Nowhere Safe”: INGOs Alarmed as Drone Strike Hits Humanitarian Premises in Nyala",
+  "region": "Sudan",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T08:07:16.798Z",
+  "contextSummary": "Country: Sudan Source: Sudan INGO Forum Please refer to the attached file. Nairobi, 3 December 2026 – The INGO Forum is deeply dismayed by news of a drone strike that directly hit Forum INGO member premises in Nyala, South Darfur, this morning. (summary from ReliefWeb (UN OCHA))",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "UN News",
+    "domain": "news.un.org",
+    "group": "UN & aid agencies",
+    "ownership": "United Nations",
+    "headline": "UN condemns drone strike on humanitarian guesthouse in Sudan",
+    "publishedAt": "2026-12-03T12:00:00.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://news.un.org/feed/view/en/story/2026/12/1168923"
+   },
+   {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "group": "Middle East",
+    "ownership": "Qatar state-funded",
+    "headline": "UN chief condemns drone strike on humanitarian site in Sudan",
+    "publishedAt": "2026-12-03T23:38:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.aljazeera.com/news/2026/12/3/un-chief-condemns-drone-strike-on-humanitarian-site-in-sudan?traffic_source=rss"
+   },
+   {
+    "name": "AllAfrica",
+    "domain": "allafrica.com",
+    "group": "Africa",
+    "ownership": "Pan-African, independent",
+    "headline": "Sudan: UN Condemns Drone Strike On Humanitarian Guesthouse in Sudan",
+    "publishedAt": "2026-12-04T04:53:21.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://allafrica.com/stories/202612040010.html"
+   },
+   {
+    "name": "ReliefWeb (UN OCHA)",
+    "domain": "reliefweb.int",
+    "group": "UN & aid agencies",
+    "ownership": "United Nations (OCHA)",
+    "headline": "Sudan INGO Forum Statement: “Nowhere Safe”: INGOs Alarmed as Drone Strike Hits Humanitarian Premises in Nyala",
+    "publishedAt": "2026-12-04T06:38:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://reliefweb.int/report/sudan/sudan-ingo-forum-statement-nowhere-safe-ingos-alarmed-drone-strike-hits-humanitarian-premises-nyala"
+   }
+  ]
+ },
+ {
+  "id": "DQwMDA4Lmh0bWw",
+  "title": "Sudan: Sudan Welcomes UAE Exit From Group Seeking to End Country's Civil War",
+  "region": "Sudan",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T08:07:16.798Z",
+  "contextSummary": "[RFI] Sudan has welcomed the United Arab Emirates' exit from a United States-led group trying to end the country's civil war, and called for steps to halt what it described as interference in its affairs. (summary from AllAfrica)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "The U.A.E. Quits Group Aiming to End Sudan’s War",
+    "publishedAt": "2026-12-02T21:31:22.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.nytimes.com/2026/12/02/world/africa/uae-sudan-war-mediating-saudi.html"
+   },
+   {
+    "name": "Africanews",
+    "domain": "africanews.com",
+    "group": "Africa",
+    "ownership": "Pan-African, private",
+    "headline": "UAE withdraws from Sudan Quad peace group as ceasefire efforts stall",
+    "publishedAt": "2026-12-03T09:32:30.000Z",
+    "isFirstReport": false,
+    "proofUrl": "http://www.africanews.com/2026/12/02/uae-withdraws-from-sudan-quad-peace-group-as-ceasefire-efforts-stall/"
+   },
+   {
+    "name": "RFI",
+    "domain": "rfi.fr",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "Sudan welcomes UAE exit from group seeking to end country's civil war",
+    "publishedAt": "2026-12-03T15:58:14.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.rfi.fr/en/africa/20261203-sudan-welcomes-uae-exit-from-group-seeking-to-end-country-s-civil-war"
+   },
+   {
+    "name": "AllAfrica",
+    "domain": "allafrica.com",
+    "group": "Africa",
+    "ownership": "Pan-African, independent",
+    "headline": "Sudan: Sudan Welcomes UAE Exit From Group Seeking to End Country's Civil War",
+    "publishedAt": "2026-12-04T04:52:11.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://allafrica.com/stories/202612040008.html"
+   }
+  ]
+ },
+ {
+  "id": "ci11a3JhaW5lLw",
+  "title": "Kremlin threatens 'symmetrical actions' if Poland shoots down Russian missiles over Ukraine",
+  "region": "Ukraine & Russia",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T08:07:16.798Z",
+  "contextSummary": "Kremlin spokesperson Dmitry Peskov's comments come a week after Polish officials proposed shooting down Russian missiles flying over Ukraine and towards NATO countries in response to repeated Russian airspace violations. (summary from Kyiv Independent)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "The Moscow Times",
+    "domain": "themoscowtimes.com",
+    "group": "Russian exile media",
+    "ownership": "Netherlands-based, independent",
+    "headline": "Russia Seeks to Prioritize State Fuel Supplies After Refinery Strikes",
+    "publishedAt": "2026-12-02T16:13:05.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.themoscowtimes.com/2026/12/02/russia-seeks-to-prioritize-state-fuel-supplies-after-refinery-strikes-a812432"
+   },
+   {
+    "name": "Hindustan Times",
+    "domain": "hindustantimes.com",
+    "group": "India",
+    "ownership": "India, private",
+    "headline": "Russia set to pay record fuel subsidies as Ukraine's refinery attacks strain Kremlin's finances",
+    "publishedAt": "2026-12-03T16:52:04.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.hindustantimes.com/world-news/russia-set-to-pay-record-fuel-subsidies-as-ukraines-refinery-attacks-strain-kremlin-finances-101796314815002.html"
+   },
+   {
+    "name": "Ukrinform",
+    "domain": "ukrinform.net",
+    "group": "Ukraine",
+    "ownership": "Ukrainian state news agency",
+    "headline": "Zelensky: Ukraine needs more F-16s to shoot down jet-powered Shahed drones",
+    "publishedAt": "2026-12-03T19:21:00.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.ukrinform.net/rubric-ato/4191508-zelensky-ukraine-needs-more-f16s-to-shoot-down-jetpowered-shahed-drones.html"
+   },
+   {
+    "name": "Kyiv Independent",
+    "domain": "kyivindependent.com",
+    "group": "Ukraine",
+    "ownership": "Ukraine, independent",
+    "headline": "Kremlin threatens 'symmetrical actions' if Poland shoots down Russian missiles over Ukraine",
+    "publishedAt": "2026-12-03T23:39:09.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://kyivindependent.com/kremlin-threatens-symmetrical-actions-if-poland-shoots-down-russian-missiles-over-ukraine/"
+   }
+  ]
+ },
+ {
+  "id": "bXMtMzAxNTA0Ng",
+  "title": "Could the extradition of a former Assad adviser unlock justice for Syria’s chemical attack victims?",
+  "region": "Other conflicts",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T08:07:16.798Z",
+  "contextSummary": "Former Syrian Major General Bassam al-Hassan \" data-large-file=\"https://i0.wp.com/www.middleeastmonitor.com/wp-content/uploads/2026/12/image-2-1.png?fit=920%2C518&ssl=1\" /> Former Syrian Major General Bassam al-Hassan was handed over to French authorities in… (summary from Middle East Monitor)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "Middle East Monitor",
+    "domain": "middleeastmonitor.com",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "France takes former Assad aide into custody over 2013 chemical attacks",
+    "publishedAt": "2026-12-03T09:11:18.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.middleeastmonitor.com/20261203-france-takes-former-assad-aide-into-custody-over-2013-chemical-attacks/"
+   },
+   {
+    "name": "ABC News (US)",
+    "domain": "abcnews.com",
+    "group": "US",
+    "ownership": "US, private (Disney)",
+    "headline": "Former Assad aide held in France over chemical attack that killed hundreds in Syria",
+    "publishedAt": "2026-12-03T14:11:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://abcnews.com/International/wireStory/former-assad-aide-detained-france-2013-chemical-attack-138627858"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "France holds former Assad adviser for war crimes over 2013 Syria chemical attacks",
+    "publishedAt": "2026-12-03T18:29:43.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/france/20261203-france-holds-former-assad-adviser-for-war-crimes-over-2013-syria-chemical-attacks"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Could the extradition of a former Assad adviser unlock justice for Syria’s chemical attack victims?",
+    "publishedAt": "2026-12-03T20:23:17.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/middle-east/could-the-extradition-of-a-former-assad-adviser-unlock-justice-for-syrias-chemical-attack-victims-3015046"
+   }
+  ]
+ },
+ {
+  "id": "aC1hY2FkZW1pYw",
+  "title": "France expels pro-Palestinian Swedish academic Andreas Malm",
+  "region": "Gaza & Israel",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-05T11:38:02.820Z",
+  "contextSummary": "France expels pro-Palestinian Swedish academic Andreas Malm France on Friday deported to Sweden a pro-Palestinian Swedish academic, who was also barred last month from entering Britain, after comments seen as praising the 7 October Hamas attacks against… (summary from Middle East Eye)",
+  "perspectives": 2,
+  "outlets": [
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "France expels pro-Palestinian Swedish academic",
+    "publishedAt": "2026-12-04T16:35:53.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.arabnews.com/world/france-expels-pro-palestinian-swedish-academic-3015245"
+   },
+   {
+    "name": "France 24",
+    "domain": "france24.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "France deports Swedish climate academic Andreas Malm over October 7 comments",
+    "publishedAt": "2026-12-04T17:53:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.france24.com/en/france/20261204-france-deports-swedish-climate-academic-andreas-malm-over-october-7-comments"
+   },
+   {
+    "name": "RFI",
+    "domain": "rfi.fr",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "France expels pro-Palestinian Swedish academic",
+    "publishedAt": "2026-12-04T22:59:42.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.rfi.fr/en/international/20261204-france-expels-pro-palestinian-swedish-academic"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "France expels pro-Palestinian Swedish academic Andreas Malm",
+    "publishedAt": "2026-12-05T00:05:56.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/france-expels-pro-palestinian-swedish-academic"
+   }
+  ]
+ },
+ {
+  "id": "lOaWhkc25oTndv",
+  "title": "France: Tribute to the victims of the racist attack in the Yvelines • FRANCE 24 English",
+  "region": "Other conflicts",
+  "status": "Earlier",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "France has paid tribute to the victims of a racist shooting in the Paris suburbs, in which a 26-year-old black man was killed and seven people wounded, with Prime Minister Sébastien Lecornu saying the country must confront “the racism that kills in France”. (summary from RFI)",
+  "perspectives": 2,
+  "outlets": [
+   {
+    "name": "RFI",
+    "domain": "rfi.fr",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "France pays tribute to victims of racist attack, amid row over far-right presence",
+    "publishedAt": "2026-12-04T13:30:10.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.rfi.fr/en/france/20261204-france-pays-tribute-to-victims-of-racist-attack-trappes-amid-row-over-far-right-presence"
+   },
+   {
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "group": "Europe",
+    "ownership": "Europe-based, private",
+    "headline": "Australia: Sydney marks Hanukkah with moving tribute to Bondi attack victims",
+    "publishedAt": "2026-12-04T15:50:55.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.euronews.com/video/2026/12/04/australia-sydney-marks-hanukkah-with-moving-tribute-to-bondi-attack-victims"
+   },
+   {
+    "name": "Africanews",
+    "domain": "africanews.com",
+    "group": "Africa",
+    "ownership": "Pan-African, private",
+    "headline": "Australia: Sydney marks Hanukkah with moving tribute to Bondi attack victims",
+    "publishedAt": "2026-12-04T15:51:02.000Z",
+    "isFirstReport": false,
+    "proofUrl": "http://www.africanews.com/2026/12/04/australia-sydney-marks-hanukkah-with-moving-tribute-to-bondi-attack-victims/"
+   },
+   {
+    "name": "France 24",
+    "domain": "youtube.com",
+    "group": "Europe",
+    "ownership": "French state-funded",
+    "headline": "France: Tribute to the victims of the racist attack in the Yvelines • FRANCE 24 English",
+    "publishedAt": "2026-12-04T20:29:33.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.youtube.com/shorts/YNihdsnhNwo"
+   }
+  ]
+ },
+ {
+  "id": "WRlLTMwMTUyNTQ",
+  "title": "Muslim states seek UN rights council meet on Rohingya genocide",
+  "region": "Myanmar",
+  "status": "Developing",
+  "lastUpdated": "2026-12-04T22:02:05.594Z",
+  "contextSummary": "On 19 November, the International Court of Justice found that Myanmar committed genocide against the Rohingya. In this Q&A, Crisis Group expert Richard Horsey explains what the ruling means for Myanmar and for the Rohingya. (summary from International Crisis Group)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "South China Morning Post",
+    "domain": "scmp.com",
+    "group": "Asia-Pacific",
+    "ownership": "Hong Kong, private",
+    "headline": "Thousands in Myanmar protest against Rohingya genocide ruling",
+    "publishedAt": "2026-12-04T11:15:07.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.scmp.com/news/asia/southeast-asia/article/3376902/thousands-myanmar-protest-against-rohingya-genocide-ruling"
+   },
+   {
+    "name": "Arab News",
+    "domain": "arabnews.com",
+    "group": "Middle East",
+    "ownership": "Saudi-based, government-aligned",
+    "headline": "Muslim states seek UN rights council meet on Rohingya genocide",
+    "publishedAt": "2026-12-04T17:21:02.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.arabnews.com/world/muslim-states-seek-un-rights-council-meet-on-rohingya-genocide-3015254"
+   },
+   {
+    "name": "International Crisis Group",
+    "domain": "crisisgroup.org",
+    "group": "Monitors & NGOs",
+    "ownership": "Non-profit think tank",
+    "headline": "World Court Finds Myanmar Committed Genocide against the Rohingya",
+    "publishedAt": "2026-12-05T13:24:56.884Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.crisisgroup.org/qna/asia-pacific/myanmar/world-court-finds-myanmar-committed-genocide-against-rohingya"
+   }
+  ]
+ },
+ {
+  "id": "2VpYmVoLmh0bWw",
+  "title": "Sudan’s War Looms Over the Race to Lead the United Nations",
+  "region": "Sudan",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T05:24:31.927Z",
+  "contextSummary": "Exclusive: Bahrain blocks UN report implicating UAE in Sudan war as Nusseibeh leads race for secretary-general Bahrain has once again blocked the publication of a United Nations Panel of Experts report on Sudan, which names the United Arab Emirates as a… (summary from Middle East Eye)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "AllAfrica",
+    "domain": "allafrica.com",
+    "group": "Africa",
+    "ownership": "Pan-African, independent",
+    "headline": "Sudan: UN Secretary-General António Guterres Warns - '19m Face Famine in Sudan'",
+    "publishedAt": "2026-12-04T04:56:34.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://allafrica.com/stories/202612040014.html"
+   },
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Exclusive: Bahrain blocks UN report implicating UAE in Sudan war as Nusseibeh leads race for secretary-general",
+    "publishedAt": "2026-12-04T14:18:25.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/exclusive-bahrain-blocks-un-report-implicating-uae-sudan-war-nusseibeh"
+   },
+   {
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "group": "US",
+    "ownership": "US, private",
+    "headline": "Sudan’s War Looms Over the Race to Lead the United Nations",
+    "publishedAt": "2026-12-05T05:01:18.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.nytimes.com/2026/12/05/world/africa/sudan-emirates-rsf-un-lana-nusseibeh.html"
+   }
+  ]
+ },
+ {
+  "id": "JsZC8yMjMwMDQz",
+  "title": "US waiting for Iran’s next move on ending war — Trump",
+  "region": "Iran & Gulf",
+  "status": "Developing",
+  "lastUpdated": "2026-12-05T05:24:31.927Z",
+  "contextSummary": "President doubles down on decision to go to war despite voter anger that cost Republicans and spurred blue wave Donald Trump vigorously defend the war with Iran during remarks at the Reagan National Defense Forum on Friday, even as his party’s midterm… (summary from The Guardian)",
+  "perspectives": 3,
+  "outlets": [
+   {
+    "name": "Middle East Eye",
+    "domain": "middleeasteye.net",
+    "group": "Middle East",
+    "ownership": "UK-based, independent",
+    "headline": "Trump floats possibility of further attacks on Iran",
+    "publishedAt": "2026-12-04T15:08:12.000Z",
+    "isFirstReport": true,
+    "proofUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/trump-floats-possibility-further-attacks-iran"
+   },
+   {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "group": "UK",
+    "ownership": "UK, Scott Trust owned",
+    "headline": "Trump strongly defends war with Iran even after midterms drubbing",
+    "publishedAt": "2026-12-05T02:37:29.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://www.theguardian.com/us-news/2026/dec/04/trump-defends-iran-war"
+   },
+   {
+    "name": "TASS",
+    "domain": "tass.com",
+    "group": "Russia",
+    "ownership": "Russian state news agency",
+    "headline": "US waiting for Iran’s next move on ending war — Trump",
+    "publishedAt": "2026-12-05T04:57:46.000Z",
+    "isFirstReport": false,
+    "proofUrl": "https://tass.com/world/2230043"
+   }
+  ]
+ }
+]
