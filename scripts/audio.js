@@ -31,6 +31,10 @@ const introText = s => say(s.region + '. ' + s.headline + '. Reported by ' + s.o
 const outletText = o => say(o.name + ', ' + ownTag(o.ownership) + ', reports: ' + o.headline + '.');
 const keyOf = text => crypto.createHash('sha1').update(VOICE + '|' + text).digest('hex').slice(0, 16);
 
+const errors = [];
+const note = e => { const m = String((e && e.stack) || e).slice(0, 500); console.log('audio: problem:', m); if (errors.length < 5) errors.push(m); };
+let made = 0, wanted = 0;
+
 async function main() {
   const stories = JSON.parse(fs.readFileSync(path.join(OUT, 'stories.json'), 'utf8')).stories || [];
   fs.mkdirSync(DIR, { recursive: true });
@@ -52,25 +56,31 @@ async function main() {
   const have = new Set(fs.readdirSync(DIR));
   const todo = [...new Map(plan.filter(p => !have.has(p.file)).map(p => [p.file, p])).values()];
   console.log(`audio: ${plan.length} clips wanted, ${todo.length} to make`);
+  wanted = todo.length;
+  let synth = null;
   if (todo.length) {
-    let synth;
     if (STUB) {
       synth = async (text, wav) => { spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=0.3', wav]); };
     } else {
-      const { KokoroTTS } = await import('kokoro-js');
-      const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'cpu' });
-      synth = async (text, wav) => { const a = await tts.generate(text, { voice: VOICE }); await a.save(wav); };
+      try {
+        const tl = Date.now();
+        const { KokoroTTS } = await import('kokoro-js');
+        const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'cpu' });
+        console.log('audio: voice model ready in ' + Math.round((Date.now() - tl) / 1000) + 's');
+        synth = async (text, wav) => { const a = await tts.generate(text, { voice: VOICE }); fs.writeFileSync(wav, Buffer.from(a.toWav())); };
+      } catch (e) { note('model load: ' + e); }
     }
+  }
+  if (todo.length && synth) {
     const t0 = Date.now();
-    let made = 0;
     for (const p of todo) {
       if (Date.now() - t0 > BUDGET_MS) { console.log('audio: time budget reached, the rest will be made next run'); break; }
       const wav = path.join(DIR, p.file + '.tmp.wav'), mp3 = path.join(DIR, p.file);
       try {
         await synth(p.text, wav);
         const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '24000', '-b:a', '40k', mp3]);
-        if (r.status === 0) { made++; have.add(p.file); }
-      } catch (e) { console.log('audio: skipped one clip:', String(e).slice(0, 120)); }
+        if (r.status === 0) { made++; have.add(p.file); } else note('ffmpeg: ' + (r.stderr ? r.stderr.toString() : r.error));
+      } catch (e) { note('clip: ' + e); }
       try { fs.unlinkSync(wav); } catch {}
     }
     console.log(`audio: made ${made} clips in ${Math.round((Date.now() - t0) / 1000)}s`);
@@ -86,8 +96,12 @@ async function main() {
     if (p.oid === null) c.i = p.file; else c.o[p.oid] = p.file;
   }
   for (const f of fs.readdirSync(DIR)) if (!used.has(f)) { try { fs.unlinkSync(path.join(DIR, f)); } catch {} }
-  fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), clips }));
+  fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), wanted, made, errors, clips }));
   console.log(`audio: manifest has ${used.size} clips for ${Object.keys(clips).length} stories`);
 }
 
-main().catch(e => { console.error('audio step failed (news still publishes):', e); process.exit(0); });
+main().catch(e => {
+  console.error('audio step failed (news still publishes):', e);
+  try { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), wanted, made, errors: [String(e && e.stack || e).slice(0, 500)], clips: {} })); } catch {}
+  process.exit(0);
+});

@@ -31,6 +31,7 @@ jobs:
           # Without this, the speech engine tries to fetch a huge GPU build that a free runner cannot use.
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
           node scripts/audio.js
       - name: Publish data branch
