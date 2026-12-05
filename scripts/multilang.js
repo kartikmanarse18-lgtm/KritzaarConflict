@@ -104,28 +104,44 @@ async function main() {
       } catch (e) { note(lang + ' voice: ' + e); }
     }
     let made = 0;
+    // 3a. decide what to speak, 3b. speak all new lines with one model load, 3c. encode to mp3 (4 at a time)
+    const jobs = [];
     for (const c of clips) {
       const tt = map[T.tkey(c.text)];
       if (!tt) continue;
       const file = hash(lang + '|' + voice + '|' + tt) + '.mp3', mp3 = path.join(AUDIO_DIR, file);
-      if (!fs.existsSync(mp3) && ready && left() > 15000) {
-        const wav = mp3 + '.tmp.wav';
-        let ok = false;
-        if (STUB) ok = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=0.3', wav]).status === 0;
-        else {
-          const r = spawnSync(PY, ['-m', 'piper', '--data-dir', VOICE_DIR, '-m', voice, '-f', wav, '--', tt], { encoding: 'utf8', timeout: 120000 });
-          ok = r.status === 0 && fs.existsSync(wav);
-          if (!ok) note(lang + ' speak: ' + (r.stderr || r.error || '').toString().slice(0, 200));
+      c.file = file; c.mp3 = mp3;
+      if (!fs.existsSync(mp3) && ready && !jobs.some(j => j.file === file)) jobs.push({ file, mp3, text: tt, out: mp3 + '.tmp.wav' });
+    }
+    if (jobs.length) {
+      if (STUB) { for (const j of jobs) spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=0.3', j.out]); }
+      else {
+        const jf = path.join(OUT, 'piper-jobs-' + lang + '.json');
+        fs.writeFileSync(jf, JSON.stringify(jobs.map(j => ({ text: j.text, out: j.out }))));
+        const r = spawnSync(PY, [path.join(__dirname, 'piper_batch.py'), voice, VOICE_DIR, jf], { encoding: 'utf8', timeout: Math.max(60000, left() - 10000) });
+        if (r.status !== 0) note(lang + ' piper batch: ' + (r.stderr || r.error || '').toString().slice(0, 300));
+        try { fs.unlinkSync(jf); } catch {}
+        // anything the batch could not do is retried one by one
+        for (const j of jobs) if (!fs.existsSync(j.out) && left() > 15000) {
+          const r2 = spawnSync(PY, ['-m', 'piper', '--data-dir', VOICE_DIR, '-m', voice, '-f', j.out, '--', j.text], { encoding: 'utf8', timeout: 120000 });
+          if (r2.status !== 0) note(lang + ' speak: ' + (r2.stderr || r2.error || '').toString().slice(0, 200));
         }
-        if (ok) {
-          const f = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '22050', '-b:a', '40k', mp3]);
-          if (f.status === 0) made++; else note(lang + ' ffmpeg: ' + (f.stderr || f.error || '').toString().slice(0, 200));
-        }
-        try { fs.unlinkSync(wav); } catch {}
       }
-      if (!fs.existsSync(mp3)) continue;
+      const { spawn } = require('child_process');
+      const encode = j => new Promise(res => {
+        if (!fs.existsSync(j.out)) return res();
+        const p = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', j.out, '-ac', '1', '-ar', '22050', '-b:a', '40k', j.mp3]);
+        let err = ''; p.stderr.on('data', d => { err += d; });
+        p.on('error', e => { note(lang + ' ffmpeg: ' + e); res(); });
+        p.on('close', code => { if (code === 0) made++; else note(lang + ' ffmpeg: ' + err.slice(0, 200)); try { fs.unlinkSync(j.out); } catch {} res(); });
+      });
+      let k = 0;
+      await Promise.all([0, 1, 2, 3].map(async () => { while (k < jobs.length) await encode(jobs[k++]); }));
+    }
+    for (const c of clips) {
+      if (!c.mp3 || !fs.existsSync(c.mp3)) continue;
       const m = manifest.clips[c.sid] = manifest.clips[c.sid] || { i: '', o: {} };
-      if (c.kind === 'i') m.i = file; else if (c.kind === 'b') m.b = file; else m.o[c.oid] = file;
+      if (c.kind === 'i') m.i = c.file; else if (c.kind === 'b') m.b = c.file; else m.o[c.oid] = c.file;
     }
     audioJson.lang[lang] = manifest;
     console.log(`lang ${lang}: voice ${voice}, made ${made} new clips, ${Object.keys(manifest.clips).length} stories covered`);

@@ -96,3 +96,10 @@ article tabs, quiz, hints and the story text. A "Show original" button switches 
 - Story text comes from `tr/<lang>.json` (made on GitHub by `scripts/multilang.js`); anything missing is translated on
   the visitor's device in a background worker, as it scrolls into view.
 - Pages re-rendered later (opening a story, filtering) are translated automatically.
+
+## Audio preparation and resume
+
+Opening a story starts preparing its audio in the background (clips are downloaded, or translated/spoken on the device for
+other languages). A small draggable widget shows progress and remembers where you put it. Switching tabs inside a story no
+longer stops the reader, and "Listen to this story" continues from where you stopped, or from the first item on screen.
+GitHub side: Piper loads each voice once per run (`scripts/piper_batch.py`) and mp3 encoding overlaps with speaking.

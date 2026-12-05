@@ -64,16 +64,21 @@ async function main() {
   }
   if (todo.length && synth) {
     const t0 = Date.now();
+    // speak clip N+1 while ffmpeg encodes clip N (encoding overlaps with synthesis, so the run finishes sooner)
+    const { spawn } = require('child_process');
+    const enc = (wav, mp3, p) => new Promise(res => {
+      const c = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '24000', '-b:a', '40k', mp3]);
+      let err = ''; c.stderr.on('data', d => { err += d; });
+      c.on('error', e => { note('ffmpeg: ' + e); res(); });
+      c.on('close', code => { if (code === 0) { made++; have.add(p.file); } else note('ffmpeg: ' + err); try { fs.unlinkSync(wav); } catch {} res(); });
+    });
+    const encoding = [];
     for (const p of todo) {
       if (Date.now() - t0 > BUDGET_MS) { console.log('audio: time budget reached, the rest will be made next run'); break; }
       const wav = path.join(DIR, p.file + '.tmp.wav'), mp3 = path.join(DIR, p.file);
-      try {
-        await synth(p.text, wav);
-        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '24000', '-b:a', '40k', mp3]);
-        if (r.status === 0) { made++; have.add(p.file); } else note('ffmpeg: ' + (r.stderr ? r.stderr.toString() : r.error));
-      } catch (e) { note('clip: ' + e); }
-      try { fs.unlinkSync(wav); } catch {}
+      try { await synth(p.text, wav); encoding.push(enc(wav, mp3, p)); } catch (e) { note('clip: ' + e); try { fs.unlinkSync(wav); } catch {} }
     }
+    await Promise.all(encoding);
     console.log(`audio: made ${made} clips in ${Math.round((Date.now() - t0) / 1000)}s`);
   }
 
