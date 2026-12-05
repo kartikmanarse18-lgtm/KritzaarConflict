@@ -59,7 +59,7 @@ async function main() {
     } else {
       const { KokoroTTS } = await import('kokoro-js');
       const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'cpu' });
-      synth = async (text, wav) => { const a = await tts.generate(text, { voice: VOICE }); a.save(wav); };
+      synth = async (text, wav) => { const a = await tts.generate(text, { voice: VOICE }); await a.save(wav); };
     }
     const t0 = Date.now();
     let made = 0;

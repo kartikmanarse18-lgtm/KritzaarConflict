@@ -27,6 +27,9 @@ jobs:
       - run: node scripts/build.js
       - name: Speak the top headlines (free open-source voice, optional)
         continue-on-error: true
+        env:
+          # Without this, the speech engine tries to fetch a huge GPU build that a free runner cannot use.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: |
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
           node scripts/audio.js
