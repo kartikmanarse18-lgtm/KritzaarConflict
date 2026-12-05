@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Load previous story history
@@ -25,6 +25,11 @@ jobs:
           path: out
       - run: mkdir -p out
       - run: node scripts/build.js
+      - name: Speak the top headlines (free open-source voice, optional)
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node scripts/audio.js
       - name: Publish data branch
         run: |
           cd out

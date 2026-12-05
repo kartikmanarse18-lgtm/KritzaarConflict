@@ -237,6 +237,11 @@ details.src summary{cursor:pointer;color:var(--cyan);font-size:13px;font-weight:
 .pbtn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge2);background:var(--soft);font-size:15px;line-height:1}
 .pbtn.main{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
 .psel{background:var(--solid);border:1px solid var(--edge);border-radius:99px;padding:7px 10px;max-width:150px;min-width:0;font-size:13px}
+#pOffer{flex:1 1 100%;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--t2);padding-bottom:8px;border-bottom:1px solid var(--edge)}
+.nat{flex:none;border:1px solid var(--edge2);background:var(--soft);color:var(--t2);border-radius:99px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.nat.on{background:var(--cyan-bg);border-color:var(--cyan);color:var(--cyan);font-weight:600}
+#pOffer .btn{padding:6px 12px}
+#pStat{font-size:12px;color:var(--amber)}
 body.pon #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 body.pon .footer{padding-bottom:120px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50}
@@ -251,6 +256,7 @@ body.pon .footer{padding-bottom:120px}
   .dgrid{grid-template-columns:1fr}.rail>*{flex-basis:84%}.cols3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cols3::-webkit-scrollbar{display:none}.cols3 .pv{flex:0 0 82%;scroll-snap-align:start}.cols3 .pv:nth-child(3){display:block}
 }
 @media(max-width:600px){
+  #pOffer .long{display:none}.pin{gap:8px}.pbtn{width:36px;height:36px}.psel{max-width:112px;padding:6px 8px}.nat{padding:7px 10px}#player{padding-top:8px}
   :root{--hh:64px}
   .nav{display:none}.search{width:140px}.brand{font-size:19px}
   .hero{padding-top:1.1rem;padding-bottom:.9rem}.hero p{font-size:14px;margin-bottom:10px}
@@ -304,10 +310,13 @@ body.pon .footer{padding-bottom:120px}
 
 <footer class="footer gut"><div class="wrap" id="foot"></div></footer>
 <div id="player" class="gut" role="region" aria-label="Headline reader"><div class="wrap pin">
-  <div class="pnow"><div class="sub" id="pcount"></div><b id="pnow"></b></div>
+  <div class="hide" id="pOffer"><span><b style="color:var(--t1)">Want a more natural voice?</b> <span class="long"> A free open-source AI voice (Kokoro) that runs on your device.</span> One-time download, about 90 MB.</span><button class="btn small" type="button" id="pOfferYes">Use natural voice</button><button class="btn ghost small" type="button" id="pOfferNo">Not now</button></div>
+  <div class="pnow"><div class="sub" id="pcount"></div><b id="pnow"></b><div id="pStat"></div></div>
   <button class="pbtn" type="button" id="pPrev" aria-label="Previous">⏮</button><button class="pbtn main" type="button" id="pPlay" aria-label="Pause">⏸</button><button class="pbtn" type="button" id="pNext" aria-label="Next">⏭</button>
   <select class="psel" id="pRate" aria-label="Speed"><option value="0.85">0.85x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option><option value="1.5">1.5x</option></select>
-  <select class="psel" id="pVoice" aria-label="Voice"></select>
+  <button class="nat" type="button" id="pNat" aria-pressed="false">✨ Natural voice</button>
+  <select class="psel" id="pVoice" aria-label="Device voice"></select>
+  <select class="psel hide" id="pNVoice" aria-label="Natural voice"><option value="af_heart">Heart (US, female)</option><option value="af_bella">Bella (US, female)</option><option value="am_michael">Michael (US, male)</option><option value="am_fenrir">Fenrir (US, male)</option><option value="bf_emma">Emma (UK, female)</option><option value="bm_george">George (UK, male)</option></select>
   <button class="pbtn" type="button" id="pClose" aria-label="Close reader">✕</button></div></div>
 <div id="toast"></div>
 
@@ -501,13 +510,42 @@ function showNow(it,i){
   if(it.sel){var n=document.querySelector(it.sel);if(n){n.classList.add('speaking');try{n.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}}}
 }
 function setPlayIcon(){var b=$('pPlay');b.textContent=RON?'\u23F8':'\u25B6';b.setAttribute('aria-label',RON?'Pause':'Play')}
-function speakAt(i){
-  if(!RQ.length)return;
-  if(i<0)i=0;
-  if(i>=RQ.length){stopReader();return}
-  RI=i;RON=true;var tok=++RTOK;setPlayIcon();
-  try{speechSynthesis.cancel()}catch(e){}
-  var it=RQ[i];showNow(it,i);
+/* Natural voice: Kokoro-82M (Apache-2.0), an open-source neural voice that runs in the browser on the reader's device. Downloaded once on request (about 90 MB), then cached by the browser. */
+var NAT={tts:null,loading:false,ready:false,failed:false},NATON=false,natChain=Promise.resolve(),natCache={},AUD=null;
+try{NATON=localStorage.getItem('kritzaar-natural')==='1'}catch(e){}
+function silentWav(){try{var n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer);function w(o,s){for(var i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)}w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(var i=0;i<n;i++)b[44+i]=128;var s='';for(var j=0;j<b.length;j++)s+=String.fromCharCode(b[j]);return 'data:audio/wav;base64,'+btoa(s)}catch(e){return ''}}
+function setStat(t){var s=$('pStat');if(s)s.textContent=t||''}
+function natReady(){return NAT.ready&&NATON}
+function updateNatUI(){
+  var srv=hasClips();$('pNat').classList.toggle('hide',srv);if(srv){$('pNVoice').classList.add('hide');$('pVoice').classList.add('hide');$('pOffer').classList.add('hide');return}
+  var b=$('pNat');b.classList.toggle('on',natReady());b.setAttribute('aria-pressed',natReady()?'true':'false');
+  b.textContent=NAT.loading?'✨ Loading…':(natReady()?'✨ Natural voice: on':'✨ Natural voice');
+  $('pNVoice').classList.toggle('hide',!natReady());
+  var dv=$('pVoice');dv.classList.toggle('hide',natReady()||!VOICES.length||VOICES.length<2);
+}
+function loadNatural(){
+  if(NAT.ready||NAT.loading)return;
+  NAT.loading=true;NAT.failed=false;setStat('Loading natural voice…');updateNatUI();
+  var files={};
+  import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js').then(function(m){
+    return m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:function(p){
+      if(p&&p.status==='progress'&&p.total){files[p.file]=[p.loaded||0,p.total];var l=0,tt=0;for(var k in files){l+=files[k][0];tt+=files[k][1]}setStat('Downloading natural voice: '+Math.min(100,Math.round(l/tt*100))+'% (one time)')}}});
+  }).then(function(tts){
+    NAT.tts=tts;NAT.ready=true;NAT.loading=false;NATON=true;try{localStorage.setItem('kritzaar-natural','1')}catch(e){}
+    setStat('');updateNatUI();
+  }).catch(function(){
+    NAT.loading=false;NAT.failed=true;NATON=false;setStat('Natural voice could not load here, so your device voice is used.');updateNatUI();
+  });
+}
+function genNat(text){
+  var voice=$('pNVoice').value||'af_heart',key=voice+'|'+text;
+  if(natCache[key])return natCache[key];
+  var pr=natChain.then(function(){return NAT.tts.generate(text,{voice:voice})}).then(function(a){return URL.createObjectURL(a.toBlob())});
+  natChain=pr.catch(function(){});natCache[key]=pr;
+  pr.catch(function(){delete natCache[key]});
+  return pr;
+}
+function speakDevice(it,i,tok){
   var u=new SpeechSynthesisUtterance(it.text);
   u.rate=+$('pRate').value||1;
   var v=VOICES[+$('pVoice').value];if(v){u.voice=v;u.lang=v.lang}
@@ -515,24 +553,71 @@ function speakAt(i){
   u.onerror=function(e){if(tok===RTOK&&RON&&e.error!=='canceled'&&e.error!=='interrupted')speakAt(i+1)};
   setTimeout(function(){if(tok===RTOK)try{speechSynthesis.speak(u)}catch(e){}},60);
 }
+function speakNat(it,i,tok){
+  setStat('Preparing voice…');
+  genNat(it.text).then(function(url){
+    if(tok!==RTOK||!RON)return;
+    setStat('');
+    AUD.onended=function(){if(tok===RTOK&&RON)speakAt(i+1)};
+    AUD.onerror=function(){if(tok===RTOK&&RON)speakDevice(it,i,tok)};
+    AUD.src=url;AUD.playbackRate=+$('pRate').value||1;
+    var pl=AUD.play();if(pl&&pl.catch)pl.catch(function(){if(tok===RTOK&&RON)speakDevice(it,i,tok)});
+    if(RQ[i+1])genNat(RQ[i+1].text).catch(function(){});
+  }).catch(function(){setStat('');if(tok===RTOK&&RON)speakDevice(it,i,tok)});
+}
+var AUDIO=null,AUDIO_BASE='';
+function hasClips(){return !!(AUDIO&&AUDIO.clips&&Object.keys(AUDIO.clips).length)}
+function clipUrl(it){
+  if(!hasClips()||!it.sid)return '';
+  var c=AUDIO.clips[it.sid];if(!c)return '';
+  var f=it.oid?(c.o&&c.o[it.oid]):c.i;
+  return f?AUDIO_BASE+'audio/'+f:'';
+}
+var PRE=null;
+function speakClip(url,it,i,tok){
+  setStat('');
+  AUD.onended=function(){if(tok===RTOK&&RON)speakAt(i+1)};
+  AUD.onerror=function(){if(tok===RTOK&&RON)speakDevice(it,i,tok)};
+  AUD.src=url;AUD.playbackRate=+$('pRate').value||1;
+  var pl=AUD.play();if(pl&&pl.catch)pl.catch(function(){if(tok===RTOK&&RON)speakDevice(it,i,tok)});
+  var nx=RQ[i+1];if(nx){var nu=clipUrl(nx);if(nu){if(!PRE)PRE=new Audio();PRE.preload='auto';PRE.src=nu}}
+}
+function speakAt(i){
+  if(!RQ.length)return;
+  if(i<0)i=0;
+  if(i>=RQ.length){stopReader();return}
+  RI=i;RON=true;var tok=++RTOK;setPlayIcon();
+  try{speechSynthesis.cancel()}catch(e){}
+  if(AUD){try{AUD.pause()}catch(e){}}
+  var it=RQ[i];showNow(it,i);
+  var cu=AUD?clipUrl(it):'';
+  if(cu)speakClip(cu,it,i,tok);else if(natReady()&&AUD)speakNat(it,i,tok);else speakDevice(it,i,tok);
+}
 function startReader(items){
   if(!TTS||!items.length)return;
-  RQ=items;$('player').classList.add('on');document.body.classList.add('pon');speakAt(0);
+  if(!AUD){AUD=new Audio();AUD.preservesPitch=true}
+  var sw=silentWav();if(sw){AUD.src=sw;var pl=AUD.play();if(pl&&pl.catch)pl.catch(function(){})}
+  RQ=items;$('player').classList.add('on');document.body.classList.add('pon');
+  var seen='';try{seen=localStorage.getItem('kritzaar-nat-seen')||''}catch(e){}
+  $('pOffer').classList.toggle('hide',!!seen||NAT.ready||NAT.loading||hasClips());
+  if(NATON&&!NAT.ready&&!hasClips())loadNatural();
+  updateNatUI();speakAt(0);
 }
 function stopReader(){
   RON=false;RTOK++;RQ=[];
   if(TTS)try{speechSynthesis.cancel()}catch(e){}
-  var p=$('player');if(p)p.classList.remove('on');document.body.classList.remove('pon');clearSpeaking();
+  if(AUD){try{AUD.pause();AUD.removeAttribute('src')}catch(e){}}
+  var p=$('player');if(p)p.classList.remove('on');document.body.classList.remove('pon');clearSpeaking();setStat('');
 }
 function homeQueue(){
   var list=visible().slice(0,10);
   return list.map(function(s,i){
-    return {sel:'[data-sid="'+sid(s)+'"]',label:s.headline,text:say('Story '+(i+1)+' of '+list.length+'. '+s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))};
+    return {sid:s.id,sel:'[data-sid="'+sid(s)+'"]',label:s.headline,text:say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))};
   });
 }
 function articleQueue(s,all,t0){
-  var q=[{sel:'.headline',label:s.headline,text:say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.')+' Here is what each one says.')}];
-  all.forEach(function(x,i){q.push({sel:'#oc-'+i,label:x.o.name+': '+x.o.headline,text:say(x.o.name+', '+ownTag(x.o.ownership)[0]+', reports: '+x.o.headline+'.')})});
+  var q=[{sid:s.id,sel:'.headline',label:s.headline,text:say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))}];
+  all.forEach(function(x,i){q.push({sid:s.id,oid:x.o.id,sel:'#oc-'+i,label:x.o.name+': '+x.o.headline,text:say(x.o.name+', '+ownTag(x.o.ownership)[0]+', reports: '+x.o.headline+'.')})});
   return q;
 }
 function listenBtn(label,fn){var b=el('button',{type:'button',cls:'btn ghost small',text:'🔊 '+label});b.addEventListener('click',function(){startReader(fn())});return b}
@@ -819,17 +904,22 @@ function fetchData(){
 function toast(on){
   var t=$('toast');t.textContent='';if(!on)return;
   var b=el('button',{type:'button',cls:'btn',text:'New updates available. Tap to load.'});
-  b.addEventListener('click',function(){DATA=pending;pending=null;toast(false);renderAll();window.scrollTo(0,0)});t.appendChild(b);
+  b.addEventListener('click',function(){DATA=pending;pending=null;toast(false);renderAll();loadAudio();window.scrollTo(0,0)});t.appendChild(b);
 }
 function notify(prev,next){
   if(!('Notification' in window)||Notification.permission!=='granted'||!FOLLOW.length)return;
   var n=next.stories.filter(function(s){return followed(s)&&s.lastUpdate>prev.updated}).length;
   if(n)try{new Notification('Kritzaar',{body:n+(n>1?' stories you follow have':' story you follow has')+' new reports.'})}catch(e){}
 }
+function loadAudio(){
+  if(!DATA_URL||!/stories\.json/.test(DATA_URL))return;
+  AUDIO_BASE=DATA_URL.replace(/stories\.json.*$/,'');
+  getJSON(AUDIO_BASE+'audio.json?t='+Math.floor(Date.now()/300000)).then(function(m){if(m&&m.clips){AUDIO=m;updateNatUI()}}).catch(function(){});
+}
 function check(first){
   fetchData().then(function(d){
     if(!d||!d.stories||(!d.stories.length&&!d.updated))throw 0;
-    if(first||!DATA||DATA.sample){DATA=d;renderAll();return}
+    if(first||!DATA||DATA.sample){DATA=d;renderAll();loadAudio();return}
     if(d.signature!==DATA.signature){notify(DATA,d);pending=d;toast(true)}
     else{DATA.status=d.status;DATA.updated=d.updated;freshBar()}
   }).catch(function(){if(first){DATA=SAMPLE;renderAll()}});
@@ -847,7 +937,18 @@ $('explore').addEventListener('click',function(){jump('featured')});
 if(TTS){
   loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
   $('listenHome').addEventListener('click',function(){if(DATA)startReader(homeQueue())});
-  $('pPlay').addEventListener('click',function(){if(RON){RON=false;RTOK++;try{speechSynthesis.cancel()}catch(e){}setPlayIcon()}else speakAt(RI)});
+  $('pPlay').addEventListener('click',function(){if(RON){RON=false;RTOK++;try{speechSynthesis.cancel()}catch(e){}if(AUD)try{AUD.pause()}catch(e){}setPlayIcon()}else speakAt(RI)});
+  function seenOffer(){try{localStorage.setItem('kritzaar-nat-seen','1')}catch(e){}$('pOffer').classList.add('hide')}
+  $('pOfferYes').addEventListener('click',function(){seenOffer();loadNatural()});
+  $('pOfferNo').addEventListener('click',seenOffer);
+  $('pNat').addEventListener('click',function(){
+    if(NAT.loading)return;
+    if(!NAT.ready){seenOffer();loadNatural();return}
+    NATON=!NATON;try{localStorage.setItem('kritzaar-natural',NATON?'1':'0')}catch(e){}
+    updateNatUI();if(RON)speakAt(RI);
+  });
+  try{var nv=localStorage.getItem('kritzaar-nvoice');if(nv)$('pNVoice').value=nv}catch(e){}
+  $('pNVoice').addEventListener('change',function(){try{localStorage.setItem('kritzaar-nvoice',$('pNVoice').value)}catch(e){}if(RON)speakAt(RI)});
   $('pPrev').addEventListener('click',function(){speakAt(RI-1)});$('pNext').addEventListener('click',function(){speakAt(RI+1)});
   $('pClose').addEventListener('click',stopReader);
   $('pRate').addEventListener('change',function(){if(RON)speakAt(RI)});

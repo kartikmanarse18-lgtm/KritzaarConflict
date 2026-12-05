@@ -41,6 +41,9 @@ Open http://localhost:3000. Speed is set by POLL_SECONDS (minimum 30).
 ## Structured feed
 Each run also writes `conflicts.json` to the `data` branch (id, title, region, status, contextSummary, perspectives, outlets with ownership, first-report flag and proof link), so your other Kritzaar pages can reuse the same data.
 
+## Spoken headlines (free, nothing for readers to download)
+Every 2-hour run also speaks the top 10 stories (a short intro plus up to 6 outlet headlines each) with Kokoro-82M, an open-source voice (Apache-2.0), then saves small mp3 files and `audio.json` on the `data` branch. The page streams these clips, so readers install and download nothing. Clips are reused between runs, so only new headlines are spoken. If this step fails, the news still publishes and the page falls back to the device voice. Settings (environment variables in `scripts/audio.js`): `KRITZAAR_VOICE` (default `af_heart`), `KRITZAAR_AUDIO_STORIES`, `KRITZAAR_AUDIO_OUTLETS`.
+
 ## Notes
 - GitHub runs the schedule every 2 hours, and runs can start a few minutes late. To change it, edit the cron lines in .github/workflows/update.yml.
 - Add or remove outlets in sources.json (any RSS or Atom feed). A failing feed backs off and shows as "down".
