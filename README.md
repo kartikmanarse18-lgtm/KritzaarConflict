@@ -44,6 +44,9 @@ Each run also writes `conflicts.json` to the `data` branch (id, title, region, s
 ## Spoken headlines (free, nothing for readers to download)
 Every 2-hour run also speaks the top 10 stories (a short intro plus up to 6 outlet headlines each) with Kokoro-82M, an open-source voice (Apache-2.0), then saves small mp3 files and `audio.json` on the `data` branch. The page streams these clips, so readers install and download nothing. Clips are reused between runs, so only new headlines are spoken. If this step fails, the news still publishes and the page falls back to the device voice. Settings (environment variables in `scripts/audio.js`): `KRITZAAR_VOICE` (default `af_heart`), `KRITZAAR_AUDIO_STORIES`, `KRITZAAR_AUDIO_OUTLETS`.
 
+## Languages and the optional AI voice (all on the reader's device, free)
+Readers can pick a language (Hindi, Spanish, French, German, Russian, Chinese, Arabic). The page then shows a machine translation under each headline and summary (the original wording is never replaced) and reads it aloud with the device's own voice for that language. Translation uses open-source Helsinki-NLP opus-mt models through transformers.js, downloaded once per language (roughly 80 to 150 MB) and cached by the browser. A background worker runs all models so the page never freezes. The optional "AI voice" button (English only) uses the open-source Kokoro model for summaries that have no pre-made clip. These downloads come from Hugging Face and the jsDelivr CDN, so they work on your Cloudflare site but not inside the Claude preview.
+
 ## Notes
 - GitHub runs the schedule every 2 hours, and runs can start a few minutes late. To change it, edit the cron lines in .github/workflows/update.yml.
 - Add or remove outlets in sources.json (any RSS or Atom feed). A failing feed backs off and shows as "down".

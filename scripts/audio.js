@@ -28,6 +28,7 @@ function ownTag(o) {
 }
 const say = t => t.replace(/\s+/g, ' ').trim();
 const introText = s => say(s.region + '. ' + s.headline + '. Reported by ' + s.outletCount + (s.outletCount > 1 ? ' outlets' : ' outlet') + ' across ' + s.groupCount + (s.groupCount > 1 ? ' viewpoint groups.' : ' viewpoint group.'));
+const briefText = s => s.brief ? say('Briefing' + (s.briefFrom ? ' from ' + s.briefFrom : '') + ': ' + s.brief) : '';
 const outletText = o => say(o.name + ', ' + ownTag(o.ownership) + ', reports: ' + o.headline + '.');
 const keyOf = text => crypto.createHash('sha1').update(VOICE + '|' + text).digest('hex').slice(0, 16);
 
@@ -44,6 +45,8 @@ async function main() {
   for (const s of stories.slice(0, TOP)) {
     const t = introText(s);
     plan.push({ sid: s.id, oid: null, text: t, file: keyOf(t) + '.mp3' });
+    const bt = briefText(s);
+    if (bt) plan.push({ sid: s.id, oid: null, kind: 'b', text: bt, file: keyOf(bt) + '.mp3' });
     const flat = [];
     for (const g of s.perspectives) for (const o of g.outlets) flat.push(o);
     for (const o of flat.slice(0, PER)) {
@@ -93,7 +96,7 @@ async function main() {
     if (!have.has(p.file) || !fs.existsSync(path.join(DIR, p.file))) continue;
     used.add(p.file);
     const c = clips[p.sid] = clips[p.sid] || { i: '', o: {} };
-    if (p.oid === null) c.i = p.file; else c.o[p.oid] = p.file;
+    if (p.kind === 'b') c.b = p.file; else if (p.oid === null) c.i = p.file; else c.o[p.oid] = p.file;
   }
   for (const f of fs.readdirSync(DIR)) if (!used.has(f)) { try { fs.unlinkSync(path.join(DIR, f)); } catch {} }
   fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), wanted, made, errors, clips }));
