@@ -10,6 +10,7 @@ const dataUrl = process.argv[2] !== undefined ? process.argv[2] : 'https://raw.g
 
 let src = fs.readFileSync(path.join(root, 'src', 'page.src.html'), 'utf8');
 const sources = JSON.parse(fs.readFileSync(path.join(root, 'sources.json'), 'utf8')).map(s => [s.name, s.group, s.ownership]);
+src = src.replace('/*I18N*/{"langs":[],"d":{}}', fs.readFileSync(path.join(root, 'src', 'i18n.json'), 'utf8'));
 src = src.replace('/*SOURCES*/[]', JSON.stringify(sources));
 
 const hex = c => c.codePointAt(0).toString(16).toUpperCase();

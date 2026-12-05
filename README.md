@@ -47,6 +47,9 @@ Every 2-hour run also speaks the top 10 stories (a short intro plus up to 6 outl
 ## Languages and the optional AI voice (all on the reader's device, free)
 Readers can pick a language (Hindi, Spanish, French, German, Russian, Chinese, Arabic). The page then shows a machine translation under each headline and summary (the original wording is never replaced) and reads it aloud with the device's own voice for that language. Translation uses open-source Helsinki-NLP opus-mt models through transformers.js, downloaded once per language (roughly 80 to 150 MB) and cached by the browser. A background worker runs all models so the page never freezes. The optional "AI voice" button (English only) uses the open-source Kokoro model for summaries that have no pre-made clip. These downloads come from Hugging Face and the jsDelivr CDN, so they work on your Cloudflare site but not inside the Claude preview.
 
+## Natural voices in other languages, made on GitHub (no download for readers)
+`scripts/multilang.js` runs after the English audio. It translates the headlines, briefings and summaries of the current stories into Hindi, Spanish and French (open-source Helsinki-NLP opus-mt models), speaks the top stories with Piper (open-source voices, for example hi_IN-pratham-medium), and saves `tr/<lang>.json` plus the clips on the `data` branch. The page then shows the translation and plays the natural voice instantly. To change languages, edit `KRITZAAR_LANGS` in `.github/workflows/update.yml` (hi, es, fr, de, ru, zh, ar are supported). Anything not covered still falls back to the in-browser translation and the device voice. Errors from this step are written to `audio.json` (`langErrors`).
+
 ## Notes
 - GitHub runs the schedule every 2 hours, and runs can start a few minutes late. To change it, edit the cron lines in .github/workflows/update.yml.
 - Add or remove outlets in sources.json (any RSS or Atom feed). A failing feed backs off and shows as "down".
@@ -82,3 +85,14 @@ Run `node scripts/check-sources.js` to test every feed from your own machine. Wr
 - Only "Update Kritzaar" should run. If you see "pages build and deployment", GitHub Pages is on: turn it off in Settings > Pages.
 - Failed on "Publish data branch": Settings > Actions > General > Workflow permissions must be "Read and write".
 - A run is stopped automatically after 10 minutes. A normal run takes about 1 to 2 minutes.
+
+## Whole-page translation (Hindi, Spanish, French)
+
+Pick a language in the 🌐 menu and the whole page changes in place, like a browser translator: menus, buttons, labels, filters,
+article tabs, quiz, hints and the story text. A "Show original" button switches back.
+
+- Interface text comes from the hand-written dictionary `src/i18n.json` (embedded into the page by `scripts/make-site.js`;
+  `{n}` = a number, `{x}` = any text). To add or fix a phrase, edit that file and run `node scripts/make-site.js`.
+- Story text comes from `tr/<lang>.json` (made on GitHub by `scripts/multilang.js`); anything missing is translated on
+  the visitor's device in a background worker, as it scrolls into view.
+- Pages re-rendered later (opening a story, filtering) are translated automatically.

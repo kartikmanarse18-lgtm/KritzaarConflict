@@ -16,20 +16,7 @@ const PER = +process.env.KRITZAAR_AUDIO_OUTLETS || 6;        // outlets per stor
 const BUDGET_MS = (+process.env.KRITZAAR_AUDIO_MINUTES || 7) * 60000;
 const STUB = !!process.env.KRITZAAR_TTS_STUB;
 
-// Keep these two wordings identical to the page (src/page.src.html: homeQueue, articleQueue, ownTag).
-function ownTag(o) {
-  const t = o || '';
-  if (/aligned/i.test(t)) return 'State-Aligned';
-  if (/state|government/i.test(t)) return 'State-Funded';
-  if (/united nations|intergovernmental/i.test(t)) return 'Intergovernmental';
-  if (/public/i.test(t)) return 'Public Broadcaster';
-  if (/independent|non-profit|nonprofit|trust|collective|think tank/i.test(t)) return 'Independent';
-  return 'Commercial Media';
-}
-const say = t => t.replace(/\s+/g, ' ').trim();
-const introText = s => say(s.region + '. ' + s.headline + '. Reported by ' + s.outletCount + (s.outletCount > 1 ? ' outlets' : ' outlet') + ' across ' + s.groupCount + (s.groupCount > 1 ? ' viewpoint groups.' : ' viewpoint group.'));
-const briefText = s => s.brief ? say('Briefing' + (s.briefFrom ? ' from ' + s.briefFrom : '') + ': ' + s.brief) : '';
-const outletText = o => say(o.name + ', ' + ownTag(o.ownership) + ', reports: ' + o.headline + '.');
+const { say, ownTag, introText, briefText, outletText, flatOutlets } = require('./texts');
 const keyOf = text => crypto.createHash('sha1').update(VOICE + '|' + text).digest('hex').slice(0, 16);
 
 const errors = [];
@@ -37,6 +24,8 @@ const note = e => { const m = String((e && e.stack) || e).slice(0, 500); console
 let made = 0, wanted = 0;
 
 async function main() {
+  let oldLang = {};
+  try { oldLang = JSON.parse(fs.readFileSync(path.join(OUT, 'audio.json'), 'utf8')).lang || {}; } catch {}
   const stories = JSON.parse(fs.readFileSync(path.join(OUT, 'stories.json'), 'utf8')).stories || [];
   fs.mkdirSync(DIR, { recursive: true });
 
@@ -47,8 +36,7 @@ async function main() {
     plan.push({ sid: s.id, oid: null, text: t, file: keyOf(t) + '.mp3' });
     const bt = briefText(s);
     if (bt) plan.push({ sid: s.id, oid: null, kind: 'b', text: bt, file: keyOf(bt) + '.mp3' });
-    const flat = [];
-    for (const g of s.perspectives) for (const o of g.outlets) flat.push(o);
+    const flat = flatOutlets(s);
     for (const o of flat.slice(0, PER)) {
       const x = outletText(o);
       plan.push({ sid: s.id, oid: o.id, text: x, file: keyOf(x) + '.mp3' });
@@ -92,6 +80,7 @@ async function main() {
   // 3. manifest of clips that really exist, and remove clips no story uses any more
   const clips = {};
   const used = new Set();
+  for (const L of Object.values(oldLang)) for (const c of Object.values(L.clips || {})) { if (c.i) used.add(c.i); if (c.b) used.add(c.b); for (const f of Object.values(c.o || {})) used.add(f); }
   for (const p of plan) {
     if (!have.has(p.file) || !fs.existsSync(path.join(DIR, p.file))) continue;
     used.add(p.file);
@@ -99,7 +88,7 @@ async function main() {
     if (p.kind === 'b') c.b = p.file; else if (p.oid === null) c.i = p.file; else c.o[p.oid] = p.file;
   }
   for (const f of fs.readdirSync(DIR)) if (!used.has(f)) { try { fs.unlinkSync(path.join(DIR, f)); } catch {} }
-  fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), wanted, made, errors, clips }));
+  fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify({ voice: VOICE, updated: Date.now(), wanted, made, errors, clips, lang: oldLang }));
   console.log(`audio: manifest has ${used.size} clips for ${Object.keys(clips).length} stories`);
 }
 
