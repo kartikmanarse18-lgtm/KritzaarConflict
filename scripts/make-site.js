@@ -32,7 +32,11 @@ fs.mkdirSync(path.join(root, 'public'), { recursive: true });
 fs.mkdirSync(path.join(root, 'site'), { recursive: true });
 fs.writeFileSync(path.join(root, 'public', 'index.html'), out);
 fs.writeFileSync(path.join(root, 'site', 'index.html'),
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.KRITZAAR_DATA_URL=' + JSON.stringify(dataUrl) + ';</script></head><body>' + out + '</body></html>');
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B0D10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>window.KRITZAAR_DATA_URL=' + JSON.stringify(dataUrl) + ';</script></head><body>' + out + '</body></html>');
+const pwa = path.join(root, 'src', 'pwa');
+if (fs.existsSync(pwa)) for (const f of fs.readdirSync(pwa)) fs.copyFileSync(path.join(pwa, f), path.join(root, 'site', f));
+const sw = path.join(root, 'src', 'sw.js');
+if (fs.existsSync(sw)) fs.copyFileSync(sw, path.join(root, 'site', 'sw.js'));
 const og = path.join(root, 'public', 'og-image.png');
 if (fs.existsSync(og)) fs.copyFileSync(og, path.join(root, 'site', 'og-image.png'));
 console.log('built public/index.html (' + out.length + ' bytes) and site/index.html; non-ascii left: ' + (out.match(/[^\x00-\x7f]/g) || []).length);

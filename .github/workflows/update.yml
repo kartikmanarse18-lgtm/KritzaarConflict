@@ -14,10 +14,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Load previous story history
+      - name: Load previous story history and audio
         uses: actions/checkout@v4
         continue-on-error: true
         with:
@@ -25,27 +25,96 @@ jobs:
           path: out
       - run: mkdir -p out
       - run: node scripts/build.js
-      - name: Speak the top headlines (free open-source voice, optional)
-        continue-on-error: true
-        env:
-          # Without this, the speech engine tries to fetch a huge GPU build that a free runner cannot use.
-          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-        run: |
+      - run: rm -rf out/.git
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: out
+          retention-days: 1
+
+  # English natural voice and the other languages run side by side, so a full fill takes about half the time.
+  english:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    env:
+      # Without this, the speech engine tries to fetch a huge GPU build that a free runner cannot use.
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      HF_CACHE_DIR: /tmp/hfcache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: base, path: out }
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/hfcache
+          key: models-en-v1
+      - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
           node scripts/audio.js
-      - name: Translate and speak in other languages (free open-source models, optional)
-        continue-on-error: true
-        timeout-minutes: 15
-        env:
-          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-          KRITZAAR_LANGS: hi,es,fr
-          PIPER_PY: /tmp/pv/bin/python
-        run: |
+      - uses: actions/upload-artifact@v4
+        with:
+          name: en
+          path: |
+            out/audio
+            out/audio.json
+          retention-days: 1
+
+  languages:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    env:
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      HF_CACHE_DIR: /tmp/hfcache
+      KRITZAAR_LANGS: hi,es,fr
+      PIPER_PY: /tmp/pv/bin/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: base, path: out }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/hfcache
+            /tmp/piper-voices
+            ~/.cache/pip
+          key: models-lang-v1
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python3 -m venv /tmp/pv
           /tmp/pv/bin/pip install --quiet piper-tts
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
           node scripts/multilang.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lang
+          path: |
+            out/audio
+            out/audio.json
+            out/tr
+          retention-days: 1
+
+  publish:
+    needs: [build, english, languages]
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: base, path: out }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: en, path: /tmp/en }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: lang, path: /tmp/lang }
+      - name: Combine audio from both jobs
+        run: node scripts/merge.js out /tmp/en /tmp/lang
       - name: Publish data branch
         run: |
           cd out

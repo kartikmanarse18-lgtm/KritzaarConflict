@@ -14,9 +14,10 @@ const OUT = process.env.KRITZAAR_OUT || path.join(__dirname, '..', 'out');
 const AUDIO_DIR = path.join(OUT, 'audio');
 const TR_DIR = path.join(OUT, 'tr');
 const LANGS = (process.env.KRITZAAR_LANGS || 'hi,es,fr').split(',').map(s => s.trim()).filter(Boolean);
-const TOP = +process.env.KRITZAAR_AUDIO_STORIES || 10;
-const PER = +process.env.KRITZAAR_AUDIO_OUTLETS || 6;
-const BUDGET_MS = (+process.env.KRITZAAR_LANG_MINUTES || 9) * 60000;
+const TOP = +process.env.KRITZAAR_LANG_STORIES || 20;
+const PER = +process.env.KRITZAAR_AUDIO_OUTLETS || 5;
+const SUMN = +process.env.KRITZAAR_LANG_SUMMARY_STORIES || 10;
+const BUDGET_MS = (+process.env.KRITZAAR_LANG_MINUTES || 22) * 60000;
 const STUB = !!process.env.KRITZAAR_TR_STUB;
 const PY = process.env.PIPER_PY || 'python3';
 const VOICE_DIR = process.env.PIPER_DIR || path.join(require('os').tmpdir(), 'piper-voices');
@@ -47,16 +48,22 @@ async function main() {
     show.add(s.headline);
     if (s.brief) { show.add(s.brief); const s2 = T.sentences(s.brief, 2); if (s2) show.add(s2); }
   }
-  stories.slice(0, TOP).forEach(s => {
+  stories.slice(0, TOP).forEach((s, si) => {
     clips.push({ sid: s.id, kind: 'i', text: T.introText(s) });
     if (s.brief) clips.push({ sid: s.id, kind: 'b', text: T.briefText(s) });
     for (const o of T.flatOutlets(s)) { show.add(o.headline); if (o.summary && o.summary !== o.headline) show.add(o.summary); }
-    for (const o of T.flatOutlets(s).slice(0, PER)) clips.push({ sid: s.id, kind: 'o', oid: o.id, text: T.outletText(o) });
+    for (const o of T.flatOutlets(s).slice(0, PER)) { clips.push({ sid: s.id, kind: 'o', oid: o.id, text: T.outletText(o) }); const y = si < SUMN ? T.summaryText(o) : ''; if (y && y.length > 70) clips.push({ sid: s.id, kind: 's', oid: o.id, text: y }); }
   });
-  const need = new Set([...show, ...clips.map(c => c.text)].filter(Boolean));
+  const need = new Set([...clips.filter(c => c.kind !== 'o').map(c => c.text), ...clips.map(c => c.text), ...show].filter(Boolean));
 
   const audioJson = readJSON(path.join(OUT, 'audio.json'), { voice: '', clips: {} });
+  const prevLang = audioJson.lang || {};
+  const liveIds = new Set(stories.map(s => s.id));
   audioJson.lang = {};
+  for (const [L, v] of Object.entries(prevLang)) { // start from what exists so a short run never empties a language
+    const clips = {}; for (const [sid, c] of Object.entries(v.clips || {})) if (liveIds.has(sid)) clips[sid] = c;
+    audioJson.lang[L] = { voice: v.voice, clips };
+  }
   const t0 = Date.now();
   const left = () => BUDGET_MS - (Date.now() - t0);
 
@@ -76,7 +83,7 @@ async function main() {
         let tr;
         if (STUB) tr = async t => '[' + lang + '] ' + t;
         else {
-          if (!hf) hf = await import('@huggingface/transformers');
+          if (!hf) { hf = await import('@huggingface/transformers'); if (process.env.HF_CACHE_DIR) hf.env.cacheDir = process.env.HF_CACHE_DIR; }
           const pl = await hf.pipeline('translation', 'Xenova/opus-mt-en-' + lang, { dtype: 'q8' });
           tr = async t => {
             const parts = t.split(/(?<=[.!?])\s+/).filter(Boolean), out = [];
@@ -94,7 +101,7 @@ async function main() {
 
     // 3. speech with Piper
     const voice = pickVoice(lang);
-    const manifest = { voice, clips: {} };
+    const manifest = { voice, clips: JSON.parse(JSON.stringify((audioJson.lang[lang] && audioJson.lang[lang].voice === voice && audioJson.lang[lang].clips) || {})) };
     let ready = STUB;
     if (!STUB) {
       try {
@@ -141,7 +148,7 @@ async function main() {
     for (const c of clips) {
       if (!c.mp3 || !fs.existsSync(c.mp3)) continue;
       const m = manifest.clips[c.sid] = manifest.clips[c.sid] || { i: '', o: {} };
-      if (c.kind === 'i') m.i = c.file; else if (c.kind === 'b') m.b = c.file; else m.o[c.oid] = c.file;
+      if (c.kind === 'i') m.i = c.file; else if (c.kind === 'b') m.b = c.file; else if (c.kind === 's') (m.s = m.s || {})[c.oid] = c.file; else m.o[c.oid] = c.file;
     }
     audioJson.lang[lang] = manifest;
     console.log(`lang ${lang}: voice ${voice}, made ${made} new clips, ${Object.keys(manifest.clips).length} stories covered`);
@@ -149,11 +156,12 @@ async function main() {
 
   // 4. remove files nothing refers to any more, then save the manifest
   const used = new Set();
-  const add = m => { for (const c of Object.values(m || {})) { if (c.i) used.add(c.i); if (c.b) used.add(c.b); for (const f of Object.values(c.o || {})) used.add(f); } };
+  const add = m => { for (const c of Object.values(m || {})) { if (c.i) used.add(c.i); if (c.b) used.add(c.b); for (const f of Object.values(c.o || {})) used.add(f); for (const f of Object.values(c.s || {})) used.add(f); } };
   add(audioJson.clips); for (const L of Object.values(audioJson.lang)) add(L.clips);
   for (const f of fs.readdirSync(AUDIO_DIR)) if (!used.has(f)) { try { fs.unlinkSync(path.join(AUDIO_DIR, f)); } catch {} }
   for (const f of fs.readdirSync(TR_DIR)) if (!LANGS.includes(f.replace(/\.json$/, ''))) { try { fs.unlinkSync(path.join(TR_DIR, f)); } catch {} }
   audioJson.langErrors = errors;
+  audioJson.langStats = { seconds: Math.round((Date.now() - t0) / 1000), langs: LANGS.length };
   fs.writeFileSync(path.join(OUT, 'audio.json'), JSON.stringify(audioJson));
 }
 

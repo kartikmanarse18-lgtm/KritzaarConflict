@@ -397,5 +397,96 @@
   "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
   "group": "UK",
   "ownership": "UK public broadcaster"
+ },
+ {
+  "id": "newarab",
+  "name": "The New Arab",
+  "feed": "https://www.newarab.com/rss",
+  "group": "Middle East",
+  "ownership": "London-based, Qatar-linked ownership"
+ },
+ {
+  "id": "almonitor",
+  "name": "Al-Monitor",
+  "feed": "https://www.al-monitor.com/rss",
+  "group": "Middle East",
+  "ownership": "US-based, independent"
+ },
+ {
+  "id": "dailysabah",
+  "name": "Daily Sabah",
+  "feed": "https://www.dailysabah.com/rssFeed/world",
+  "group": "Turkey",
+  "ownership": "Turkey-based, government-aligned"
+ },
+ {
+  "id": "dabanga",
+  "name": "Radio Dabanga",
+  "feed": "https://www.dabangasudan.org/en/feed",
+  "group": "Africa",
+  "ownership": "Netherlands-based, independent non-profit"
+ },
+ {
+  "id": "dailymaverick",
+  "name": "Daily Maverick",
+  "feed": "https://www.dailymaverick.co.za/dmrss/",
+  "group": "Africa",
+  "ownership": "South Africa, independent commercial"
+ },
+ {
+  "id": "irrawaddy",
+  "name": "The Irrawaddy",
+  "feed": "https://www.irrawaddy.com/feed",
+  "group": "Asia-Pacific",
+  "ownership": "Myanmar exile media, independent"
+ },
+ {
+  "id": "myanmarnow",
+  "name": "Myanmar Now",
+  "feed": "https://myanmar-now.org/en/feed/",
+  "group": "Asia-Pacific",
+  "ownership": "Myanmar, independent"
+ },
+ {
+  "id": "diplomat",
+  "name": "The Diplomat",
+  "feed": "https://thediplomat.com/feed/",
+  "group": "Asia-Pacific",
+  "ownership": "US-based, private"
+ },
+ {
+  "id": "straitstimes",
+  "name": "The Straits Times",
+  "feed": "https://www.straitstimes.com/news/asia/rss.xml",
+  "group": "Asia-Pacific",
+  "ownership": "Singapore, private"
+ },
+ {
+  "id": "meduza",
+  "name": "Meduza",
+  "feed": "https://meduza.io/rss/en/all",
+  "group": "Russian exile media",
+  "ownership": "Latvia-based, independent"
+ },
+ {
+  "id": "isw",
+  "name": "Institute for the Study of War",
+  "feed": "https://understandingwar.org/feed",
+  "group": "Monitors & NGOs",
+  "ownership": "US-based, non-profit"
+ },
+ {
+  "id": "defenseone",
+  "name": "Defense One",
+  "feed": "https://www.defenseone.com/rss/all/",
+  "group": "US",
+  "ownership": "US, private"
+ },
+ {
+  "id": "thenational",
+  "name": "The National",
+  "feed": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
+  "group": "Middle East",
+  "ownership": "UAE-based, government-aligned"
  }
 ]

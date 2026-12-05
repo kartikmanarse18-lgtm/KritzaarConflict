@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SOURCES = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources.json'), 'utf8'));
-const MAX_AGE_MS = 72 * 3600 * 1000;
+const MAX_AGE_MS = 7 * 24 * 3600 * 1000; // keep a week of conflict stories so the page stays full
 
 const CONFLICT = /\b(war|attacks?|strikes?|airstrikes?|missiles?|drones?|shelling|ceasefire|truce|troops|militia|rebels?|insurgen\w*|killed|casualt\w*|bomb\w*|siege|offensive|invasion|hostages?|militants?|clashes|conflict|army|military|frontline|genocide|famine)\b/i;
 const REGIONS = [
@@ -157,7 +157,7 @@ function buildStories(items, now = Date.now()) {
       score: outletCount * 100 + groups.size * 50 - (now - time) / 3600000
     };
   });
-  return stories.sort((a, b) => b.score - a.score).slice(0, 30);
+  return stories.sort((a, b) => b.score - a.score).slice(0, 100);
 }
 
 

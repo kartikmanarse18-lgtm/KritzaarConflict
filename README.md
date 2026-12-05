@@ -55,7 +55,7 @@ Readers can pick a language (Hindi, Spanish, French, German, Russian, Chinese, A
 - Add or remove outlets in sources.json (any RSS or Atom feed). A failing feed backs off and shows as "down".
 - Followed topics are saved in each reader's own browser. Alerts only fire while the tab is open.
 
-## Sources used (57 feeds, 18 viewpoint groups)
+## Sources used (70 feeds, 18 viewpoint groups)
 Outlets funded or aligned with a government are labelled on every story. Reuters and AP are not included because they no longer offer free public feeds.
 
 | Viewpoint group | Outlets |
@@ -103,3 +103,50 @@ Opening a story starts preparing its audio in the background (clips are download
 other languages). A small draggable widget shows progress and remembers where you put it. Switching tabs inside a story no
 longer stops the reader, and "Listen to this story" continues from where you stopped, or from the first item on screen.
 GitHub side: Piper loads each voice once per run (`scripts/piper_batch.py`) and mp3 encoding overlaps with speaking.
+
+## Natural voice only
+
+The reader plays only the natural-voice clips made on GitHub (Kokoro for English, Piper for Hindi/Spanish/French). Parts
+without a clip yet are skipped and appear after the next 2-hourly run. Every story now gets a headline and briefing clip
+first, then up to 4 outlet lines. Phones never run speech models; they just stream small mp3 files.
+
+## A week of stories, icons, cover art, reading choices
+
+- Stories are kept for 7 days (up to 60) so the page stays full. Natural-voice clips: every story gets headline, briefing,
+  up to 5 outlet headlines and 5 outlet summaries (English); Hindi/Spanish/French cover the top 20 stories.
+- Emojis were replaced by line icons (see `ICONS` in `src/page.src.html`). Stories without a photo get generated cover art.
+- The reader has a "Choose what to read" tray: headline, briefing, outlet headlines, outlet summaries, jump-to, speed, language.
+
+## Workflow layout (faster, safer)
+
+`Update Kritzaar` now has four jobs: **build** (news), **english** and **languages** (run side by side, model downloads
+cached between runs), and **publish** (`scripts/merge.js` combines both and removes unused clips). If a voice job fails,
+the previous clips and manifest are kept, so a bad run never empties the audio.
+
+## Audio priorities and guards
+
+Clip order: headline + briefing for every story first, then outlet headlines, then outlet summaries (top 30 stories in English,
+top 10 in other languages; summaries under 70 characters are skipped). Briefings are capped at ~420 characters and summaries at
+~320, cut at sentence ends, so clips stay short. The player pauses briefly between items. `audio.json` records `stats`
+(seconds per new clip) and `langStats`; if the clips ever pass 150 MB, `scripts/merge.js` drops summaries, then outlet lines,
+of the lowest-ranked stories first.
+
+## Filters, offline saving, status
+
+- Time (24 h / 3 days / 7 days) and Sort (top, newest, most outlets) sit under the region chips; "Reset filters" clears both.
+- "Save for offline" on a story keeps its text in the browser and its audio clips in Cache Storage (the "Saved" chip lists them).
+  `src/sw.js` (copied to `site/sw.js`) also keeps the page and the latest stories available without a connection, after one visit.
+- "System status" (bottom of the page) shows last update, reachable feeds, clip counts and saved items.
+
+## Backup trigger (when GitHub skips scheduled runs)
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → new token for this repo, permission **Actions: read and write**.
+2. On cron-job.org create a job every 2 hours: POST `https://api.github.com/repos/<owner>/<repo>/actions/workflows/update.yml/dispatches`,
+   headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, body `{"ref":"main"}`.
+3. Concurrency is already set, so a manual and a scheduled run never overlap.
+
+## Install, new-since-visit, story navigation
+
+- `src/pwa/` holds the web-app manifest and icons; `make-site.js` copies them to `site/` so phones can "Add to Home screen".
+- A "New since your last visit" chip appears for returning visitors; the More-stories rail loads 20 at a time; each story ends with Previous / Next story buttons.
+- Discover, Games and AI Arena stay hidden until you set their links in `HUB` (in `src/page.src.html`).
