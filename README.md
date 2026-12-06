@@ -180,3 +180,22 @@ Home page, "Tools": compare two outlets, outlet profiles (tap any outlet name), 
 ## Automatic runs
 
 The workflow now runs by itself in three cases: every 2 hours (when GitHub's scheduler is on time), whenever you commit a change to `src/`, `scripts/`, `core.js`, `sources.json`, `site/` or this workflow file on `main`, and when you press "Run workflow". Uploading several files one after another starts at most one queued run after the current one. It never loops, because the workflow only writes to the `data` branch, not to `main`. If GitHub's 2-hourly schedule is late, the backup trigger section above still applies.
+
+## Search engines (SEO)
+
+What is built in:
+- A full `<head>` on the home page: title, description, keywords, canonical, robots, Open Graph and Twitter cards, JSON-LD (WebSite, Organization, FAQ), RSS link and font preconnects. The page title and description also update as people open stories and tools.
+- `robots.txt` and `sitemap.xml`.
+- **Real pages for every story.** Search engines ignore the `#story-...` part of an address, so the app alone would be one page to Google. `scripts/seo.js` (run daily by `.github/workflows/seo.yml`, and once when you upload it) writes a plain page for the top 60 stories at `/s/<id>/` plus an index at `/stories/`, and commits them to `main`. Each page has the headline, the brief, every outlet's own headline with who funds it, and a link to the original, plus a button to the full interactive comparison. Pages for stories that fall out of the list disappear the next day.
+
+What you still need to do (only you can):
+1. Open Google Search Console, add the property `https://conflict.kritzaar.online/` (the easiest check is a DNS TXT record in Cloudflare, under DNS), then submit `https://conflict.kritzaar.online/sitemap.xml` and use "Request indexing" on the home page.
+2. Do the same in Bing Webmaster Tools (it can import from Google Search Console).
+3. Be patient: new sites usually take days to weeks to appear. Search Console shows progress under Pages.
+4. Keep the update workflow running; fresh, regularly changing pages are crawled more often.
+
+Honest limits: nobody can guarantee a ranking. The pages show headlines and links, not full articles, so they will rank for story names more than for general terms.
+
+### Topic pages for trending words
+
+`scripts/seo.js` also writes `/topic/<name>/` pages (up to 30) for the names and places in the most stories (for example Ukraine, Trump, Hormuz) and for Google trending searches that we really have stories about (at least 2). Each page lists those stories with each outlet's own headline. A term with too few stories gets no page, so there are no empty "doorway" pages, which search engines penalise. The pages are listed in the sitemap and on `/stories/`, and are rebuilt daily.

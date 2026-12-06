@@ -29,7 +29,7 @@ a{color:inherit} button,input,textarea{font:inherit;color:inherit} button{cursor
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
 .gut{padding-left:max(16px,4%,env(safe-area-inset-left,0px));padding-right:max(16px,4%,env(safe-area-inset-right,0px))}
 .wrap{max-width:1360px;margin:0 auto}
-.top{height:var(--hh);position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(11,13,16,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+.top{height:var(--hh);position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#0b0d10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;letter-spacing:-.01em}
 .mark{height:36px;width:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#67E8F9,#0891B2);color:#06222B;font-size:19px}
@@ -56,9 +56,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.small{padding:7px 13px;font-size:13px}
 .fresh{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);display:inline-block}
-.dot.live{background:var(--crimson);box-shadow:0 0 0 0 rgba(239,68,68,.6)}
+.dot.live{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6)}
 .dot.off{background:var(--amber)}
-@media (prefers-reduced-motion:no-preference){.dot.live{animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}}
+@media (prefers-reduced-motion:no-preference){.dot.live{animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}}
 /* sticky filter bar */
 .fbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh));z-index:20;background:rgba(11,13,16,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
 .fin{display:flex;align-items:center;gap:14px}
@@ -319,6 +319,21 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
 .wbar{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;align-items:center;gap:10px;margin:6px 0;font-size:13px}.wbar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--amber))}.wbar b{text-align:right}
 .jabchip.on{border-color:var(--amber)}
 .jabart{border-radius:12px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--edge)}.jabart svg{display:block;width:100%;height:auto;max-height:170px}
+/* phone polish: one slim sticky bar, compact search and tools, no text bleeding through */
+@media(max-width:700px){
+ .fbar{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
+ .fbar .jump{display:none}
+ .sechead .sub,.sechead .rnav{display:none}
+ .ttiles{grid-template-columns:1fr 1fr!important;gap:8px}.ttile{padding:12px!important;min-height:0}.ttile span{display:none}.ttile b{font-size:14px}
+ .warbtns{display:flex;gap:8px;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .search:not(:focus){width:42px;padding:0;color:transparent;background-position:center;cursor:pointer}
+ .search:not(:focus)::placeholder{color:transparent}
+ .search:focus{width:min(220px,52vw)}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#trendBox .chips,#toolBody .chips{flex-wrap:wrap;overflow:visible}a.chip{text-decoration:none;color:inherit}.chip small{opacity:.7;font-size:12px}
 </style>
 
 <header class="top gut"><div class="wrap">
@@ -330,7 +345,7 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
 <main id="homePage">
   <section class="hero gut"><div class="wrap">
     <div class="eyebrow">Stay informed · See every side · Think deeper</div>
-    <h1>Conflict<span>.</span></h1>
+    <h1>Conflict<span>.</span><span class="sr"> Live war and conflict news today: Ukraine, Gaza, Iran, Sudan and more, compared outlet by outlet</span></h1>
     <p>Every conflict story from many outlets, side by side, in their own words, with the proof one tap away.</p>
     <div class="herorow"><button class="btn" type="button" id="explore">Explore latest conflicts →</button><button class="btn ghost" type="button" id="listenHome"><i class="ic" data-i="speaker"></i> Listen to headlines</button><button class="btn ghost" type="button" id="listenBrief"><i class="ic" data-i="speaker"></i> Listen to the briefings</button><label class="fresh"><i class="ic" data-i="globe"></i> <select class="psel" id="gLang" aria-label="Language of the page"></select></label><button class="btn ghost hide" type="button" id="trOrig" title="Machine translation">Show original</button><span class="fresh" id="trStat"></span><span class="fresh" id="fresh"></span></div>
   </div></section>
@@ -346,6 +361,7 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
     <section class="sec" id="differs"><div class="sechead"><h2>Where coverage differs</h2><span class="sub">Same event, different wording</span></div><div class="dgrid" id="differsList"></div></section>
     <section class="sec" id="moreSec"><div class="sechead"><h2>More stories</h2><span class="sub">Each card previews two outlets</span><span class="rnav" id="moreNav"></span></div><div id="moreList"></div></section>
     <section class="sec" id="regions"><div class="sechead"><h2>Explore by region</h2><span class="sub">Counts update with your filters</span></div><div class="tiles" id="regionTiles"></div><div class="followrow" id="follow"></div></section>
+    <section class="sec" id="trendSec" style="display:none"><div class="sechead"><h2>Trending now</h2><span class="sub">What people are reading and searching</span></div><div id="trendBox"></div></section>
     <section class="sec" id="toolsSec"><div class="sechead"><h2>Tools</h2><span class="sub">Compare outlets, maps, history and more</span></div><div class="tiles ttiles" id="toolTiles"></div></section>
     <section class="sec" id="sourcing"><div class="how">
       <div class="glass"><h3>How to read each story</h3><ol>
@@ -362,6 +378,7 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
   </div></div>
 </main>
 
+<noscript><div style="padding:24px;max-width:640px;margin:auto"><h2>Kritzaar Conflict</h2><p>Every conflict story from many outlets, side by side. This page needs JavaScript for the live view; the latest stories are listed as plain pages at <a href="/stories/">/stories/</a>.</p></div></noscript>
 <main id="tools" class="gut" style="display:none"><div class="wrap"><div id="toolHead"></div><div id="toolBody"></div></div></main>
 
 <main id="article" class="gut"><div class="wrap">
@@ -1366,7 +1383,7 @@ function quizPanel(s,all,t0){
   });
   panel.appendChild(res);return panel;
 }
-function showArticle(s){
+function showArticle(s){setSeo(s.headline+' | Kritzaar',(s.brief||s.headline)+' Reported by '+s.outletCount+' outlets across '+s.groupCount+' viewpoint groups.');
   var same=ART&&ART.id===s.id&&$('article').style.display==='block';
   if(!same)stopReader();ART=s;markRead(s);
   if($('homePage').style.display!=='none'&&$('article').style.display!=='block')HSCROLL=window.pageYOffset||0;
@@ -1565,6 +1582,7 @@ var TOOLS=[
  ['glossary','sliders','Glossary','Plain-English war terms'],
  ['bundle','save','Offline bundle','Save the top stories in one tap'],
  ['listen','speaker','Drive and sleep mode','Big controls and a sleep timer'],
+ ['trending','up','Trending now','Hot words and trending searches by country'],
  ['war','flag','War of words','Real political exchanges and community posts, by country'],
  ['method','scale','How we pick stories','What decides ranking']
 ];
@@ -1582,7 +1600,7 @@ function toolHead(title,sub){
   h.appendChild(el('div',{cls:'crumb'},[back,document.createTextNode(' › Tools › '+title)]));
   h.appendChild(el('h1',{text:title}));if(sub)h.appendChild(el('p',{cls:'sub',text:sub}));
 }
-function showTool(name,arg){
+function showTool(name,arg){var tt=(TOOLS.filter(function(x){return x[0]===name})[0]||[])[2];setSeo(tt?tt+' | Kritzaar Conflict':null);
   stopReader();ART=null;prepHide();
   $('homePage').style.display='none';$('article').style.display='none';$('tools').style.display='block';window.scrollTo(0,0);
   var b=$('toolBody');b.textContent='';
@@ -1883,8 +1901,89 @@ TOOLFN.war=function(b){
     var c=polCard(it);if(i===0&&POLC==='All'&&POLJ==='All')c.classList.add('whero');b.appendChild(c);
   });
 };
+
+/* ===== Trending: hot words in our own headlines + trending searches by country ===== */
+var TRD=null,TRC='';
+var STOPW={};'The A An In On At For With After Before Why How What Who When Where Is Are Was Were As By From To Of And But Says Say Said New Over Amid Live Watch Video Photos Opinion Analysis Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December Its His Her Their This That These Those Not No Yes More Most Two Three Four Five One Killed Kills Dies Dead Updates Update News Report Reports Day Year Years Week Now Today Latest Breaking Photo Explained Exclusive Full Top'.split(' ').forEach(function(w){STOPW[w]=1});
+function hotTerms(){
+  if(!DATA)return [];
+  var cnt={};
+  DATA.stories.forEach(function(s){
+    var seen={};
+    [s.headline].concat(flat(s).map(function(x){return x.o.headline})).forEach(function(h){
+      (h.match(/[A-Z][\w'’-]+(?:\s+(?:of|al|el|de|bin|the)\s+[A-Z][\w'’-]+|\s+[A-Z][\w'’-]+)*/g)||[]).forEach(function(t){
+        t=t.replace(/[’']s$/,'');var w=t.split(/\s+/);if(w.length===1&&(STOPW[t]||t.length<3))return;if(STOPW[w[0]]&&w.length>1){w.shift();t=w.join(' ');if(w.length===1&&(STOPW[t]||t.length<3))return}
+        seen[t]=1});
+    });
+    Object.keys(seen).forEach(function(t){cnt[t]=(cnt[t]||0)+1});
+  });
+  var list=Object.keys(cnt).filter(function(t){return cnt[t]>=3}).sort(function(a,b){return cnt[b]-cnt[a]||b.length-a.length});
+  var out=[];list.forEach(function(t){if(out.length>=14)return;if(out.some(function(o){return o.t.indexOf(t)>-1||t.indexOf(o.t)>-1}))return;out.push({t:t,n:cnt[t]})});
+  return out;
+}
+function searchFor(term){$('q').value=term;Q=term.toLowerCase();if(location.hash)location.hash='';if(DATA){chips();renderHome()}setTimeout(function(){var m=$('moreSec')||$('latest');if(m)m.scrollIntoView({behavior:'smooth'})},80)}
+function hotChips(){
+  var box=el('div',{cls:'chips'});
+  hotTerms().forEach(function(x){var b=el('button',{type:'button',cls:'chip',title:x.n+' stories'},[document.createTextNode(x.t+' '),el('small',{text:String(x.n)})]);b.addEventListener('click',function(){searchFor(x.t)});box.appendChild(b)});
+  return box;
+}
+function loadTrends(){
+  if(!AUDIO_BASE)return;
+  getJSON(AUDIO_BASE+'trends.json?t='+Math.floor(Date.now()/600000)).then(function(m){if(m&&m.geos){TRD=m;if(!TRC||!m.geos[TRC])TRC=m.geos['India']?'India':Object.keys(m.geos)[0];trendHome()}}).catch(function(){});
+}
+function geoTabs(onpick){
+  var bar=el('div',{cls:'chips',style:'margin:8px 0'});
+  Object.keys(TRD.geos).forEach(function(g){var on=g===TRC,k=el('button',{type:'button',cls:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',text:g});k.addEventListener('click',function(){TRC=g;onpick()});bar.appendChild(k)});
+  return bar;
+}
+function trendHome(){
+  var b=$('trendBox');if(!b)return;b.textContent='';
+  var hot=hotChips(),has=hot.childNodes.length;
+  if(!has&&!TRD){$('trendSec').style.display='none';return}
+  $('trendSec').style.display='';
+  if(has){b.appendChild(el('h3',{cls:'wday',text:'Hot in the news right now'}));b.appendChild(hot)}
+  if(TRD&&TRD.geos[TRC]){
+    b.appendChild(el('h3',{cls:'wday',text:'Trending searches'}));
+    b.appendChild(geoTabs(trendHome));
+    var box=el('div',{cls:'chips'});
+    TRD.geos[TRC].slice(0,8).forEach(function(t){var a=el('a',{cls:'chip',href:'https://www.google.com/search?q='+encodeURIComponent(t.q),target:'_blank',rel:'noopener noreferrer'},[document.createTextNode(t.q),t.traffic?el('small',{text:' '+t.traffic}):document.createTextNode('')]);box.appendChild(a)});
+    b.appendChild(box);
+    var all=el('button',{type:'button',cls:'btn ghost',style:'margin-top:12px',text:'See all trending with news'});all.addEventListener('click',function(){location.hash='tool-trending'});b.appendChild(all);
+  }
+  hydrate(b);translateDom();
+}
+TOOLFN.trending=function(b){
+  toolHead('Trending now','What people are searching and reading, by country. Search trends come from Google Trends; the news links are the ones Google lists for each trend.');
+  var hot=hotChips();
+  if(hot.childNodes.length){b.appendChild(el('h3',{cls:'wday',text:'Hot in the news right now'}));b.appendChild(hot);b.appendChild(el('p',{cls:'sub',text:'Names and places that appear in the most stories on Kritzaar. Tap one to see those stories.'}))}
+  if(!TRD||!TRD.geos[TRC]){b.appendChild(el('p',{cls:'empty',text:'Trending searches fill after the next data update.'}));return}
+  b.appendChild(el('h3',{cls:'wday',text:'Trending searches'}));
+  b.appendChild(geoTabs(function(){var x=$('toolBody');x.textContent='';TOOLFN.trending(x);hydrate($('tools'))}));
+  var g=el('div',{cls:'dgrid',style:'margin-top:8px'});
+  TRD.geos[TRC].forEach(function(t){
+    var kids=[el('div',{cls:'meta'},[el('span',{cls:'pillr',text:TRC}),t.traffic?el('span',{text:t.traffic+' searches'}):document.createTextNode(''),el('span',{text:ago(t.time)})])];
+    if(t.pic)kids.push((function(){var im=img(t.pic,t.q);im.addEventListener('error',function(){if(im.parentNode)im.parentNode.removeChild(im)});return im})());
+    kids.push(el('p',{cls:'quote'},[document.createTextNode(t.q)]));
+    t.news.forEach(function(n){kids.push(el('p',null,[el('a',{href:safe(n.u),target:'_blank',rel:'noopener noreferrer',text:n.t}),el('span',{cls:'sub',text:n.s?' · '+n.s:''})]))});
+    var act=el('div',{style:'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'});
+    act.appendChild(el('a',{cls:'btn ghost sm',href:'https://www.google.com/search?q='+encodeURIComponent(t.q),target:'_blank',rel:'noopener noreferrer',text:'Search Google ↗'}));
+    var m=DATA?DATA.stories.filter(function(s){return hayLow(s).indexOf(t.q.toLowerCase())>-1}).length:0;
+    if(m){var f=el('button',{type:'button',cls:'btn ghost sm',text:m+' related stories here'});f.addEventListener('click',function(){searchFor(t.q)});act.appendChild(f)}
+    kids.push(act);g.appendChild(el('article',{cls:'ocard wcard'},kids));
+  });
+  b.appendChild(g);
+  b.appendChild(el('p',{cls:'sub',style:'margin-top:12px',text:'Trending searches cover every topic, including sport and entertainment. Kritzaar does not choose or rank them.'}));
+};
 var HSCROLL=0;
-function showHome(){ART=null;prepHide();$('tools').style.display='none';var was=$('article').style.display==='block';$('article').style.display='none';$('homePage').style.display='block';if(was)requestAnimationFrame(function(){window.scrollTo(0,HSCROLL)});else window.scrollTo(0,0)}
+var SEO0={t:document.title,d:(document.querySelector('meta[name=description]')||{}).content||''};
+function setSeo(t,d){
+  try{
+    document.title=t||SEO0.t;
+    var m=document.querySelector('meta[name=description]');if(m&&(d||SEO0.d))m.setAttribute('content',(d||SEO0.d).slice(0,300));
+    var og=document.querySelector('meta[property="og:title"]');if(og)og.setAttribute('content',t||SEO0.t);
+  }catch(e){}
+}
+function showHome(){setSeo();ART=null;prepHide();$('tools').style.display='none';var was=$('article').style.display==='block';$('article').style.display='none';$('homePage').style.display='block';if(was)requestAnimationFrame(function(){window.scrollTo(0,HSCROLL)});else window.scrollTo(0,0)}
 function route(){
   if(!DATA)return;
   stopReader();ART=null;
@@ -1898,7 +1997,7 @@ function foot(){
   var f=$('foot');f.textContent='';
   f.appendChild(el('p',{text:'Kritzaar Conflict · See beyond the headlines. Form your own informed view.'}));
   f.appendChild(el('p',{text:'Outlets funded by or aligned with a government are labelled. Kritzaar does not rewrite or judge; every story links to the originals so you can check.'}));
-  f.appendChild(el('p',{},[el('a',{href:'https://raw.githubusercontent.com/kartikmanarse18-lgtm/KritzaarConflict/data/digest.xml',target:'_blank',rel:'noopener',text:'Morning digest (RSS feed)'}),document.createTextNode(' \u00B7 '),el('a',{href:GH+'/issues/new',target:'_blank',rel:'noopener noreferrer',text:'Report a mistake'})]));
+  f.appendChild(el('p',{},[el('a',{href:'https://raw.githubusercontent.com/kartikmanarse18-lgtm/KritzaarConflict/data/digest.xml',target:'_blank',rel:'noopener',text:'Morning digest (RSS feed)'}),document.createTextNode(' \u00B7 '),el('a',{href:'/stories/',text:'All stories'}),document.createTextNode(' \u00B7 '),el('a',{href:'/ukraine-russia-war/',text:'Ukraine war'}),document.createTextNode(' \u00B7 '),el('a',{href:'/gaza-israel-war/',text:'Israel Gaza war'}),document.createTextNode(' \u00B7 '),el('a',{href:'/iran-gulf-news/',text:'Iran news'}),document.createTextNode(' \u00B7 '),el('a',{href:'/sudan-war/',text:'Sudan war'}),document.createTextNode(' \u00B7 '),el('a',{href:GH+'/issues/new',target:'_blank',rel:'noopener noreferrer',text:'Report a mistake'})]));
 }
 function sysStatus(){
   var b=$('sysBox');b.textContent='';
@@ -1938,7 +2037,7 @@ function notify(prev,next){
 function loadAudio(){
   if(!DATA_URL||!/stories\.json/.test(DATA_URL))return;
   AUDIO_BASE=DATA_URL.replace(/stories\.json.*$/,'');
-  loadPol();
+  loadPol();loadTrends();
   AUDP=getJSON(AUDIO_BASE+'audio.json?t='+Math.floor(Date.now()/300000)).then(function(m){if(m&&m.clips){AUDIO=m;updateNatUI()}else savedAudio()}).catch(function(){savedAudio()});
 }
 AUDIO_BASE=(DATA_URL&&/stories\.json/.test(DATA_URL))?DATA_URL.replace(/stories\.json.*$/,''):'';

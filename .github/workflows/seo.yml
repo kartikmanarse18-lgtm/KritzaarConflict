@@ -1,0 +1,41 @@
+# Once a day, turns the newest stories into plain, crawlable pages (so search engines can index each story)
+# and commits them to main, where Cloudflare serves them. GitHub's own commits do not start other workflows.
+name: Refresh search pages
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/seo.js'
+      - '.github/workflows/seo.yml'
+permissions:
+  contents: write
+concurrency:
+  group: kritzaar-seo
+  cancel-in-progress: false
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the latest stories from the data branch
+        run: |
+          mkdir -p /tmp/data
+          curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/data/stories.json -o /tmp/data/stories.json
+      - name: Trending searches (optional)
+        run: curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/data/trends.json -o /tmp/data/trends.json || true
+      - run: node scripts/seo.js /tmp/data/stories.json site /tmp/data/trends.json
+      - name: Commit if changed
+        run: |
+          git config user.name "kritzaar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A site
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Refresh search pages"; git pull --rebase origin main; git push origin HEAD:main; fi

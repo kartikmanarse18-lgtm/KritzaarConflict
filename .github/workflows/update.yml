@@ -36,6 +36,9 @@ jobs:
           path: out
       - run: mkdir -p out
       - run: node scripts/build.js
+      - name: Trending searches by country
+        continue-on-error: true
+        run: node scripts/trends.js out
       - name: War of words (political exchanges by country)
         continue-on-error: true
         run: node scripts/politics.js out
