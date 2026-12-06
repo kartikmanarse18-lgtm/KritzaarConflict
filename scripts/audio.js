@@ -17,7 +17,7 @@ const SUMN = +process.env.KRITZAAR_SUMMARY_STORIES || 30;   // outlet summaries 
 const BUDGET_MS = (+process.env.KRITZAAR_AUDIO_MINUTES || 14) * 60000;
 const STUB = !!process.env.KRITZAAR_TTS_STUB;
 
-const { say, ownTag, introText, briefText, outletText, summaryText, flatOutlets } = require('./texts');
+const { say, ownTag, introText, briefText, warText, outletText, summaryText, flatOutlets } = require('./texts');
 const keyOf = text => crypto.createHash('sha1').update(VOICE + '|' + text).digest('hex').slice(0, 16);
 
 const errors = [];
@@ -43,6 +43,11 @@ async function main() {
       const y = si < SUMN ? summaryText(o) : ''; if (y && y.length > 70) later2.push({ sid: s.id, oid: o.id, kind: 's', text: y, file: keyOf(y) + '.mp3' });
     }
   }
+  // War of words: the newest attributed news items, spoken as short headlines (English)
+  try {
+    const pol = JSON.parse(fs.readFileSync(path.join(OUT, 'politics.json'), 'utf8')).items || [];
+    for (const it of pol.filter(x => x.kind === 'news').slice(0, 12)) { const t = warText(it); plan.push({ sid: 'war' + it.id, oid: null, text: t, file: keyOf(t) + '.mp3' }); }
+  } catch {}
   plan.push(...later, ...later2); // every story gets its headline and briefing first, outlet lines after
 
   // 2. make what is missing (the same sentence is only ever spoken once)

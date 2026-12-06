@@ -262,7 +262,7 @@ body.pon .footer{padding-bottom:120px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50}
 #toast button{box-shadow:0 10px 30px #000a}
 @media(max-width:1100px){.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3 .pv:nth-child(3){display:none}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.carousel{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.nav a:nth-child(n+2):not(.on){display:none}.layout,.how{grid-template-columns:1fr}.ahead{grid-template-columns:170px minmax(0,1fr)}.status{grid-column:1/-1}.cover{height:130px}.rightcol{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.nav a:nth-child(n+2):not(.on):not(#nWar){display:none}.layout,.how{grid-template-columns:1fr}.ahead{grid-template-columns:170px minmax(0,1fr)}.status{grid-column:1/-1}.cover{height:130px}.rightcol{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:759px){
   .pillrow{display:flex}
   .carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}
@@ -273,7 +273,7 @@ body.pon .footer{padding-bottom:120px}
 @media(max-width:600px){
   .pin{gap:8px;justify-content:space-between}.pnow{flex:1 1 100%}.pbtn{width:36px;height:36px}.psel{max-width:92px;padding:6px 8px}#pRate{max-width:66px}#player{padding-top:8px}#aprep{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}body.pon #aprep{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   :root{--hh:64px}
-  .nav{display:none}.search{width:140px}.brand{font-size:19px}
+  .nav a:not(#nWar){display:none}.nav a#nWar{display:inline-flex;gap:5px;align-items:center;padding:6px 10px;border:1px solid var(--edge2);border-radius:18px;font-size:13px;white-space:nowrap}.search{width:120px}.brand{font-size:19px}
   .hero{padding-top:1.1rem;padding-bottom:.9rem}.hero p{font-size:14px;margin-bottom:10px}
   .feat .in{padding:16px}.ahead{grid-template-columns:1fr}.cover{height:140px}.fcov{height:150px}.rightcol,.tiles{grid-template-columns:1fr}
   .srcgroup{grid-template-columns:1fr}
@@ -317,7 +317,7 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
 
 <header class="top gut"><div class="wrap">
   <button class="brand" type="button" id="brandHome" aria-label="Kritzaar home"><span class="mark"><i class="ic" data-i="scale"></i></span> Kritzaar</button>
-  <nav class="nav" aria-label="Kritzaar sections"><a href="#" id="nHome"><i class="ic" data-i="home"></i> Home</a><a href="#" id="nDisc" class="soon">Discover</a><a href="#" id="nGames" class="soon">Games</a><a href="#" id="nArena" class="soon">AI Arena</a><a class="on" href="#" id="nConf"><i class="ic" data-i="scale"></i> Conflict</a></nav>
+  <nav class="nav" aria-label="Kritzaar sections"><a href="#" id="nHome"><i class="ic" data-i="home"></i> Home</a><a href="#" id="nDisc" class="soon">Discover</a><a href="#" id="nGames" class="soon">Games</a><a href="#" id="nArena" class="soon">AI Arena</a><a class="on" href="#" id="nConf"><i class="ic" data-i="scale"></i> Conflict</a><a href="#tool-war" id="nWar"><i class="ic" data-i="flag"></i> War of words</a></nav>
   <input class="search" id="q" type="search" placeholder="Search topics..." aria-label="Search stories">
 </div></header>
 
@@ -336,10 +336,10 @@ body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{wi
     <section class="sec" id="glance"><div id="glanceBox"></div></section>
     <section class="sec" id="featured"><div id="featureBox"><div class="skel" style="height:320px"></div><div class="skel" style="height:18px;width:60%;margin-top:14px"></div></div></section>
     <section class="sec" id="latest"><div class="sechead"><h2>Latest conflicts</h2><span class="sub">Swipe sideways or use the arrows</span><span class="rnav" id="latestNav"></span></div><div id="latestList"></div></section>
+    <section class="sec" id="warSec" style="display:none"><div class="sechead"><h2>War of words</h2><span class="sub">Leaders and parties trading jabs, as published</span></div><div id="warBox"></div></section>
     <section class="sec" id="differs"><div class="sechead"><h2>Where coverage differs</h2><span class="sub">Same event, different wording</span></div><div class="dgrid" id="differsList"></div></section>
     <section class="sec" id="moreSec"><div class="sechead"><h2>More stories</h2><span class="sub">Each card previews two outlets</span><span class="rnav" id="moreNav"></span></div><div id="moreList"></div></section>
     <section class="sec" id="regions"><div class="sechead"><h2>Explore by region</h2><span class="sub">Counts update with your filters</span></div><div class="tiles" id="regionTiles"></div><div class="followrow" id="follow"></div></section>
-    <section class="sec" id="warSec" style="display:none"><div class="sechead"><h2>War of words</h2><span class="sub">Leaders and parties trading jabs, as published</span></div><div id="warBox"></div></section>
     <section class="sec" id="toolsSec"><div class="sechead"><h2>Tools</h2><span class="sub">Compare outlets, maps, history and more</span></div><div class="tiles ttiles" id="toolTiles"></div></section>
     <section class="sec" id="sourcing"><div class="how">
       <div class="glass"><h3>How to read each story</h3><ol>
@@ -451,7 +451,7 @@ function ago(t){var m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)retur
 function clock(t){try{return new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function gap(ms){var m=Math.round(ms/60000);if(m<1)return 'under 1 min';if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
 function sid(s){return String(s.id).replace(/[^a-zA-Z0-9]/g,'x')}
-var ICONS={flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+var ICONS={flag:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
 speaker:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
 globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
 scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>',
@@ -970,7 +970,7 @@ function homeQueue(withBrief){
     out.push({sid:s.id,kind:'i',sel:'[data-sid="'+sid(s)+'"]',label:s.headline,text:say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))});
     if(withBrief&&s.brief)out.push({sid:s.id,kind:'b',sel:'[data-sid="'+sid(s)+'"]',label:'Briefing: '+s.brief,text:briefText(s)});
   });
-  return out;
+  return out.concat(warQueue(5));
 }
 function articleQueue(s,all,t0){
   var q=[{sid:s.id,kind:'i',sel:'.headline',label:s.headline,text:say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))}];
@@ -1781,6 +1781,11 @@ function glossPanel(s){
 
 /* ===== War of words ===== */
 var POL=null,POLC='All';
+function warText(it){return say('War of words, '+it.country+'. '+it.title+'. From '+String(it.outlet||'').replace(' (community post, unverified)','')+'.')}
+function warQueue(n){
+  if(!POL)return [];
+  return POL.items.filter(function(x){return x.kind==='news'}).slice(0,n||12).map(function(it){return {sid:'war'+it.id,kind:'i',sel:'#warBox',label:'War of words: '+it.title,text:warText(it)}});
+}
 function loadPol(){
   if(!AUDIO_BASE)return;
   getJSON(AUDIO_BASE+'politics.json?t='+Math.floor(Date.now()/300000)).then(function(m){if(m&&m.items){POL=m;warHome()}}).catch(function(){});
@@ -1808,12 +1813,14 @@ function warHome(){
   $('warSec').style.display='';
   var list=POL.items.filter(function(x){return x.kind==='news'}).slice(0,4).concat(POL.items.filter(function(x){return x.kind==='meme'}).slice(0,2));
   var g=el('div',{cls:'dgrid'});list.forEach(function(it){g.appendChild(polCard(it))});b.appendChild(g);
+  var lw=el('button',{type:'button',cls:'btn ghost',style:'margin:12px 8px 0 0'},[ic('speaker'),document.createTextNode(' Listen to War of words')]);lw.addEventListener('click',function(){startReader(warQueue(12))});b.appendChild(lw);
   var all=el('button',{type:'button',cls:'btn ghost',style:'margin-top:12px',text:'See all by country'});all.addEventListener('click',function(){location.hash='tool-war'});b.appendChild(all);
   hydrate(b);translateDom();
 }
 TOOLFN.war=function(b){
   toolHead('War of words','Real exchanges between political leaders and parties, plus community posts, by country. Every item is as published and links to its source. Nothing here is written by Kritzaar.');
   if(!POL||!POL.items.length){b.appendChild(el('p',{cls:'empty',text:'No items yet. This section fills after the next data update.'}));return}
+  var lw2=el('button',{type:'button',cls:'btn',style:'margin-bottom:12px'},[ic('speaker'),document.createTextNode(' Listen to War of words')]);lw2.addEventListener('click',function(){startReader(warQueue(12))});b.appendChild(lw2);
   var cs=['All'].concat(uniq(POL.items.map(function(x){return x.country})));
   var bar=el('div',{cls:'chips',style:'margin-bottom:12px'});
   cs.forEach(function(c){var on=c===POLC,k=el('button',{type:'button',cls:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',text:c});k.addEventListener('click',function(){POLC=c;var x=$('toolBody');x.textContent='';TOOLFN.war(x);hydrate($('tools'))});bar.appendChild(k)});
@@ -1893,6 +1900,7 @@ function check(first){
 /* wiring */
 function homeNav(e){e.preventDefault();location.hash=''}
 $('brandHome').addEventListener('click',function(){location.hash=''});
+$('nWar').addEventListener('click',function(e){e.preventDefault();location.hash='tool-war'});
 $('nHome').addEventListener('click',homeNav);$('nConf').addEventListener('click',homeNav);
 [['nDisc','discover'],['nGames','games'],['nArena','arena']].forEach(function(p){
   var a=$(p[0]);

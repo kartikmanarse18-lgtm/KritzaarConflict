@@ -18,5 +18,6 @@ const outletText = o => say(o.name + ', ' + ownTag(o.ownership) + ', reports: ' 
 const summaryText = o => (o.summary && o.summary !== o.headline) ? say(o.name + ' summary: ' + capS(sentences(o.summary, 3), 320)) : '';
 // short stable key used by the page to look up a translation of exactly this text
 function tkey(t) { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36) + '.' + t.length; }
+const warText = it => say('War of words, ' + it.country + '. ' + it.title + '. From ' + String(it.outlet || '').replace(/ \(community post, unverified\)/, '') + '.');
 const flatOutlets = s => { const a = []; for (const g of s.perspectives) for (const o of g.outlets) a.push(o); return a; };
-module.exports = { say, ownTag, sentences, introText, briefText, outletText, summaryText, capS, tkey, flatOutlets };
+module.exports = { say, ownTag, sentences, introText, briefText, outletText, summaryText, capS, tkey, flatOutlets, warText };

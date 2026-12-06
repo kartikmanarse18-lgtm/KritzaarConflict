@@ -176,3 +176,7 @@ Home page, "Tools": compare two outlets, outlet profiles (tap any outlet name), 
 ## War of words
 
 `scripts/politics.js` (a non-blocking workflow step) pulls real, attributed political exchanges per country (Google News search for phrases like "slams", "hits out", "mocks" about opposition parties, 12 countries) and the top daily posts of two meme subreddits, into `politics.json` on the `data` branch. The page shows the latest on the home page and all by country at `#tool-war`. Reddit posts can be shown in place with Reddit's own embed; videos play in embedded players. Kritzaar writes none of the text and ranks only by time. Edit the `COUNTRIES` and `MEMES` lists at the top of the script to change coverage. These feeds could not be tested from the build sandbox, so check the Actions log line starting "politics:" after the first run.
+
+## Automatic runs
+
+The workflow now runs by itself in three cases: every 2 hours (when GitHub's scheduler is on time), whenever you commit a change to `src/`, `scripts/`, `core.js`, `sources.json`, `site/` or this workflow file on `main`, and when you press "Run workflow". Uploading several files one after another starts at most one queued run after the current one. It never loops, because the workflow only writes to the `data` branch, not to `main`. If GitHub's 2-hourly schedule is late, the backup trigger section above still applies.

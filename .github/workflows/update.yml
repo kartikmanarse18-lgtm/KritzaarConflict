@@ -6,6 +6,17 @@ on:
     # Every 2 hours, at minute 17 (GitHub drops the busy top-of-the-hour slots more often).
     - cron: '17 */2 * * *'
   workflow_dispatch: {}
+  # Runs by itself whenever you upload or change the site, scripts or feeds on main (no manual run needed).
+  # Several uploads in a row collapse into one run because of the concurrency rule below.
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'core.js'
+      - 'sources.json'
+      - 'site/**'
+      - '.github/workflows/update.yml'
 permissions:
   contents: write
 concurrency:
@@ -25,6 +36,9 @@ jobs:
           path: out
       - run: mkdir -p out
       - run: node scripts/build.js
+      - name: War of words (political exchanges by country)
+        continue-on-error: true
+        run: node scripts/politics.js out
       - run: rm -rf out/.git
       - uses: actions/upload-artifact@v4
         with:
@@ -115,9 +129,6 @@ jobs:
         with: { name: lang, path: /tmp/lang }
       - name: Combine audio from both jobs
         run: node scripts/merge.js out /tmp/en /tmp/lang
-      - name: War of words (political exchanges by country)
-        continue-on-error: true
-        run: node scripts/politics.js out
       - name: Morning digest (RSS plus optional Telegram)
         continue-on-error: true
         env:
