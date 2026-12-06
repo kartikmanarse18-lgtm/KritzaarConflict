@@ -284,4 +284,4 @@ function toFeed(state, now = Date.now()) {
   });
 }
 
-module.exports = { toFeed, SOURCES, parseFeed, buildStories, pollAll, mergeStore, enrichStore };
+module.exports = { toFeed, SOURCES, parseFeed, buildStories, pollAll, mergeStore, enrichStore, enrichItem };

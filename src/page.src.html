@@ -313,6 +313,12 @@ a.oname{color:inherit;text-decoration:none}a.oname:hover{text-decoration:underli
 @media(max-width:900px){.ttiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ttiles{grid-template-columns:1fr}}
 body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{width:84px;height:84px}body.drive #pnow{font-size:20px;line-height:1.3}body.drive #pSel,body.drive #pAI,body.drive #pRate{display:none}
 .wcard .quote{font-size:16px}.wembed{margin-top:8px;min-height:0}.wembed iframe{max-width:100%}
+.jab{background:linear-gradient(transparent 55%,rgba(245,158,11,.45) 55%);color:inherit;font-weight:800;padding:0 2px;border-radius:2px}
+.wday{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.wcard{margin-bottom:10px}.whero{border-color:var(--amber)}.whero .quote{font-size:22px;line-height:1.3}
+.wbar{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;align-items:center;gap:10px;margin:6px 0;font-size:13px}.wbar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--amber))}.wbar b{text-align:right}
+.jabchip.on{border-color:var(--amber)}
+.jabart{border-radius:12px;overflow:hidden;margin:4px 0 10px;border:1px solid var(--edge)}.jabart svg{display:block;width:100%;height:auto;max-height:170px}
 </style>
 
 <header class="top gut"><div class="wrap">
@@ -1780,7 +1786,7 @@ function glossPanel(s){
 }
 
 /* ===== War of words ===== */
-var POL=null,POLC='All';
+var POL=null,POLC='All',POLJ='All';
 function warText(it){return say('War of words, '+it.country+'. '+it.title+'. From '+String(it.outlet||'').replace(' (community post, unverified)','')+'.')}
 function warQueue(n){
   if(!POL)return [];
@@ -1795,14 +1801,41 @@ function embedPost(url,box,btn){
   var q=el('blockquote',{cls:'reddit-embed-bq','data-embed-height':'420'},[el('a',{href:url.split('?')[0],text:'View this post on Reddit'})]);box.appendChild(q);
   var sc=document.createElement('script');sc.async=true;sc.src='https://embed.reddit.com/widgets.js';box.appendChild(sc);
 }
+var JABS=['lashes out','hits back','hits out','takes a dig','slams','mocks','jibe','taunts','roasts','swipe','blasts'];
+function jabOf(t){var l=t.toLowerCase();for(var i=0;i<JABS.length;i++){var k=l.indexOf(JABS[i]);if(k>-1)return [k,JABS[i]]}return null}
+function jabTitle(t){
+  var j=jabOf(t);if(!j)return document.createTextNode(t);
+  var f=document.createDocumentFragment();f.appendChild(document.createTextNode(t.slice(0,j[0])));f.appendChild(el('mark',{cls:'jab',text:t.slice(j[0],j[0]+j[1].length)}));f.appendChild(document.createTextNode(t.slice(j[0]+j[1].length)));return f;
+}
+function shareItem(it){
+  var b=el('button',{type:'button',cls:'btn ghost sm'},[ic('share'),document.createTextNode(' Share')]);
+  b.addEventListener('click',function(){var d={title:it.title,text:it.title+' ('+it.outlet.replace(' (community post, unverified)','')+')',url:it.url};
+    if(navigator.share)navigator.share(d).catch(function(){});else try{navigator.clipboard.writeText(d.text+' '+d.url).then(function(){b.textContent='Link copied'})}catch(e){}});
+  return b;
+}
+function jabArt(it){
+  var h=Math.abs(hash32(it.country||'x'))%360,j=jabOf(it.title),word=(j?j[1]:(it.kind==='meme'?'meme':'talk')).toUpperCase()+(j||it.kind!=='meme'?'!':'!?');
+  var pts=[],n=14,cx=200,cy=70;for(var i=0;i<n*2;i++){var a=Math.PI*i/n,r=i%2?44:64;pts.push((cx+Math.cos(a)*r*1.9).toFixed(1)+','+(cy+Math.sin(a)*r).toFixed(1))}
+  var sz=word.length>7?24:word.length>5?30:36;
+  var svg='<svg viewBox="0 0 400 140" role="img" aria-label="Comic style illustration: '+word+'" preserveAspectRatio="xMidYMid slice">'
+   +'<defs><pattern id="dt'+h+'" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="rgba(255,255,255,.16)"/></pattern></defs>'
+   +'<rect width="400" height="140" fill="hsl('+h+',55%,26%)"/><rect width="400" height="140" fill="url(#dt'+h+')"/>'
+   +'<g transform="translate(18,34)"><path d="M0 0h86a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H34l-16 14v-14H0z" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="26" cy="27" r="4" fill="#111"/><circle cx="48" cy="27" r="4" fill="#111"/><circle cx="70" cy="27" r="4" fill="#111"/></g>'
+   +'<g transform="translate(386,34) scale(-1,1)"><path d="M0 0h86a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H34l-16 14v-14H0z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M22 20h52M22 32h40" stroke="#111" stroke-width="5" stroke-linecap="round"/></g>'
+   +'<polygon points="'+pts.join(' ')+'" fill="#fbbf24" stroke="#111" stroke-width="4" stroke-linejoin="round"/>'
+   +'<text x="200" y="'+(cy+sz*0.34)+'" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-style="italic" font-weight="900" font-size="'+sz+'" fill="#111" transform="rotate(-6 200 70)">'+word+'</text></svg>';
+  var d=el('div',{cls:'jabart'});d.innerHTML=svg;return d;
+}
 function polCard(it){
   var kids=[el('div',{cls:'meta'},[el('span',{cls:'pillr',text:it.country}),el('span',{text:it.kind==='meme'?'Community post':'News'}),el('span',{text:ago(it.time)})])];
-  if(it.video)kids.push(player(it.video));else if(it.image)kids.push(img(it.image,''));
-  kids.push(el('p',{cls:'quote',text:it.title}));
+  if(it.video)kids.push(player(it.video));
+  else if(it.image){var im=img(it.image,'Image from '+it.outlet);var cap=el('div',{cls:'sub',style:'margin-top:-4px',text:'Image from '+it.outlet.replace(' (community post, unverified)','')});im.addEventListener('error',function(){if(im.parentNode){im.parentNode.replaceChild(jabArt(it),im);if(cap.parentNode)cap.parentNode.removeChild(cap)}});kids.push(im);kids.push(cap)}
+  else kids.push(jabArt(it));
+  kids.push(el('p',{cls:'quote'},[jabTitle(it.title)]));
   if(it.summary)kids.push(el('p',{cls:'osum cl4',text:it.summary}));
   kids.push(el('div',{cls:'sub',text:it.outlet}));
   var act=el('div',{cls:'row2',style:'margin-top:8px;gap:8px;display:flex;flex-wrap:wrap'});
-  act.appendChild(el('a',{cls:'verify',href:safe(it.url),target:'_blank',rel:'noopener noreferrer',text:'Read the original ↗'+(host(it.url)?' · '+host(it.url):'')}));
+  act.appendChild(el('a',{cls:'verify',href:safe(it.url),target:'_blank',rel:'noopener noreferrer',text:'Read the original ↗'+(host(it.url)?' · '+host(it.url):'')}));act.appendChild(shareItem(it));
   if(it.kind==='meme'&&/reddit\.com\/r\//.test(it.url)){var box=el('div',{cls:'wembed'}),eb=el('button',{type:'button',cls:'btn ghost sm',text:'Show post here'});eb.addEventListener('click',function(){embedPost(it.url,box,eb)});act.appendChild(eb);kids.push(act);kids.push(box)}
   else kids.push(act);
   return el('article',{cls:'ocard wcard'},kids);
@@ -1821,13 +1854,34 @@ TOOLFN.war=function(b){
   toolHead('War of words','Real exchanges between political leaders and parties, plus community posts, by country. Every item is as published and links to its source. Nothing here is written by Kritzaar.');
   if(!POL||!POL.items.length){b.appendChild(el('p',{cls:'empty',text:'No items yet. This section fills after the next data update.'}));return}
   var lw2=el('button',{type:'button',cls:'btn',style:'margin-bottom:12px'},[ic('speaker'),document.createTextNode(' Listen to War of words')]);lw2.addEventListener('click',function(){startReader(warQueue(12))});b.appendChild(lw2);
+  var rel=function(){return POL.items.filter(function(i){return POLJ==='All'||(jabOf(i.title)&&jabOf(i.title)[1]===POLJ)})};
   var cs=['All'].concat(uniq(POL.items.map(function(x){return x.country})));
-  var bar=el('div',{cls:'chips',style:'margin-bottom:12px'});
-  cs.forEach(function(c){var on=c===POLC,k=el('button',{type:'button',cls:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',text:c});k.addEventListener('click',function(){POLC=c;var x=$('toolBody');x.textContent='';TOOLFN.war(x);hydrate($('tools'))});bar.appendChild(k)});
+  var day=864e5,t24=POL.items.filter(function(i){return Date.now()-i.time<day});
+  var meter=el('div',{cls:'panel wmeter'},[el('h3',{text:'Heat check, last 24 hours'})]);
+  var cnt={};t24.forEach(function(i){cnt[i.country]=(cnt[i.country]||0)+1});
+  var mx=Math.max.apply(null,[1].concat(Object.keys(cnt).map(function(k){return cnt[k]})));
+  if(!t24.length)meter.appendChild(el('p',{cls:'sub',text:'Quiet day so far.'}));
+  Object.keys(cnt).sort(function(a,c){return cnt[c]-cnt[a]}).forEach(function(c){
+    meter.appendChild(el('div',{cls:'wbar'},[el('span',{text:c}),el('i',{style:'width:'+Math.round(cnt[c]/mx*100)+'%'}),el('b',{text:String(cnt[c])})]))});
+  meter.appendChild(el('div',{cls:'sub',text:'Counts how many jabs were reported, not who is right.'}));
+  b.appendChild(meter);
+  function rer(){var x=$('toolBody');x.textContent='';TOOLFN.war(x);hydrate($('tools'))}
+  var bar=el('div',{cls:'chips',style:'margin:12px 0 6px'});
+  cs.forEach(function(c){var on=c===POLC,k=el('button',{type:'button',cls:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',text:c});k.addEventListener('click',function(){POLC=c;rer()});bar.appendChild(k)});
   b.appendChild(bar);
-  b.appendChild(el('div',{cls:'note',text:'Every country is treated the same way: newest first, no ranking by how angry it sounds. Community posts are unverified and may be edited or satirical. Updated '+ago(POL.updated)+'.'}));
-  var g=el('div',{cls:'dgrid',style:'margin-top:12px'});
-  POL.items.filter(function(x){return POLC==='All'||x.country===POLC}).forEach(function(it){g.appendChild(polCard(it))});b.appendChild(g);
+  var jb=el('div',{cls:'chips',style:'margin-bottom:12px'});
+  var jc={};POL.items.forEach(function(i){var j=jabOf(i.title);if(j)jc[j[1]]=(jc[j[1]]||0)+1});
+  ['All'].concat(Object.keys(jc).sort(function(a,c){return jc[c]-jc[a]})).forEach(function(w){var on=w===POLJ,k=el('button',{type:'button',cls:'chip jabchip'+(on?' on':''),'aria-pressed':on?'true':'false',text:w==='All'?'Every kind of jab':w+' ('+jc[w]+')'});k.addEventListener('click',function(){POLJ=w;rer()});jb.appendChild(k)});
+  b.appendChild(jb);
+  b.appendChild(el('div',{cls:'note',text:'Every country is treated the same way: newest first, no ranking by how angry it sounds. The highlighted word is the one the outlet used. Community posts are unverified and may be edited or satirical. Updated '+ago(POL.updated)+'.'}));
+  var list=rel().filter(function(x){return POLC==='All'||x.country===POLC});
+  if(!list.length)b.appendChild(el('p',{cls:'empty',text:'Nothing matches these filters.'}));
+  var last='';
+  list.forEach(function(it,i){
+    var d=new Date(it.time),k=d.toDateString(),lab=new Date().toDateString()===k?'Today':(new Date(Date.now()-day).toDateString()===k?'Yesterday':d.toLocaleDateString([],{day:'numeric',month:'short'}));
+    if(k!==last){last=k;b.appendChild(el('h3',{cls:'wday',text:lab}))}
+    var c=polCard(it);if(i===0&&POLC==='All'&&POLJ==='All')c.classList.add('whero');b.appendChild(c);
+  });
 };
 var HSCROLL=0;
 function showHome(){ART=null;prepHide();$('tools').style.display='none';var was=$('article').style.display==='block';$('article').style.display='none';$('homePage').style.display='block';if(was)requestAnimationFrame(function(){window.scrollTo(0,HSCROLL)});else window.scrollTo(0,0)}
