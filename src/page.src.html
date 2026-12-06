@@ -90,7 +90,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cl2{-webkit-line-clamp:2}.cl3{-webkit-line-clamp:3}.cl4{-webkit-line-clamp:4}
 .feat{position:relative;overflow:hidden}
 .feat::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--amber),var(--cyan))}
-.feat>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.13;pointer-events:none}
+.fcov{position:relative;height:clamp(150px,26vw,260px);overflow:hidden}.fcov::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,transparent,var(--solid,#0b0d10));pointer-events:none}.fcov+.in{margin-top:-34px}
+.ocard>img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-top:8px}
+img{max-width:100%}
 .feat .in{position:relative;padding:22px}
 .feat h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin:10px 0 8px;letter-spacing:-.015em;text-wrap:balance}
 .ctx{color:var(--t2);max-width:68ch;margin:0 0 14px}
@@ -242,7 +244,7 @@ details.src summary{cursor:pointer;color:var(--cyan);font-size:13px;font-weight:
 #apHandle .grip{color:var(--t3,#8a94a0);letter-spacing:-2px}
 #apCount{color:var(--t2);font-variant-numeric:tabular-nums;font-size:.76rem}
 .apb{border:1px solid var(--edge2);background:transparent;color:var(--t1,inherit);border-radius:8px;width:28px;height:28px;font-size:.72rem;cursor:pointer;padding:0;display:inline-grid;place-items:center}
-#apPlay{display:none}#aprep.done #apPlay{display:inline-block;color:var(--cyan,#22d3ee)}
+#apPlay{display:none}#aprep.done:not(.nop) #apPlay{display:inline-grid;color:var(--cyan,#22d3ee)}
 .apt{height:4px;background:var(--edge);}.apt i{display:block;height:100%;width:0;background:var(--cyan,#22d3ee);transition:width .25s}
 #aprep.done .apt i{background:var(--green)}
 .pin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -273,7 +275,7 @@ body.pon .footer{padding-bottom:120px}
   :root{--hh:64px}
   .nav{display:none}.search{width:140px}.brand{font-size:19px}
   .hero{padding-top:1.1rem;padding-bottom:.9rem}.hero p{font-size:14px;margin-bottom:10px}
-  .feat .in{padding:16px}.ahead{grid-template-columns:1fr}.cover{height:140px}.rightcol,.tiles{grid-template-columns:1fr}
+  .feat .in{padding:16px}.ahead{grid-template-columns:1fr}.cover{height:140px}.fcov{height:150px}.rightcol,.tiles{grid-template-columns:1fr}
   .srcgroup{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -284,6 +286,33 @@ body.pon .footer{padding-bottom:120px}
 @media(max-width:700px){.fin{flex-wrap:wrap}.tools{width:100%;justify-content:space-between}.tools label{flex:1}.tools .psel{flex:1;min-width:0}}
 .sysrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--edge);font-size:14px}.sysrow:first-of-type{border-top:0}.sysrow span:last-child{color:var(--t2);text-align:right}
 .morecard{justify-content:center;align-items:center;text-align:center;min-height:160px;cursor:pointer}.snav{display:flex;gap:10px;justify-content:space-between;margin:22px 0 8px}.snav button{flex:1;min-width:0;text-align:left;padding:12px 14px;display:grid;gap:4px}.snav button:last-child{text-align:right}.snav .sub{font-size:12px}.snav b{font-size:14px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#toTop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge2);background:var(--solid);color:var(--t1,#fff);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#toTop.on{display:grid}body.pon #toTop{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.skel{border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 70%);background-size:300% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-300% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+
+.gl{padding:20px}.gl h2{margin:0 0 4px;font-size:22px}.gl .stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.gl .stat{padding:8px 12px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.03);min-width:92px}.gl .stat b{display:block;font-size:20px;color:var(--cyan)}.gl .stat span{font-size:12px;color:var(--t3)}
+.gl ol{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:2px}.gl li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;width:100%;padding:9px 6px;border-radius:10px;cursor:pointer}.gl li button:hover,.gl li button:focus-visible{background:rgba(255,255,255,.05)}.gl li .n{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}.gl li b{font-weight:600;line-height:1.3}.gl li .sub{display:block;font-size:12px;color:var(--t3);margin-top:2px}
+.gl .acts{display:flex;gap:10px;flex-wrap:wrap}
+.dcard{padding:16px;display:grid;gap:10px;align-content:start}.dcard h3{margin:0;font-size:16px;line-height:1.3}.dside{border-left:3px solid var(--edge2);padding-left:10px;font-size:14px}.dside.dstate{border-color:var(--amber)}.dside.dindep{border-color:var(--cyan)}.dside small{display:block;color:var(--t3);margin-bottom:2px}.dwords{display:flex;gap:6px;flex-wrap:wrap}.dwords span{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--edge2);color:var(--t2)}
+.spark{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:8px}.spark i{flex:1;min-height:2px;background:var(--cyan);opacity:.55;border-radius:2px}.spark i:last-child{opacity:1}
+.isread h2,.isread h3{opacity:.62}.isread h3::before,.isread h2::before{content:"\2713\00a0";color:var(--cyan)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.dcard{min-width:0}.dcard .dside span{overflow-wrap:anywhere}
+.tlbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:14px}
+.tl h3,.bs h3{margin:0 0 10px}.tltrack{position:relative;height:34px;margin:6px 7px 4px;border-bottom:2px solid var(--edge2)}.tltrack::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--edge)}
+.tldot{position:absolute;top:8px;width:14px;height:14px;border-radius:50%;border:2px solid var(--solid);background:var(--cyan);padding:0;cursor:pointer}.tldot.st{background:var(--amber)}.tldot:hover,.tldot:focus-visible{transform:scale(1.35);outline:none}
+.tlaxis{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--t3);margin-bottom:8px}.bs ul{margin:0 0 8px;padding-left:18px;display:grid;gap:6px}.bs li{font-size:14px;line-height:1.4}
+.ocard.flash{box-shadow:0 0 0 2px var(--cyan)}
+.ttiles{grid-template-columns:repeat(4,minmax(0,1fr))}.ttile b{display:flex;align-items:center;gap:6px}.ttile span{display:block;color:var(--t3);font-size:13px;margin-top:4px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.row2 select{width:100%;margin-top:4px}
+.btn.sm{padding:6px 12px;font-size:13px}.chk{display:flex;gap:8px;align-items:center}.sleeprow{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.rmap{width:100%;height:auto;display:block}.rmap .gl{stroke:var(--edge);stroke-width:1}.rmap .rb{cursor:pointer}.rmap .rb circle{fill:var(--cyan);fill-opacity:.35;stroke:var(--cyan);stroke-width:2}.rmap .rb text{fill:var(--t1);font-size:13px;font-weight:700}.rmap .rb .rl{font-size:11px;font-weight:600;fill:var(--t2)}.rmap .rb:hover circle,.rmap .rb:focus circle{fill-opacity:.6}
+.heat summary,.panel>summary{cursor:pointer;font-weight:700}.hl{line-height:1.7}.hw.c{opacity:.5}.hw.u{border-radius:4px;padding:0 3px;font-weight:600}.hw.u.st{background:rgba(245,158,11,.3)}.hw.u.in{background:rgba(34,211,238,.28)}.hw.m{text-decoration:underline dotted}
+a.oname{color:inherit;text-decoration:none}a.oname:hover{text-decoration:underline}
+@media(max-width:900px){.ttiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ttiles{grid-template-columns:1fr}}
+body.drive #player .pbtn{width:64px;height:64px}body.drive #player .pbtn.main{width:84px;height:84px}body.drive #pnow{font-size:20px;line-height:1.3}body.drive #pSel,body.drive #pAI,body.drive #pRate{display:none}
+.wcard .quote{font-size:16px}.wembed{margin-top:8px;min-height:0}.wembed iframe{max-width:100%}
 </style>
 
 <header class="top gut"><div class="wrap">
@@ -304,10 +333,14 @@ body.pon .footer{padding-bottom:120px}
     <nav class="jump" aria-label="Jump to section"><button type="button" data-j="featured">Featured</button><button type="button" data-j="latest">Latest</button><button type="button" data-j="regions">By region</button><button type="button" data-j="sourcing">Sourcing</button></nav></div></div>
   <div class="gut"><div class="wrap">
     <div id="sampleNote"></div>
-    <section class="sec" id="featured"><div id="featureBox"></div></section>
+    <section class="sec" id="glance"><div id="glanceBox"></div></section>
+    <section class="sec" id="featured"><div id="featureBox"><div class="skel" style="height:320px"></div><div class="skel" style="height:18px;width:60%;margin-top:14px"></div></div></section>
     <section class="sec" id="latest"><div class="sechead"><h2>Latest conflicts</h2><span class="sub">Swipe sideways or use the arrows</span><span class="rnav" id="latestNav"></span></div><div id="latestList"></div></section>
+    <section class="sec" id="differs"><div class="sechead"><h2>Where coverage differs</h2><span class="sub">Same event, different wording</span></div><div class="dgrid" id="differsList"></div></section>
     <section class="sec" id="moreSec"><div class="sechead"><h2>More stories</h2><span class="sub">Each card previews two outlets</span><span class="rnav" id="moreNav"></span></div><div id="moreList"></div></section>
     <section class="sec" id="regions"><div class="sechead"><h2>Explore by region</h2><span class="sub">Counts update with your filters</span></div><div class="tiles" id="regionTiles"></div><div class="followrow" id="follow"></div></section>
+    <section class="sec" id="warSec" style="display:none"><div class="sechead"><h2>War of words</h2><span class="sub">Leaders and parties trading jabs, as published</span></div><div id="warBox"></div></section>
+    <section class="sec" id="toolsSec"><div class="sechead"><h2>Tools</h2><span class="sub">Compare outlets, maps, history and more</span></div><div class="tiles ttiles" id="toolTiles"></div></section>
     <section class="sec" id="sourcing"><div class="how">
       <div class="glass"><h3>How to read each story</h3><ol>
         <li><b>Compare verbatim headlines.</b> Read each outlet's exact words, with no editorial rewrites.</li>
@@ -322,6 +355,8 @@ body.pon .footer{padding-bottom:120px}
     </div></section>
   </div></div>
 </main>
+
+<main id="tools" class="gut" style="display:none"><div class="wrap"><div id="toolHead"></div><div id="toolBody"></div></div></main>
 
 <main id="article" class="gut"><div class="wrap">
   <div class="crumb" id="crumb"></div>
@@ -345,6 +380,7 @@ body.pon .footer{padding-bottom:120px}
     <button class="nat" type="button" id="pAI" aria-pressed="false">AI voice (summaries, English)</button>
   </div></div></div>
 <div id="aprep" role="status" aria-live="polite"><div id="apHandle" title="Drag to move"><i class="ic f" data-i="grip"></i><b id="apTitle">Preparing audio…</b><span id="apCount"></span><button type="button" id="apPlay" class="apb" aria-label="Play"><i class="ic f" data-i="play"></i></button><button type="button" id="apClose" class="apb" aria-label="Hide"><i class="ic" data-i="close"></i></button></div><div class="apt"><i id="apBar"></i></div></div>
+<button type="button" id="toTop" aria-label="Back to top"><i class="ic" data-i="up"></i></button>
 <div id="toast"></div>
 
 <script type="text/plain" id="wsrc">
@@ -415,7 +451,7 @@ function ago(t){var m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)retur
 function clock(t){try{return new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function gap(ms){var m=Math.round(ms/60000);if(m<1)return 'under 1 min';if(m<60)return m+' min';var h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
 function sid(s){return String(s.id).replace(/[^a-zA-Z0-9]/g,'x')}
-var ICONS={
+var ICONS={flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
 speaker:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
 globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
 scale:'<svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>',
@@ -427,6 +463,8 @@ pause:'<svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg
 close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 grip:'<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="7" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="17" r="1.6"/><circle cx="15" cy="17" r="1.6"/></svg>',
 star:'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg>',
+share:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 10.9l6.6-3.6M8.2 13.1l6.6 3.6"/></svg>',
+up:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
 save:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>',
 check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
 clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
@@ -539,7 +577,8 @@ function newTag(s){
 }
 function stEl(s){var st=statusOf(s);return el('span',{cls:'st '+st},[el('i'),st])}
 function countBadge(s){return el('span',{cls:'badge',text:s.outletCount+' outlet'+(s.outletCount>1?'s':'')+' · '+s.groupCount+' perspective'+(s.groupCount>1?'s':'')})}
-function ltd(s){return s.groupCount<3?el('span',{cls:'ltd',title:'Fewer than three viewpoint groups have reported this so far',text:'Limited viewpoints'}):null}
+function oneSided(s){var f=flat(s);return f.length>1&&f.every(function(x){return isState(x.o.ownership)})}
+function ltd(s){if(s.groupCount>=3&&oneSided(s))return el('span',{cls:'ltd',title:'Only government-funded or aligned outlets have reported this so far',text:'State outlets only'});return s.groupCount<3?el('span',{cls:'ltd',title:'Fewer than three viewpoint groups have reported this so far',text:'Limited viewpoints'}):null}
 function ctxLine(s){
   var txt=sentences(s.brief||'',2);
   return el('p',{cls:'ctx'},[s.briefFrom?el('b',{text:'Summary from '+s.briefFrom+': '}):null,txt||s.headline]);
@@ -551,7 +590,7 @@ function featured(f){
   var cols=el('div',{cls:'cols3'});
   picks.forEach(function(p){cols.appendChild(el('div',{cls:'pv'},[el('div',{cls:'who'},[el('b',{text:p.o.name}),ownEl(p.o.ownership)]),el('p',{cls:'quote cl3',text:p.o.headline}),el('div',{cls:'t',text:p.group+' · '+clock(p.o.time)})]))});
   var btn=el('button',{type:'button',cls:'btn',text:'Compare all '+f.outletCount+' sources →'});btn.addEventListener('click',function(){open(f)});
-  return el('article',{cls:'glass feat','data-sid':sid(f)},[f.media&&f.media.image?img(f.media.image.url):null,el('div',{cls:'in'},[
+  return el('article',{cls:'glass feat','data-sid':sid(f)},[el('div',{cls:'fcov'},[cover(f,f.media&&f.media.image?'Image from '+f.media.image.from:'')]),el('div',{cls:'in'},[
     el('div',{cls:'meta'},[el('span',{cls:'pillr',text:f.region}),stEl(f),ltd(f),newTag(f),el('span',{text:'Updated '+ago(f.lastUpdate||f.time)})]),
     el('h2',{text:f.headline}),ctxLine(f),cols,el('div',{cls:'meta',style:'margin-bottom:12px'},[countBadge(f)]),btn])]);
 }
@@ -890,6 +929,8 @@ function buildTray(){
     if(on)b.appendChild(ic('check'));b.appendChild(document.createTextNode((on?' ':'')+KLAB[k]));
     b.addEventListener('click',function(){toggleRead(k)});box.appendChild(b);
   });
+  if(!$('pSleepRow')){var sr=el('div',{id:'pSleepRow',cls:'sleeprow'},[el('label',null,['Sleep ',el('select',{cls:'psel',id:'pSleepSel'})]),el('label',{cls:'chk'},[el('input',{type:'checkbox',id:'pDrive'}),document.createTextNode(' Drive mode')])]);[[0,'Off'],[15,'15 min'],[30,'30 min'],[60,'60 min']].forEach(function(o){sr.querySelector('select').appendChild(el('option',{value:String(o[0]),text:o[1]}))});sr.querySelector('select').addEventListener('change',function(){setSleep(+this.value)});sr.querySelector('#pDrive').addEventListener('change',function(){setDrive(this.checked)});$('pTray').appendChild(sr)}
+  var pd=$('pDrive');if(pd)pd.checked=document.body.classList.contains('drive');
   syncJump();
 }
 function toggleRead(k){
@@ -970,6 +1011,12 @@ function removeStory(st){
   var keep={};Object.keys(SAVED).forEach(function(k){(SAVED[k].urls||[]).forEach(function(u){keep[u]=1})});
   caches.open('kritzaar-audio').then(function(ch){(v.urls||[]).forEach(function(u){if(!keep[u])ch.delete(u)})}).catch(function(){});
 }
+function shareBtn(st){
+  if(!navigator.share)return null;
+  var b=el('button',{type:'button',cls:'btn ghost small'},[ic('share'),document.createTextNode(' Share')]);
+  b.addEventListener('click',function(){try{navigator.share({title:st.headline,text:st.headline+' - compared across '+st.outletCount+' outlets',url:location.href.split('#')[0]+'#story-'+sid(st)}).catch(function(){})}catch(e){}});
+  return b;
+}
 function saveBtn(st){
   var b=el('button',{type:'button',cls:'btn ghost small'});
   function draw(t){b.textContent='';var on=!!SAVED[sid(st)];b.appendChild(ic(on?'check':'save'));b.appendChild(document.createTextNode(' '+(t||(on?'Saved offline · Remove':'Save for offline'))));b.setAttribute('aria-pressed',on?'true':'false')}
@@ -1029,7 +1076,7 @@ function prepStart(s,all,t0){
     function fin(){
       if(tok!==PTOK)return;
       b.classList.add('done');
-      $('apTitle').textContent=anyClip(q)?'Natural voice ready':'Natural voice is being made for this story';
+      $('apTitle').textContent=anyClip(q)?'Natural voice ready':'Natural voice is being made for this story';b.classList.toggle('nop',!anyClip(q));clearTimeout(b.__h);b.__h=setTimeout(function(){if(tok===PTOK&&!RON)b.classList.remove('on')},anyClip(q)?9000:6000);
       $('apBar').style.width='100%';$('apCount').textContent='';
     }
     if(!total){fin();return}
@@ -1065,6 +1112,69 @@ function freshBar(){
   f.appendChild(el('i',{cls:'dot live'}));
   f.appendChild(document.createTextNode('Feed synced: '+clock(DATA.updated)+' · '+ok+' of '+DATA.status.length+' sources reachable'));
 }
+function readSet(){try{return JSON.parse(localStorage.getItem('kritzaar-readstories')||'[]')}catch(e){return []}}
+function markRead(st){histAdd(st);var r=readSet(),k=sid(st);if(r.indexOf(k)<0){r.push(k);if(r.length>300)r=r.slice(-300);try{localStorage.setItem('kritzaar-readstories',JSON.stringify(r))}catch(e){}}}
+function paintRead(){var r=readSet();if(!r.length)return;Array.prototype.forEach.call(document.querySelectorAll('#homePage [data-sid]'),function(e){if(r.indexOf(e.getAttribute('data-sid'))>=0)e.classList.add('isread')})}
+function glance(){
+  var sec=$('glance'),box=$('glanceBox');box.textContent='';
+  if(!DATA||!DATA.stories.length||filtered()||DATA.offline){sec.classList.add('hide');return}
+  sec.classList.remove('hide');
+  var now=Date.now(),day=DATA.stories.filter(function(x){return now-x.time<864e5}),base=day.length>=3?day:DATA.stories,top=base.slice(0,5);
+  var ids={},regs={};base.forEach(function(x){regs[x.region]=1;flat(x).forEach(function(y){ids[y.o.id]=1})});
+  var nn=SEEN?DATA.stories.filter(fresh).length:0;
+  var card=el('div',{cls:'glass gl'});
+  card.appendChild(el('h2',{text:'Today at a glance'}));
+  card.appendChild(el('div',{cls:'sub',text:'The five biggest stories right now, in under a minute.'}));
+  var st=el('div',{cls:'stats'});
+  function stat(n,l){st.appendChild(el('div',{cls:'stat'},[el('b',{text:String(n)}),el('span',{text:l})]))}
+  stat(base.length,'stories');stat(Object.keys(ids).length,'outlets');stat(Object.keys(regs).length,'regions');if(nn)stat(nn,'new for you');
+  card.appendChild(st);
+  var ol=el('ol');
+  top.forEach(function(x,n){
+    var b=el('button',{type:'button','data-sid':sid(x)},[el('span',{cls:'n',text:String(n+1)}),el('span',null,[el('b',{text:x.headline}),el('span',{cls:'sub',text:x.region+' \u00B7 '+x.outletCount+' outlets \u00B7 '+ago(x.lastUpdate||x.time)})])]);
+    b.addEventListener('click',function(){open(x)});ol.appendChild(el('li',null,[b]));
+  });
+  card.appendChild(ol);
+  var acts=el('div',{cls:'acts'});
+  var pb=el('button',{type:'button',cls:'btn'},[ic('speaker'),document.createTextNode(' Play the 60-second briefing')]);
+  pb.addEventListener('click',function(){
+    var q=[];top.forEach(function(x){q.push({sid:x.id,kind:'i',sel:'#glance [data-sid="'+sid(x)+'"]',label:x.headline,text:say(x.region+'. '+x.headline+'. Reported by '+x.outletCount+(x.outletCount>1?' outlets':' outlet')+' across '+x.groupCount+(x.groupCount>1?' viewpoint groups.':' viewpoint group.'))});if(x.brief)q.push({sid:x.id,kind:'b',sel:'#glance [data-sid="'+sid(x)+'"]',label:'Briefing: '+x.brief,text:briefText(x)})});
+    startReader(q,0);
+  });
+  if(TTS)acts.appendChild(pb);
+  var all=el('button',{type:'button',cls:'btn ghost'},[document.createTextNode('See all stories \u2193')]);all.addEventListener('click',function(){jump('latest')});acts.appendChild(all);
+  card.appendChild(acts);box.appendChild(card);
+}
+function differs(){
+  var host=$('differsList'),sec=$('differs');host.textContent='';
+  if(!DATA||DATA.offline){sec.classList.add('hide');return}
+  var cands=[];
+  visible().forEach(function(x){
+    var f=flat(x),stt=f.filter(function(y){return isState(y.o.ownership)}),ind=f.filter(function(y){return !isState(y.o.ownership)});
+    if(!stt.length||!ind.length)return;
+    var d=distinct(x),words=[];d.forEach(function(z){if(z.x===stt[0]||z.x===ind[0])z.words.forEach(function(w){if(words.indexOf(w)<0)words.push(w)})});
+    cands.push({s:x,st:stt[0],ind:ind[0],words:words.slice(0,6),score:words.length*2+x.groupCount+Math.min(x.outletCount,8)/4});
+  });
+  cands.sort(function(a,b){return b.score-a.score});
+  var pick=cands.slice(0,3);
+  sec.classList.toggle('hide',!pick.length);
+  pick.forEach(function(c){
+    var card=el('article',{cls:'glass dcard'},[
+      el('div',{cls:'meta'},[el('span',{cls:'pillr',text:c.s.region}),ltd(c.s)]),
+      el('h3',{text:c.s.headline}),
+      el('div',{cls:'dside dstate'},[el('small',{text:'Government-funded or aligned \u00B7 '+c.st.o.name}),el('span',{text:c.st.o.headline})]),
+      el('div',{cls:'dside dindep'},[el('small',{text:'Independent or commercial \u00B7 '+c.ind.o.name}),el('span',{text:c.ind.o.headline})]),
+      c.words.length?el('div',{cls:'dwords'},c.words.map(function(w){return el('span',{text:w})})):null]);
+    var bt=el('button',{type:'button',cls:'btn ghost small',text:'Compare all '+c.s.outletCount+' sources \u2192'});bt.addEventListener('click',function(){open(c.s)});card.appendChild(bt);
+    host.appendChild(card);
+  });
+}
+function spark(r){
+  var days=[0,0,0,0,0,0,0],now=Date.now();
+  DATA.stories.forEach(function(x){if(x.region!==r)return;var d=Math.floor((now-x.time)/864e5);if(d>=0&&d<7)days[6-d]++});
+  var mx=Math.max.apply(null,days)||1,w=el('div',{cls:'spark',title:'Stories per day, last 7 days','aria-hidden':'true'});
+  days.forEach(function(n){var b=el('i');b.style.height=Math.max(8,Math.round(n/mx*100))+'%';w.appendChild(b)});return w;
+}
 function renderHome(){
   var list=visible();
   $('sampleNote').textContent='';
@@ -1083,11 +1193,12 @@ function renderHome(){
     rail(ml,$('moreNav'),shown);
     $('latest').classList.toggle('hide',!lat.length);$('moreSec').classList.toggle('hide',!rest.length);
   }
+  glance();differs();
   var rt=$('regionTiles');rt.textContent='';
   var regs=[];DATA.stories.forEach(function(s){if(regs.indexOf(s.region)<0)regs.push(s.region)});
   regs.slice(0,8).forEach(function(r){
     var c=cReg(r);
-    var t=el('button',{type:'button',cls:'tile'+(REG===r?' on':''),'aria-pressed':REG===r?'true':'false'},[el('b',{text:r}),el('span',{text:c+' stor'+(c===1?'y':'ies')+(REG===r?' · tap to clear':'')})]);
+    var t=el('button',{type:'button',cls:'tile'+(REG===r?' on':''),'aria-pressed':REG===r?'true':'false'},[el('b',{text:r}),el('span',{text:c+' stor'+(c===1?'y':'ies')+(REG===r?' · tap to clear':'')}),spark(r)]);
     t.addEventListener('click',function(){REG=REG===r?'All':r;renderAll()});rt.appendChild(t);
   });
   translateDom();
@@ -1128,7 +1239,7 @@ function sourcesList(){
 function ocard(x,t0,idx){
   var o=x.o,isFirst=o.time===t0;
   var kids=[
-    el('div',{cls:'ohead'},[el('div',null,[el('div',{cls:'oname',text:o.name}),el('div',{cls:'ogroup',text:x.group})]),ownEl(o.ownership)]),
+    el('div',{cls:'ohead'},[el('div',null,[el('a',{cls:'oname',href:'#tool-outlets-'+okey(o.name),text:o.name,title:'Outlet profile'}),el('div',{cls:'ogroup',text:x.group})]),ownEl(o.ownership)]),
     el('div',{cls:'ofirst'+(isFirst?' yes':'')},[isFirst?[ic('clock'),document.createTextNode(' First to report')]:'+'+gap(o.time-t0)+' after the first report'])
   ];
   if(o.video)kids.push(player(o.video));else if(o.image)kids.push(img(o.image,'Image from '+o.name));
@@ -1138,6 +1249,39 @@ function ocard(x,t0,idx){
   kids.push(el('div',{cls:'otime',text:'Published '+clock(o.time)}));
   kids.push(el('a',{cls:'verify',href:safe(o.url),target:'_blank',rel:'noopener noreferrer',text:'Verify Original ↗'+(host(o.url)?' · '+host(o.url):'')}));
   return el('article',{cls:'ocard',id:'oc-'+idx},kids);
+}
+function timelineStrip(s,all,t0){
+  var ts=all.map(function(x){return x.o.time||t0}),tmax=Math.max.apply(null,ts),span=Math.max(1,tmax-t0);
+  var wrap=el('div',{cls:'panel tl'});
+  wrap.appendChild(el('h3',{text:'How the story spread'}));
+  var track=el('div',{cls:'tltrack'});
+  all.forEach(function(x,i){
+    var pct=Math.round((((x.o.time||t0)-t0)/span)*1000)/10;
+    var d=el('button',{type:'button',cls:'tldot'+(isState(x.o.ownership)?' st':''),title:x.o.name+' \u00B7 '+clock(x.o.time||t0)+' \u00B7 '+ownTag(x.o.ownership)[0],'aria-label':x.o.name+', '+clock(x.o.time||t0)});
+    d.style.left='calc('+pct+'% - 7px)';
+    d.addEventListener('click',function(){var c=$('oc-'+i);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1600)}});
+    track.appendChild(d);
+  });
+  wrap.appendChild(track);
+  var first=all.filter(function(x){return (x.o.time||t0)===t0})[0];
+  var hrs=(tmax-t0)/H;
+  wrap.appendChild(el('div',{cls:'tlaxis'},[el('span',{text:clock(t0)}),el('span',{text:hrs<1?'within the hour':'over '+(hrs<48?Math.round(hrs)+' h':Math.round(hrs/24)+' days')}),el('span',{text:clock(tmax)})]));
+  wrap.appendChild(el('div',{cls:'sub',text:(first?'First: '+first.o.name+'. ':'')+'Amber dots are government-funded or aligned outlets; blue dots are others. Tap a dot to jump to that outlet.'}));
+  return wrap;
+}
+function blindSpots(s,all,sil){
+  var stN=all.filter(function(x){return isState(x.o.ownership)}).length,inN=all.length-stN,msgs=[];
+  var mon={};if(DATA&&DATA.status)DATA.status.forEach(function(x){if(x.ok&&x.group)mon[x.group]=1});
+  var M=Object.keys(mon).length;
+  if(inN===0)msgs.push('Only government-funded or aligned outlets have reported this so far. No independent or commercial outlet has.');
+  if(stN===0&&all.length>=3)msgs.push('No government-funded or aligned outlet has reported this yet, so you are not seeing an official outlet\u2019s framing.');
+  if(M&&s.groupCount/M<0.4)msgs.push('Only '+s.groupCount+' of '+M+' monitored viewpoint groups have covered it.');
+  if(sil.length&&sil.length<=6)msgs.push('Not yet reporting: '+sil.join(', ')+'.');
+  var panel=el('div',{cls:'panel bs'},[el('h3',{text:'Blind spots'})]);
+  if(!msgs.length)panel.appendChild(el('p',{text:'No obvious blind spots: both government-funded and independent outlets are reporting, across many viewpoint groups.'}));
+  else{var ul=el('ul');msgs.forEach(function(m){ul.appendChild(el('li',{text:m}))});panel.appendChild(ul)}
+  panel.appendChild(el('div',{cls:'sub',text:'Silence is not proof of anything; a story may simply not have reached an outlet yet.'}));
+  return panel;
 }
 function sideView(s,all,t0){
   var wrap=el('div');
@@ -1218,8 +1362,10 @@ function quizPanel(s,all,t0){
 }
 function showArticle(s){
   var same=ART&&ART.id===s.id&&$('article').style.display==='block';
-  if(!same)stopReader();ART=s;
-  $('homePage').style.display='none';$('article').style.display='block';
+  if(!same)stopReader();ART=s;markRead(s);
+  if($('homePage').style.display!=='none'&&$('article').style.display!=='block')HSCROLL=window.pageYOffset||0;
+  $('homePage').style.display='none';$('tools').style.display='none';$('article').style.display='block';
+  if(!same)window.scrollTo(0,0);
   var cr=$('crumb');cr.textContent='';
   var hl=el('a',{href:'#',text:'Home'});hl.addEventListener('click',function(e){e.preventDefault();location.hash=''});
   cr.appendChild(hl);cr.appendChild(document.createTextNode(' › Conflict › '+s.region+' › '+(s.headline.length>60?s.headline.slice(0,57)+'…':s.headline)));
@@ -1230,7 +1376,7 @@ function showArticle(s){
   head.appendChild(el('div',{cls:'cover'},[cover(s,m.image?'Image from '+m.image.from:'')]));
   head.appendChild(el('div',{cls:'headline'},[el('div',{cls:'meta'},[el('span',{cls:'pillr',text:s.region}),stEl(s),ltd(s)]),el('h1',{text:s.headline}),
     el('p',null,[s.briefFrom?el('b',{text:'Summary from '+s.briefFrom+': '}):null,sentences(s.brief||'',2)||'']),
-    el('div',{cls:'meta',style:'margin-top:8px'},[el('span',{text:'First published '+ago(t0)}),el('span',{text:'Updated '+ago(s.lastUpdate||s.time)}),TTS?artBtn('Listen to this story',s,all,t0):null,saveBtn(s)])]));
+    el('div',{cls:'meta',style:'margin-top:8px'},[el('span',{text:'First published '+ago(t0)}),el('span',{text:'Updated '+ago(s.lastUpdate||s.time)}),TTS?artBtn('Listen to this story',s,all,t0):null,saveBtn(s),shareBtn(s),plBtn(s),reportBtn(s)])]));
   head.appendChild(el('div',{cls:'panel status'},[el('b',{text:'Coverage'}),el('div',{cls:'score',text:s.outletCount+' outlet'+(s.outletCount>1?'s':'')}),el('div',{cls:'sub',text:'across '+s.groupCount+' viewpoint group'+(s.groupCount>1?'s':'')}),el('hr',{style:'border:0;border-top:1px solid var(--edge)'}),el('b',{text:'Not yet reporting'}),el('div',{cls:'score',text:String(sil.length)}),el('div',{cls:'sub',text:'viewpoint groups'})]));
   var tabs=[['compare','Compare'],['who','Who says what'],['sources','Sources'],['discussion','Public discussion'],['quiz','Check your context'],['follow','Follow & alerts']];
   var tb=$('tabs');tb.textContent='';
@@ -1247,8 +1393,11 @@ function showArticle(s){
       b.addEventListener('click',function(){VIEW=v[0];showArticle(s)});seg.appendChild(b);
     });
     if(s.brief)body.appendChild(el('div',{cls:'panel brief',style:'margin-bottom:14px'},[el('h3',{text:'Incident briefing'}),el('p',{cls:'briefp',text:s.brief}),el('div',{cls:'sub',text:(s.briefFrom?'Written by '+s.briefFrom+', as published. ':'')+'Kritzaar adds nothing; compare every outlet below.'})]));
+    body.appendChild(el('div',{cls:'tlbs'},[timelineStrip(s,all,t0),blindSpots(s,all,sil)]));
+    body.appendChild(wordHeat(s,all));
     body.appendChild(seg);
     body.appendChild(VIEW==='side'?sideView(s,all,t0):timeView(s,all,t0));
+    body.appendChild(el('div',{style:'display:grid;gap:12px;margin-top:14px'},[whyRank(s),glossPanel(s)]));
     if(s.groupCount<3)body.appendChild(el('div',{cls:'note',text:'Limited viewpoints: fewer than three viewpoint groups have reported this so far, so treat it as an incomplete picture.'}));
     var g=s.perspectives,contrast='';
     if(g.length>1)contrast=g[0].outlets[0].name+' reports "'+g[0].outlets[0].headline+'", while '+g[1].outlets[0].name+' reports "'+g[1].outlets[0].headline+'". ';
@@ -1334,10 +1483,352 @@ function embedReddit(){
 }
 
 /* routing + rendering */
-function showHome(){ART=null;prepHide();$('article').style.display='none';$('homePage').style.display='block'}
+/* ===== Tools: compare outlets, profiles, heatmap, topics, history, map, glossary, recap, playlist, drive/sleep, bundle, method, report ===== */
+var GH='https://github.com/kartikmanarse18-lgtm/KritzaarConflict';
+var GLOSS=[
+['Airstrike','An attack carried out from aircraft, such as jets, helicopters or drones, usually with bombs or missiles.'],
+['Armistice','A formal agreement by the warring sides to stop fighting, usually before a full peace deal.'],
+['Buffer zone','An area kept free of forces or weapons to separate two sides.'],
+['Casualties','People killed, wounded or missing. Reports often differ on how many are deaths and how many are injuries.'],
+['Ceasefire','An agreement to stop fighting for a set time or until a deal is reached. Ceasefires can be partial or temporary.'],
+['Civilian','A person who is not a member of the armed forces.'],
+['Coalition','A group of states or parties acting together.'],
+['Corridor','A route agreed or held open so that people or aid can pass through a conflict area.'],
+['Drone','An unmanned aircraft. Some carry out surveillance, others carry explosives or missiles.'],
+['Escalation','An increase in the intensity or scope of a conflict.'],
+['Evacuation','Moving people out of a dangerous area.'],
+['Humanitarian aid','Food, medicine, shelter and other relief for people affected by conflict.'],
+['Incursion','A sudden entry by armed forces into another side’s territory.'],
+['Insurgent','A member of an armed group fighting an established government or occupying force.'],
+['Militia','An armed group that is not part of a regular army, sometimes allied to a government or a party.'],
+['Mobilisation','Calling up troops, reservists or resources for war.'],
+['Occupation','Control of territory by a foreign military force.'],
+['Offensive','A large attack meant to take ground or objectives.'],
+['Proxy','A group or state that fights on behalf of, or with backing from, another power.'],
+['Rebel','A person or group that fights against the authorities of their own country.'],
+['Refugee','A person who has fled their country because of war or persecution.'],
+['Retaliation','An attack carried out in response to an earlier attack.'],
+['Sanctions','Penalties such as trade limits, asset freezes or travel bans, used to pressure a state or group.'],
+['Shelling','Firing artillery or mortar shells at a target.'],
+['Siege','Surrounding a place to cut off supplies and force surrender.'],
+['Stalemate','A situation where neither side can make progress.'],
+['Truce','A temporary halt in fighting that both sides agree to.'],
+['UN Security Council','The United Nations body responsible for international peace and security. Five permanent members can veto resolutions.'],
+['Warhead','The part of a missile or bomb that carries the explosive.'],
+['Withdrawal','Pulling armed forces back from a place.']
+];
+function hayLow(s){return hay(s).toLowerCase()}
+function termsIn(s){var h=hayLow(s);return GLOSS.filter(function(g){var t=g[0].toLowerCase().replace(/e$/,'');return h.indexOf(t)>-1})}
+/* history */
+function histGet(){try{return JSON.parse(localStorage.getItem('kritzaar-hist')||'[]')}catch(e){return []}}
+function histAdd(st){var h=histGet().filter(function(x){return x.k!==sid(st)});h.unshift({k:sid(st),t:Date.now(),h:st.headline,r:st.region});h=h.slice(0,100);try{localStorage.setItem('kritzaar-hist',JSON.stringify(h))}catch(e){}}
+/* playlist */
+function plGet(){try{return JSON.parse(localStorage.getItem('kritzaar-list')||'[]')}catch(e){return []}}
+function plSet(a){try{localStorage.setItem('kritzaar-list',JSON.stringify(a))}catch(e){}}
+function plHas(st){return plGet().indexOf(sid(st))>=0}
+function plBtn(st){
+  var b=el('button',{type:'button',cls:'btn ghost sm'});
+  function paint(){b.textContent='';b.appendChild(ic(plHas(st)?'check':'play'));b.appendChild(document.createTextNode(plHas(st)?' In playlist':' Add to playlist'));hydrate(b)}
+  paint();b.addEventListener('click',function(){var a=plGet(),k=sid(st),i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);plSet(a);paint()});
+  return b;
+}
+function reportBtn(st){
+  var u=GH+'/issues/new?title='+encodeURIComponent('Mistake report: '+st.headline.slice(0,80))+'&body='+encodeURIComponent('Story: https://conflict.kritzaar.online/#story-'+sid(st)+'\n\nWhat is wrong (wrong group, wrong ownership label, wrong date, bad link, other):\n\n');
+  return el('a',{cls:'btn ghost sm',href:u,target:'_blank',rel:'noopener noreferrer'},[ic('flag'),document.createTextNode(' Report a mistake')]);
+}
+/* outlets index */
+function okey(n){return String(n).replace(/[^a-zA-Z0-9]/g,'x')}
+function outletIndex(){
+  var m={};
+  DATA.stories.forEach(function(s){var t0=firstPub(s);flat(s).forEach(function(x){
+    var k=okey(x.o.name),r=m[k]||(m[k]={name:x.o.name,own:x.o.ownership,group:x.group,rows:[]});
+    r.rows.push({s:s,o:x.o,lag:(x.o.time||t0)-t0,first:x.o.time===t0})})});
+  return m;
+}
+function median(a){if(!a.length)return 0;a=a.slice().sort(function(x,y){return x-y});return a[Math.floor(a.length/2)]}
+function storyLink(s,txt){var a=el('a',{href:'#story-'+sid(s),text:txt||s.headline});return a}
+/* ---- tools page shell ---- */
+var TOOLS=[
+ ['compare','scale','Compare two outlets','See how two outlets worded the same stories'],
+ ['outlets','globe','Outlet profiles','Ownership, speed and recent headlines per outlet'],
+ ['map','globe','Region map','Where the stories are'],
+ ['topics','star','My topics','Summary of what you follow'],
+ ['history','clock','Reading history','Stories you opened'],
+ ['playlist','play','My playlist','Build a listening queue'],
+ ['recap','check','Weekly recap','The week in numbers'],
+ ['glossary','sliders','Glossary','Plain-English war terms'],
+ ['bundle','save','Offline bundle','Save the top stories in one tap'],
+ ['listen','speaker','Drive and sleep mode','Big controls and a sleep timer'],
+ ['war','flag','War of words','Real political exchanges and community posts, by country'],
+ ['method','scale','How we pick stories','What decides ranking']
+];
+function toolTiles(){
+  var b=$('toolTiles');if(!b)return;b.textContent='';
+  TOOLS.forEach(function(t){
+    var a=el('button',{type:'button',cls:'tile ttile'},[el('b',null,[ic(t[1]),document.createTextNode(' '+t[2])]),el('span',{text:t[3]})]);
+    a.addEventListener('click',function(){location.hash='tool-'+t[0]});b.appendChild(a);
+  });
+  hydrate(b);
+}
+function toolHead(title,sub){
+  var h=$('toolHead');h.textContent='';
+  var back=el('a',{href:'#',text:'Home'});back.addEventListener('click',function(e){e.preventDefault();location.hash=''});
+  h.appendChild(el('div',{cls:'crumb'},[back,document.createTextNode(' › Tools › '+title)]));
+  h.appendChild(el('h1',{text:title}));if(sub)h.appendChild(el('p',{cls:'sub',text:sub}));
+}
+function showTool(name,arg){
+  stopReader();ART=null;prepHide();
+  $('homePage').style.display='none';$('article').style.display='none';$('tools').style.display='block';window.scrollTo(0,0);
+  var b=$('toolBody');b.textContent='';
+  var fn=TOOLFN[name];if(!fn){location.hash='';return}
+  fn(b,arg);hydrate($('tools'));translateDom();
+}
+var CMPA='',CMPB='';
+var TOOLFN={
+compare:function(b){
+  toolHead('Compare two outlets','Pick two outlets. We show the stories both reported, each in its own words.');
+  var idx=outletIndex(),keys=Object.keys(idx).sort(function(a,c){return idx[c].rows.length-idx[a].rows.length});
+  if(!CMPA||!idx[CMPA])CMPA=keys[0]||'';if(!CMPB||!idx[CMPB])CMPB=keys[1]||'';
+  function sel(cur,set){var s=el('select',{cls:'psel'});keys.forEach(function(k){var o=el('option',{value:k,text:idx[k].name+' ('+idx[k].rows.length+')'});if(k===cur)o.selected=true;s.appendChild(o)});s.addEventListener('change',function(){set(s.value);TOOLFN.compare(b2())});return s}
+  function b2(){var x=$('toolBody');x.textContent='';return x}
+  b.appendChild(el('div',{cls:'row2'},[el('label',null,['First outlet ',sel(CMPA,function(v){CMPA=v})]),el('label',null,['Second outlet ',sel(CMPB,function(v){CMPB=v})])]));
+  var A=idx[CMPA],B=idx[CMPB];if(!A||!B)return;
+  var bm={};B.rows.forEach(function(r){bm[sid(r.s)]=r});
+  var both=A.rows.filter(function(r){return bm[sid(r.s)]});
+  b.appendChild(el('div',{cls:'panel',style:'margin:12px 0'},[el('p',{text:A.name+' ('+ownTag(A.own)[0]+') and '+B.name+' ('+ownTag(B.own)[0]+') both reported '+both.length+' of the '+DATA.stories.length+' stories on the page.'})]));
+  if(!both.length)b.appendChild(el('p',{cls:'empty',text:'These two outlets have not reported any of the same stories in the last 7 days.'}));
+  both.forEach(function(r){var q=bm[sid(r.s)];
+    b.appendChild(el('div',{cls:'panel',style:'margin-bottom:12px'},[el('h3',null,[storyLink(r.s)]),
+      el('div',{cls:'dgrid'},[
+        el('div',{cls:'glass'},[el('b',{text:A.name}),el('p',{cls:'quote',text:r.o.headline}),el('div',{cls:'sub',text:r.first?'First to report':'+'+gap(r.lag)+' after the first report'})]),
+        el('div',{cls:'glass'},[el('b',{text:B.name}),el('p',{cls:'quote',text:q.o.headline}),el('div',{cls:'sub',text:q.first?'First to report':'+'+gap(q.lag)+' after the first report'})])])]));
+  });
+},
+outlets:function(b,arg){
+  var idx=outletIndex();
+  if(arg&&idx[arg]){
+    var O=idx[arg],firsts=O.rows.filter(function(r){return r.first}).length,lag=median(O.rows.map(function(r){return r.lag})),regs=uniq(O.rows.map(function(r){return r.s.region}));
+    toolHead(O.name,ownTag(O.own)[0]+' · '+O.group);
+    var all=Object.keys(idx).length;
+    b.appendChild(el('div',{cls:'dgrid'},[
+      el('div',{cls:'glass'},[el('b',{text:'Stories (7 days)'}),el('div',{cls:'score',text:String(O.rows.length)})]),
+      el('div',{cls:'glass'},[el('b',{text:'First to report'}),el('div',{cls:'score',text:firsts+' time'+(firsts===1?'':'s')})]),
+      el('div',{cls:'glass'},[el('b',{text:'Typical delay after the first report'}),el('div',{cls:'score',text:lag?gap(lag):'none'})]),
+      el('div',{cls:'glass'},[el('b',{text:'Regions covered'}),el('p',{text:regs.join(', ')})])]));
+    b.appendChild(el('p',{cls:'sub',style:'margin:10px 0',text:'Ownership label: '+(O.own||'not stated')+'. Kritzaar labels ownership only; it does not judge accuracy.'}));
+    var cmp=el('button',{type:'button',cls:'btn ghost sm',text:'Compare with another outlet'});cmp.addEventListener('click',function(){CMPA=arg;location.hash='tool-compare'});b.appendChild(cmp);
+    b.appendChild(el('h3',{text:'Recent headlines',style:'margin:16px 0 8px'}));
+    O.rows.slice().sort(function(x,y){return (y.o.time||0)-(x.o.time||0)}).slice(0,15).forEach(function(r){
+      b.appendChild(el('div',{cls:'panel',style:'margin-bottom:8px'},[el('p',{cls:'quote',text:r.o.headline}),el('div',{cls:'sub',text:clock(r.o.time)+' · '}),storyLink(r.s,'Open story'),document.createTextNode(' · '),el('a',{href:safe(r.o.url),target:'_blank',rel:'noopener noreferrer',text:'Verify original ↗'})]));
+    });
+    return;
+  }
+  toolHead('Outlet profiles','Every outlet seen in the last 7 days. Tap one for its profile.');
+  Object.keys(idx).sort(function(a,c){return idx[c].rows.length-idx[a].rows.length}).forEach(function(k){
+    var O=idx[k],row=el('button',{type:'button',cls:'tile',style:'display:block;width:100%;margin-bottom:8px'},[el('b',{text:O.name}),el('span',{text:' '+ownTag(O.own)[0]+' · '+O.rows.length+' stories'})]);
+    row.addEventListener('click',function(){location.hash='tool-outlets-'+k});b.appendChild(row);
+  });
+},
+map:function(b){
+  toolHead('Region map','Bubbles show how many stories each region has. Positions are approximate centres, not borders.');
+  var P={'Ukraine & Russia':[35,50],'Gaza & Israel':[35,31],'Sudan':[30,15],'Iran & Gulf':[52,28],'Myanmar':[96,20],'South Asia':[78,25],'Africa':[20,2],'Asia-Pacific':[120,12],'Americas':[-80,15]};
+  var pl=Object.keys(P).filter(function(r){return DATA.stories.some(function(x){return x.region===r})}),lo0=-180,lo1=180,la0=-60,la1=80;
+  if(pl.length){var xs=pl.map(function(r){return P[r][0]}),ys=pl.map(function(r){return P[r][1]});lo0=Math.max(-180,Math.min.apply(null,xs)-30);lo1=Math.min(180,Math.max.apply(null,xs)+30);la0=Math.max(-60,Math.min.apply(null,ys)-25);la1=Math.min(80,Math.max.apply(null,ys)+25);if(lo1-lo0<90){lo1=lo0+90}}
+  var W=720,H=Math.round(W*(la1-la0)/(lo1-lo0)),X=function(l){return (l-lo0)/(lo1-lo0)*W},Y=function(l){return (la1-l)/(la1-la0)*H};
+  var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','rmap');svg.setAttribute('role','img');svg.setAttribute('aria-label','Map of story counts by region');
+  function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  for(var lo=-180;lo<=180;lo+=30)if(lo>=lo0&&lo<=lo1)svg.appendChild(mk('line',{x1:X(lo),y1:0,x2:X(lo),y2:H,class:'gl'}));
+  for(var la=-60;la<=80;la+=20)if(la>=la0&&la<=la1)svg.appendChild(mk('line',{x1:0,y1:Y(la),x2:W,y2:Y(la),class:'gl'}));
+  var other=0;
+  var regs=uniq(DATA.stories.map(function(s){return s.region}));
+  regs.forEach(function(r){
+    var n=DATA.stories.filter(function(s){return s.region===r}).length;if(!P[r]){other+=n;return}
+    var g=mk('g',{class:'rb',tabindex:'0',role:'button','aria-label':r+', '+n+' stories'}),rad=10+Math.sqrt(n)*8;
+    g.appendChild(mk('circle',{cx:X(P[r][0]),cy:Y(P[r][1]),r:rad}));
+    var tx=mk('text',{x:X(P[r][0]),y:Y(P[r][1])+4,'text-anchor':'middle'});tx.textContent=String(n);g.appendChild(tx);
+    var lb=mk('text',{x:X(P[r][0]),y:Y(P[r][1])-rad-4,'text-anchor':'middle',class:'rl'});lb.textContent=r;g.appendChild(lb);
+    var go=function(){REG=r;location.hash='';renderAll()};g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter')go()});svg.appendChild(g);
+  });
+  b.appendChild(el('div',{cls:'panel'},[svg]));
+  if(other)b.appendChild(el('p',{cls:'sub',style:'margin-top:8px',text:other+' more stories are in regions without a fixed position (such as "Other conflicts"). Use the region filters on the home page for those.'}));
+},
+topics:function(b){
+  toolHead('My topics','A summary of the countries and keywords you follow.');
+  if(!FOLLOW.length){b.appendChild(el('p',{cls:'empty',text:'You are not following anything yet. On the home page, under "Explore by region", add a country or keyword such as Sudan or ceasefire.'}));return}
+  FOLLOW.forEach(function(f,i){
+    var m=DATA.stories.filter(function(s){return hayLow(s).indexOf(f.toLowerCase())>-1}),nw=m.filter(fresh).length;
+    var rm=el('button',{type:'button',cls:'btn ghost sm',text:'Stop following'});rm.addEventListener('click',function(){FOLLOW.splice(i,1);saveFollow();TOOLFN.topics(function(){var x=$('toolBody');x.textContent='';return x}())});
+    var box=el('div',{cls:'panel',style:'margin-bottom:12px'},[el('h3',{text:f}),el('p',{cls:'sub',text:m.length+' stor'+(m.length===1?'y':'ies')+' this week'+(nw?' · '+nw+' new since your last visit':'')})]);
+    m.slice(0,3).forEach(function(s){box.appendChild(el('p',null,[storyLink(s)]))});
+    if(!m.length)box.appendChild(el('p',{text:'Nothing matches right now.'}));
+    box.appendChild(rm);b.appendChild(box);
+  });
+},
+history:function(b){
+  toolHead('Reading history','Stories you opened on this device. Stored only in your browser.');
+  var h=histGet();
+  if(!h.length){b.appendChild(el('p',{cls:'empty',text:'Nothing yet. Stories you open will appear here.'}));return}
+  var clr=el('button',{type:'button',cls:'btn ghost sm',text:'Clear history'});clr.addEventListener('click',function(){try{localStorage.removeItem('kritzaar-hist')}catch(e){}TOOLFN.history(function(){var x=$('toolBody');x.textContent='';return x}())});
+  b.appendChild(clr);
+  h.forEach(function(x){var a=el('a',{href:'#story-'+x.k,text:x.h});b.appendChild(el('div',{cls:'panel',style:'margin-top:8px'},[el('div',{cls:'sub',text:x.r+' · '+ago(x.t)}),el('p',null,[a])]))});
+},
+playlist:function(b){
+  toolHead('My playlist','Add stories with "Add to playlist" on any story, then listen to them in a row.');
+  var ids=plGet(),list=ids.map(function(k){return DATA.stories.filter(function(s){return sid(s)===k})[0]}).filter(Boolean);
+  if(!list.length){b.appendChild(el('p',{cls:'empty',text:'Your playlist is empty. Open a story and tap "Add to playlist".'}));return}
+  var play=el('button',{type:'button',cls:'btn'},[ic('play'),document.createTextNode(' Play playlist')]);
+  play.addEventListener('click',function(){var q=[];list.forEach(function(s){q.push({sid:s.id,kind:'i',sel:'#toolBody',label:s.headline,text:introText2(s)});if(s.brief)q.push({sid:s.id,kind:'b',sel:'#toolBody',label:'Briefing: '+s.brief,text:briefText(s)})});startReader(q,0)});
+  b.appendChild(play);
+  list.forEach(function(s,i){
+    var rm=el('button',{type:'button',cls:'btn ghost sm',text:'Remove'});rm.addEventListener('click',function(){var a=plGet();a.splice(a.indexOf(sid(s)),1);plSet(a);TOOLFN.playlist(function(){var x=$('toolBody');x.textContent='';return x}())});
+    b.appendChild(el('div',{cls:'panel',style:'margin-top:8px'},[el('div',{cls:'sub',text:s.region}),el('p',null,[storyLink(s)]),rm]));
+  });
+},
+recap:function(b){
+  toolHead('Weekly recap','The last 7 days on Kritzaar, built from the stories on this page.');
+  var S=DATA.stories,regs={};S.forEach(function(s){regs[s.region]=(regs[s.region]||0)+1});
+  var outl=Object.keys(outletIndex()).length,so=S.filter(function(s){return s.groupCount>=3&&oneSided(s)});
+  var top=S.slice().sort(function(a,c){return c.outletCount-a.outletCount}).slice(0,5);
+  var lines=['Kritzaar weekly recap: '+S.length+' stories, '+outl+' outlets.'];
+  var box=el('div',{cls:'panel'},[el('h3',{text:'At a glance'}),el('p',{text:S.length+' stories from '+outl+' outlets across '+Object.keys(regs).length+' regions.'})]);
+  b.appendChild(box);
+  var rr=el('div',{cls:'panel',style:'margin-top:12px'},[el('h3',{text:'Stories by region'})]);
+  Object.keys(regs).sort(function(x,y){return regs[y]-regs[x]}).forEach(function(r){rr.appendChild(el('p',{text:r+': '+regs[r]}));lines.push(r+': '+regs[r])});b.appendChild(rr);
+  var tp=el('div',{cls:'panel',style:'margin-top:12px'},[el('h3',{text:'Widest coverage'})]);
+  top.forEach(function(s){tp.appendChild(el('p',null,[storyLink(s),document.createTextNode(' ('+s.outletCount+' outlets)')]));lines.push('- '+s.headline+' ('+s.outletCount+' outlets)')});b.appendChild(tp);
+  if(so.length){var sp=el('div',{cls:'panel',style:'margin-top:12px'},[el('h3',{text:'Only state outlets so far'})]);so.slice(0,5).forEach(function(s){sp.appendChild(el('p',null,[storyLink(s)]))});b.appendChild(sp)}
+  var cp=el('button',{type:'button',cls:'btn ghost sm',style:'margin-top:12px',text:'Copy recap'});
+  cp.addEventListener('click',function(){var t=lines.join('\n');try{navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied'})}catch(e){}});b.appendChild(cp);
+},
+glossary:function(b){
+  toolHead('Glossary','Plain-English meanings for words you see in conflict news.');
+  var inp=el('input',{type:'search',placeholder:'Search a word',style:'max-width:320px;width:100%','aria-label':'Search glossary'});b.appendChild(inp);
+  var box=el('div',{style:'margin-top:12px'});b.appendChild(box);
+  function paint(){box.textContent='';var q=inp.value.toLowerCase();GLOSS.filter(function(g){return !q||g[0].toLowerCase().indexOf(q)>-1||g[1].toLowerCase().indexOf(q)>-1}).forEach(function(g){box.appendChild(el('div',{cls:'panel',style:'margin-bottom:8px'},[el('b',{text:g[0]}),el('p',{text:g[1]})]))})}
+  inp.addEventListener('input',paint);paint();
+},
+bundle:function(b){
+  toolHead('Offline bundle','Save the top stories, with their audio, so they open without a connection.');
+  var st=el('p',{cls:'sub',text:Object.keys(SAVED).length+' saved on this device.'});
+  b.appendChild(st);
+  [5,10,20].forEach(function(n){
+    var btn=el('button',{type:'button',cls:'btn ghost',style:'margin:6px 8px 6px 0'},[ic('save'),document.createTextNode(' Save top '+n)]);
+    btn.addEventListener('click',function(){
+      var list=DATA.stories.slice(0,n),i=0;btn.disabled=true;
+      (function nx(){if(i>=list.length){btn.disabled=false;st.textContent=Object.keys(SAVED).length+' saved on this device. Done.';return}
+        st.textContent='Saving '+(i+1)+' of '+list.length+'...';
+        saveStory(list[i],function(){}).then(function(){i++;nx()},function(){st.textContent='Device storage is full. Remove some saved stories first.';btn.disabled=false})})();
+    });b.appendChild(btn);
+  });
+  b.appendChild(el('p',{cls:'sub',style:'margin-top:12px',text:'Saved stories are listed under the "Saved" filter on the home page.'}));
+},
+listen:function(b){
+  toolHead('Drive and sleep mode','Larger controls for the headline reader, and a timer that stops it for you.');
+  var dr=el('label',{cls:'chk'},[el('input',{type:'checkbox'}),document.createTextNode(' Drive mode: big buttons and a simple reader')]);
+  dr.firstChild.checked=document.body.classList.contains('drive');
+  dr.firstChild.addEventListener('change',function(){setDrive(this.checked)});b.appendChild(dr);
+  var sl=el('label',{style:'display:block;margin-top:14px'},['Sleep timer ',el('select',{cls:'psel',id:'sleepSel'})]);
+  [[0,'Off'],[15,'15 minutes'],[30,'30 minutes'],[60,'60 minutes']].forEach(function(o){var op=el('option',{value:String(o[0]),text:o[1]});if(o[0]===SLEEPMIN)op.selected=true;sl.lastChild.appendChild(op)});
+  sl.lastChild.addEventListener('change',function(){setSleep(+this.value)});b.appendChild(sl);
+  b.appendChild(el('p',{cls:'sub',style:'margin-top:12px',text:'Then open any story and tap "Listen to this story", or play "Listen to headlines" on the home page.'}));
+},
+method:function(b){
+  toolHead('How we pick stories','What decides which stories appear first.');
+  var ranked=DATA.stories.slice(0,5);
+  b.appendChild(el('div',{cls:'panel'},[el('p',{text:'Stories are ranked by a simple, public rule: 100 points for every outlet that reported it, 50 points for every viewpoint group among them, minus one point for every hour since it was first seen. Wide coverage from many viewpoints ranks higher; old stories fall slowly.'}),el('p',{text:'Nothing is added for how dramatic a story is, who published it, or which side it favours. Kritzaar never rewrites headlines.'})]));
+  var p=el('div',{cls:'panel',style:'margin-top:12px'},[el('h3',{text:'Top of the page right now'})]);
+  ranked.forEach(function(s,i){p.appendChild(el('p',null,[document.createTextNode((i+1)+'. '),storyLink(s),document.createTextNode(' ('+s.outletCount+' outlets × 100 + '+s.groupCount+' groups × 50, minus age)')]))});
+  b.appendChild(p);
+  b.appendChild(el('p',{style:'margin-top:12px'},[el('a',{href:GH+'/issues/new',target:'_blank',rel:'noopener noreferrer',text:'Tell us if a story looks wrongly ranked ↗'})]));
+}
+};
+function introText2(s){return say(s.region+'. '+s.headline+'. Reported by '+s.outletCount+(s.outletCount>1?' outlets':' outlet')+' across '+s.groupCount+(s.groupCount>1?' viewpoint groups.':' viewpoint group.'))}
+/* drive + sleep */
+var SLEEPMIN=0,SLEEPT=null;
+function setDrive(on){document.body.classList.toggle('drive',!!on);try{localStorage.setItem('kritzaar-drive',on?'1':'')}catch(e){}
+  try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}
+function setSleep(m){SLEEPMIN=m;clearTimeout(SLEEPT);if(m)SLEEPT=setTimeout(function(){stopReader();SLEEPMIN=0;var s=$('sleepSel');if(s)s.value='0'},m*60000)}
+try{if(localStorage.getItem('kritzaar-drive'))document.body.classList.add('drive')}catch(e){}
+/* article panels */
+function wordHeat(s,all){
+  var sets=all.map(function(x){return uniq((x.o.headline.toLowerCase().match(/[a-z][a-z'-]+/g)||[]))}),N=all.length;
+  var df={};sets.forEach(function(a){a.forEach(function(w){df[w]=(df[w]||0)+1})});
+  var d=el('details',{cls:'panel heat'},[el('summary',{text:'Wording heatmap'})]);
+  d.appendChild(el('p',{cls:'sub',text:'Words most outlets use are dim. Words only one outlet uses are highlighted: amber for government-funded or aligned outlets, blue for the rest.'}));
+  all.forEach(function(x){
+    var line=el('p',{cls:'hl'},[el('b',{text:x.o.name+': '})]);
+    x.o.headline.split(/(\s+)/).forEach(function(tok){
+      var w=(tok.toLowerCase().match(/[a-z][a-z'-]+/)||[''])[0];
+      if(!w||w.length<4||!df[w]){line.appendChild(document.createTextNode(tok));return}
+      var c=df[w]/N,cls=c>=0.5?'hw c':(df[w]===1&&N>2?'hw u '+(isState(x.o.ownership)?'st':'in'):'hw m');
+      line.appendChild(el('span',{cls:cls,text:tok}));
+    });
+    d.appendChild(line);
+  });
+  return d;
+}
+function whyRank(s){
+  var rank=DATA.stories.indexOf(s)+1,hrs=Math.max(0,Math.round((Date.now()-s.time)/3600000));
+  var d=el('details',{cls:'panel'},[el('summary',{text:'Why this ranks here'})]);
+  d.appendChild(el('p',{text:'Rank '+(rank||'-')+' of '+DATA.stories.length+'. '+s.outletCount+' outlets (×100) plus '+s.groupCount+' viewpoint groups (×50), minus about '+hrs+' hours of age.'}));
+  var a=el('a',{href:'#tool-method',text:'How ranking works'});d.appendChild(a);return d;
+}
+function glossPanel(s){
+  var t=termsIn(s);if(!t.length)return null;
+  var d=el('details',{cls:'panel'},[el('summary',{text:'Terms used in this story'})]);
+  t.forEach(function(g){d.appendChild(el('p',null,[el('b',{text:g[0]+': '}),g[1]]))});return d;
+}
+
+/* ===== War of words ===== */
+var POL=null,POLC='All';
+function loadPol(){
+  if(!AUDIO_BASE)return;
+  getJSON(AUDIO_BASE+'politics.json?t='+Math.floor(Date.now()/300000)).then(function(m){if(m&&m.items){POL=m;warHome()}}).catch(function(){});
+}
+function embedPost(url,box,btn){
+  btn.disabled=true;box.textContent='';
+  var q=el('blockquote',{cls:'reddit-embed-bq','data-embed-height':'420'},[el('a',{href:url.split('?')[0],text:'View this post on Reddit'})]);box.appendChild(q);
+  var sc=document.createElement('script');sc.async=true;sc.src='https://embed.reddit.com/widgets.js';box.appendChild(sc);
+}
+function polCard(it){
+  var kids=[el('div',{cls:'meta'},[el('span',{cls:'pillr',text:it.country}),el('span',{text:it.kind==='meme'?'Community post':'News'}),el('span',{text:ago(it.time)})])];
+  if(it.video)kids.push(player(it.video));else if(it.image)kids.push(img(it.image,''));
+  kids.push(el('p',{cls:'quote',text:it.title}));
+  if(it.summary)kids.push(el('p',{cls:'osum cl4',text:it.summary}));
+  kids.push(el('div',{cls:'sub',text:it.outlet}));
+  var act=el('div',{cls:'row2',style:'margin-top:8px;gap:8px;display:flex;flex-wrap:wrap'});
+  act.appendChild(el('a',{cls:'verify',href:safe(it.url),target:'_blank',rel:'noopener noreferrer',text:'Read the original ↗'+(host(it.url)?' · '+host(it.url):'')}));
+  if(it.kind==='meme'&&/reddit\.com\/r\//.test(it.url)){var box=el('div',{cls:'wembed'}),eb=el('button',{type:'button',cls:'btn ghost sm',text:'Show post here'});eb.addEventListener('click',function(){embedPost(it.url,box,eb)});act.appendChild(eb);kids.push(act);kids.push(box)}
+  else kids.push(act);
+  return el('article',{cls:'ocard wcard'},kids);
+}
+function warHome(){
+  var b=$('warBox');if(!b)return;b.textContent='';
+  if(!POL||!POL.items.length){$('warSec').style.display='none';return}
+  $('warSec').style.display='';
+  var list=POL.items.filter(function(x){return x.kind==='news'}).slice(0,4).concat(POL.items.filter(function(x){return x.kind==='meme'}).slice(0,2));
+  var g=el('div',{cls:'dgrid'});list.forEach(function(it){g.appendChild(polCard(it))});b.appendChild(g);
+  var all=el('button',{type:'button',cls:'btn ghost',style:'margin-top:12px',text:'See all by country'});all.addEventListener('click',function(){location.hash='tool-war'});b.appendChild(all);
+  hydrate(b);translateDom();
+}
+TOOLFN.war=function(b){
+  toolHead('War of words','Real exchanges between political leaders and parties, plus community posts, by country. Every item is as published and links to its source. Nothing here is written by Kritzaar.');
+  if(!POL||!POL.items.length){b.appendChild(el('p',{cls:'empty',text:'No items yet. This section fills after the next data update.'}));return}
+  var cs=['All'].concat(uniq(POL.items.map(function(x){return x.country})));
+  var bar=el('div',{cls:'chips',style:'margin-bottom:12px'});
+  cs.forEach(function(c){var on=c===POLC,k=el('button',{type:'button',cls:'chip'+(on?' on':''),'aria-pressed':on?'true':'false',text:c});k.addEventListener('click',function(){POLC=c;var x=$('toolBody');x.textContent='';TOOLFN.war(x);hydrate($('tools'))});bar.appendChild(k)});
+  b.appendChild(bar);
+  b.appendChild(el('div',{cls:'note',text:'Every country is treated the same way: newest first, no ranking by how angry it sounds. Community posts are unverified and may be edited or satirical. Updated '+ago(POL.updated)+'.'}));
+  var g=el('div',{cls:'dgrid',style:'margin-top:12px'});
+  POL.items.filter(function(x){return POLC==='All'||x.country===POLC}).forEach(function(it){g.appendChild(polCard(it))});b.appendChild(g);
+};
+var HSCROLL=0;
+function showHome(){ART=null;prepHide();$('tools').style.display='none';var was=$('article').style.display==='block';$('article').style.display='none';$('homePage').style.display='block';if(was)requestAnimationFrame(function(){window.scrollTo(0,HSCROLL)});else window.scrollTo(0,0)}
 function route(){
   if(!DATA)return;
   stopReader();ART=null;
+  var tm=/^#tool-([a-z]+)(?:-(.+))?$/.exec(location.hash);
+  if(tm){showTool(tm[1],tm[2]);return}
   var m=/^#story-(.+)$/.exec(location.hash);
   if(m){var s=DATA.stories.filter(function(x){return sid(x)===m[1]})[0]||(SAVED[m[1]]&&SAVED[m[1]].s);if(s){showArticle(s);return}}
   showHome();
@@ -1346,6 +1837,7 @@ function foot(){
   var f=$('foot');f.textContent='';
   f.appendChild(el('p',{text:'Kritzaar Conflict · See beyond the headlines. Form your own informed view.'}));
   f.appendChild(el('p',{text:'Outlets funded by or aligned with a government are labelled. Kritzaar does not rewrite or judge; every story links to the originals so you can check.'}));
+  f.appendChild(el('p',{},[el('a',{href:'https://raw.githubusercontent.com/kartikmanarse18-lgtm/KritzaarConflict/data/digest.xml',target:'_blank',rel:'noopener',text:'Morning digest (RSS feed)'}),document.createTextNode(' \u00B7 '),el('a',{href:GH+'/issues/new',target:'_blank',rel:'noopener noreferrer',text:'Report a mistake'})]));
 }
 function sysStatus(){
   var b=$('sysBox');b.textContent='';
@@ -1363,7 +1855,7 @@ function sysStatus(){
   row('Saved on this device',Object.keys(SAVED).length+' stories');
   try{if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){if(e&&e.usage)row('Storage used',Math.round(e.usage/1048576)+' MB')})}catch(e){}
 }
-function renderAll(){freshBar();chips();renderHome();followBar();sourcesList();sysStatus();foot();route()}
+function renderAll(){toolTiles();freshBar();chips();renderHome();followBar();sourcesList();sysStatus();foot();paintRead();route()}
 
 /* live data */
 function getJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -1385,6 +1877,7 @@ function notify(prev,next){
 function loadAudio(){
   if(!DATA_URL||!/stories\.json/.test(DATA_URL))return;
   AUDIO_BASE=DATA_URL.replace(/stories\.json.*$/,'');
+  loadPol();
   AUDP=getJSON(AUDIO_BASE+'audio.json?t='+Math.floor(Date.now()/300000)).then(function(m){if(m&&m.clips){AUDIO=m;updateNatUI()}else savedAudio()}).catch(function(){savedAudio()});
 }
 AUDIO_BASE=(DATA_URL&&/stories\.json/.test(DATA_URL))?DATA_URL.replace(/stories\.json.*$/,''):'';
@@ -1406,6 +1899,7 @@ $('nHome').addEventListener('click',homeNav);$('nConf').addEventListener('click'
   if(HUB[p[1]]){a.href=HUB[p[1]];a.classList.remove('soon')}else a.addEventListener('click',function(e){e.preventDefault()});
 });
 $('explore').addEventListener('click',function(){jump('featured')});
+(function(){var t=$('toTop'),tk=0;window.addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;t.classList.toggle('on',(window.pageYOffset||0)>900)})},{passive:true});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
 $('fTime').addEventListener('change',function(){TF=this.value;renderAll()});
 $('fSort').addEventListener('change',function(){SORT=this.value;renderAll()});
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}

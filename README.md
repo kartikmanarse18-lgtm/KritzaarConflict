@@ -150,3 +150,29 @@ of the lowest-ranked stories first.
 - `src/pwa/` holds the web-app manifest and icons; `make-site.js` copies them to `site/` so phones can "Add to Home screen".
 - A "New since your last visit" chip appears for returning visitors; the More-stories rail loads 20 at a time; each story ends with Previous / Next story buttons.
 - Discover, Games and AI Arena stay hidden until you set their links in `HUB` (in `src/page.src.html`).
+
+## Layout fixes and comfort features
+
+- The main story's photo is now a banner at the top of its card (it used to be drawn full-size behind the card on phones). Outlet photos are height-limited too.
+- The home page keeps your scroll position when you come back from a story; a back-to-top button appears after scrolling; a Share button (native share sheet) appears where the browser supports it; loading shows placeholders instead of a blank page.
+
+## Worth-the-visit additions
+
+- **Today at a glance**: top five stories, live counts, and a one-tap 60-second spoken briefing.
+- **Where coverage differs**: stories where government-funded/aligned and independent outlets word the same event differently.
+- **7-day activity bars** on each region tile; stories you opened are marked with a check and dimmed.
+
+## Story timeline, blind spots and morning digest
+
+- **How the story spread**: a strip of dots on each story's Compare tab, one per outlet, placed by publish time. Amber is government-funded or aligned, blue is anything else. Tap a dot to jump to that outlet.
+- **Blind spots**: says when only state outlets, or no state outlet, has reported a story, or when few viewpoint groups have. Home cards get a "State outlets only" tag in that case.
+- **Morning digest**: `scripts/digest.js` writes `digest.json` and `digest.xml` (RSS, top 5 stories, 14 days of history) on the `data` branch. Subscribe to `https://raw.githubusercontent.com/kartikmanarse18-lgtm/KritzaarConflict/data/digest.xml` in any RSS reader.
+- **Optional Telegram**: create a bot with @BotFather, then add repository secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (Settings, Secrets and variables, Actions). The digest is sent at most once a day, after 07:00 IST. Without the secrets nothing is sent.
+
+## Tools section
+
+Home page, "Tools": compare two outlets, outlet profiles (tap any outlet name), region map, my topics, reading history, playlist, weekly recap, glossary, offline bundle, drive and sleep mode, how ranking works. Article pages also get a wording heatmap, "Why this ranks here", "Terms used in this story", "Add to playlist" and "Report a mistake" (opens a prefilled GitHub issue). Everything is computed in the browser from the data already loaded; history, playlist and topics stay in the browser only. Not included: server push notifications (they need a paid server); the Telegram digest covers that need.
+
+## War of words
+
+`scripts/politics.js` (a non-blocking workflow step) pulls real, attributed political exchanges per country (Google News search for phrases like "slams", "hits out", "mocks" about opposition parties, 12 countries) and the top daily posts of two meme subreddits, into `politics.json` on the `data` branch. The page shows the latest on the home page and all by country at `#tool-war`. Reddit posts can be shown in place with Reddit's own embed; videos play in embedded players. Kritzaar writes none of the text and ranks only by time. Edit the `COUNTRIES` and `MEMES` lists at the top of the script to change coverage. These feeds could not be tested from the build sandbox, so check the Actions log line starting "politics:" after the first run.
